@@ -1,0 +1,227 @@
+\pdfoutput=1
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={Reconstructing a Black Hole Exterior from Interior Geometry},pdfauthor={J. R. Landers}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\linespread{0.97}
+\newcommand{\dd}{\mathrm d}
+\title{Reconstructing a Black Hole Exterior\\from Interior Geometry}
+\author{J. R. Landers}\date{December 23, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Can mathematics describing a black hole interior predict its exterior gravitational field? We develop this question from the local cloud-deformation model of a companion paper. Classical causality prevents interior disturbances from transmitting new signals through the event horizon, but it permits interior measurements to identify parameters shared by an entire spacetime solution. In a specified Schwarzschild geodesic congruence, the instantaneous stretching per logarithmic volume loss is $S=M/(3M-2r)$. Together with areal radius, this determines the mass and hence the vacuum exterior. Its leading Kasner limit, $S=1/3$, discards the mass-dependent correction. We derive the inverse map, its finite-error formula, and its diverging condition number near the singularity. We then give geometric reconstructions using the Misner--Sharp mass and curvature invariants, identify the role of prior assumptions, and explain why generic collapse and BKL statistics require additional information. These are conditional reconstruction identities within general relativity, with no new exterior observational signature established.
+\end{abstract}
+
+\section{From interior deformation to an exterior prediction}
+The companion paper, \emph{Black Hole Interiors: From Exterior Simplicity to Chaotic Deformation}~\cite{landers}, asks whether the simplicity of a settled exterior implies a simple or well-mixed interior. It uses a small cloud of freely falling test particles to describe local geometry. In an ideal vacuum Kasner epoch, remaining proper time $t$ gives
+\begin{equation}
+ L_i(t)=L_i(t_0)(t/t_0)^{p_i},\qquad
+ \sum_i p_i=\sum_i p_i^2=1,\qquad V(t)/V(t_0)=t/t_0.
+\end{equation}
+The cloud can stretch along one direction while its volume shrinks. For the expanding direction, the stretching per logarithmic volume loss is
+\begin{equation}\label{eq:definition}
+ S=-\frac{\dd\ln L_1}{\dd\ln V}=-p_1.
+\end{equation}
+The BKL map organizes successive Kasner exponents and their statistics, subject to the conditional applicability of that description. The companion paper also distinguishes exponents from complete shape histories, which require a clock and transport of material directions.
+
+The next question is whether this interior mathematics implies anything measurable outside. Three meanings of prediction must be separated. An exterior \emph{signal} would be an outward causal influence. A \emph{parameter reconstruction} infers the mass or spin of an assumed solution from interior geometry. An \emph{observational test} compares a predicted exterior quantity with accessible measurements. A reconstruction identity can exist even when its interior inputs are inaccessible to an outside observer.
+
+We set $G=c=1$, use signature $(-,+,+,+)$, and take vanishing cosmological constant. Thus $M$ has dimensions of length, with physical mass $M_{\rm phys}=c^2M/G$. All clouds below are infinitesimal probes with negligible backreaction.
+
+\section{Why exterior gravity does not require signals escaping}
+For an asymptotically flat black hole, the black-hole region can be defined by
+\begin{equation}
+ \mathcal B=\mathcal M\setminus J^-(\mathcal I^+).
+\end{equation}
+Here $J^-(\mathcal I^+)$ is the causal past of future null infinity. A disturbance in $\mathcal B$ cannot send a causal signal to infinity. Gravitational perturbations obey this restriction as well. The exterior gravitational field is part of the existing spacetime solution. Its existence does not require continuous messages from matter behind the horizon.
+
+Under the appropriate stationary vacuum uniqueness hypotheses, an uncharged settled exterior is Kerr~\cite{unique}. Its intrinsic parameters are mass and spin magnitude. Orientation is specified relative to an external frame. During collapse the exterior can radiate and requires more data. Its eventual Kerr form does not imply that every interior rearrangement produces a new exterior multipole.
+
+Nevertheless, the same mass parameter can occur in both interior and exterior formulas. Determining that parameter inside and substituting it into an exterior metric is consistent with causality. A physical observer inside cannot send the resulting estimate back out.
+
+\section{An exact cloud in the Schwarzschild interior}
+\subsection{Choosing the cloud and its clock}
+Inside a Schwarzschild horizon, write
+\begin{equation}\label{eq:interior}
+ ds^2=-\frac{\dd r^2}{F(r)}+F(r)\dd x^2+r^2\dd\Omega^2,
+ \qquad F(r)=\frac{2M}{r}-1>0,\quad 0<r<2M.
+\end{equation}
+The coordinate $r$ is the areal radius, meaning that each symmetry sphere has area $4\pi r^2$. The coordinate $x$ continues the exterior Schwarzschild time coordinate, which is spacelike here. Let proper time $\tau$ increase inward according to
+\begin{equation}\label{eq:clock}
+ \frac{\dd r}{\dd\tau}=-\sqrt{F(r)}.
+\end{equation}
+Equation~\eqref{eq:interior} becomes synchronous,
+\begin{equation}
+ ds^2=-\dd\tau^2+F(r(\tau))\dd x^2+r(\tau)^2\dd\Omega^2.
+\end{equation}
+Worldlines with fixed $x,\theta,\phi$ are geodesics because $g_{\tau\tau}=-1$ and $g_{\tau i}=0$. This is a particular zero-Killing-energy interior congruence. It is not the congruence of particles dropped from rest at infinity. Its use defines the experiment and the resulting statistic.
+
+A small cloud comoving with these worldlines has principal lengths
+\begin{equation}
+ L_1=C_1\sqrt{F},\qquad L_2=C_2r,\qquad L_3=C_3r,
+ \qquad V=C_Vr^2\sqrt{F}.
+\end{equation}
+The positive constants encode fixed infinitesimal coordinate separations and the chosen volume convention. They disappear from logarithmic derivatives. Since $r$ decreases, $L_1$ increases while the angular lengths shrink.
+
+\subsection{Eliminating the clock}
+Direct differentiation yields
+\begin{align}
+ \frac{\dd\ln L_1}{\dd r}&=-\frac{M}{r(2M-r)},\\
+ \frac{\dd\ln V}{\dd r}&=\frac{3M-2r}{r(2M-r)}.
+\end{align}
+Consequently the instantaneous extension of Eq.~\eqref{eq:definition} is
+\begin{equation}\label{eq:S}
+ \boxed{S(r)=\frac{M}{3M-2r}.}
+\end{equation}
+Volume decreases along future-directed motion when $0<r<3M/2$. This is the domain used for a positive stretching-per-volume-loss interpretation. At $r=3M/2$, the volume has a maximum and $S$ diverges because its denominator is zero. The curvature remains finite there. For $3M/2<r<2M$, this congruence initially increases in volume and the same ratio is negative. There is no physical singularity at the volume turning point.
+
+Unlike an exact Kasner exponent, $S(r)$ varies continuously and can exceed $1/3$. Thus the Kasner bound $S\leq1/3$ from the companion paper must not be imposed on the full Schwarzschild expression at finite radius.
+
+\subsection{Reconstructing the exterior}
+Solving Eq.~\eqref{eq:S} for mass gives
+\begin{equation}\label{eq:inverse}
+ \boxed{M=\frac{2rS}{3S-1}},\qquad r>0,\quad S>1/3.
+\end{equation}
+Thus a dimensionful radius measurement and the dimensionless stretching ratio determine mass within this specified Schwarzschild model. The areal radius is an additional geometric input. A local cloud's uncalibrated widths alone do not supply the area of a symmetry sphere.
+
+At any exterior areal radius $R>2M$, define $f(R)=1-2M/R$. Then
+\begin{equation}
+ ds^2=-f(R)\dd T^2+f(R)^{-1}\dd R^2+R^2\dd\Omega^2,
+ \qquad f(R)=1-\frac{4rS}{R(3S-1)}.
+\end{equation}
+The time $T$ is normalized at infinity. This recovers the entire Schwarzschild exterior up to coordinate choices, under the assumption of a connected Schwarzschild vacuum solution. For example, the proper acceleration magnitude required to remain static outside is
+\begin{equation}
+ a_{\rm stat}(R)=\frac{M}{R^2\sqrt{1-2M/R}}.
+\end{equation}
+Its SI value is $c^2$ times this expression when all radii and $M$ are lengths. These are predictions of standard general relativity after its solution parameter has been identified.
+
+\section{What the Kasner limit hides}
+Let $\epsilon=r/M$. Expanding the exact expression gives
+\begin{equation}\label{eq:expansion}
+ S=\frac{1}{3-2\epsilon}
+ =\frac13+\frac{2\epsilon}{9}+\frac{4\epsilon^2}{27}
+ +O(\epsilon^3).
+\end{equation}
+The leading value is independent of mass. The first correction determines $r/M$. A scale such as $r$ is still needed to turn that ratio into $M$.
+
+To connect this to the original proper-time power laws, integrate Eq.~\eqref{eq:clock}. Remaining proper time to $r=0$ is
+\begin{equation}
+ t=\tau_*-\tau=\int_0^r\sqrt{\frac{y}{2M-y}}\,\dd y
+ =\frac{2r^{3/2}}{3\sqrt{2M}}
+ \left[1+\frac{3r}{20M}+O((r/M)^2)\right].
+\end{equation}
+Therefore, to leading order,
+\begin{equation}
+ r\sim\left(\frac32\sqrt{2M}\,t\right)^{2/3},\quad
+ L_1\propto t^{-1/3},\quad L_2,L_3\propto t^{2/3},\quad V\propto t.
+\end{equation}
+The limiting Kasner exponents are $(-1/3,2/3,2/3)$. Distinct Schwarzschild masses have the same limiting exponents and normalized length ratios. An estimator supplied only those limiting data cannot identify mass. Exact finite-radius data can do so through Eq.~\eqref{eq:inverse}.
+
+This is a loss caused by discarding information in a chosen description. It is not a proof that the full geometry loses mass information. Schwarzschild also provides a nonoscillatory controlled example. It does not establish that the same correction law holds through generic BKL bounces.
+
+\section{How accurate must the measurements be?}
+For the inverse map $M(r,S)$, logarithmic differentiation gives
+\begin{equation}\label{eq:conditioning}
+ \frac{\delta M}{M}=\frac{\delta r}{r}
+ -\frac{1}{3S-1}\frac{\delta S}{S}
+ +O(\|\delta\|^2).
+\end{equation}
+The relative condition number for errors in $S$, holding $r$ fixed, is
+\begin{equation}
+ \boxed{\kappa_S=\left|\frac{\partial\ln M}{\partial\ln S}\right|_r
+ =\frac{1}{3S-1}=\frac{3M-2r}{2r}
+ \sim\frac{3M}{2r}.}
+\end{equation}
+The radius condition number is one. Correlations between measured radius and stretching would need to be included in a statistical error analysis.
+
+A finite-error expression shows exactly where the linear approximation fails. Let $\widehat S=S(1+e)$, keep $r$ exact, and write $d=3S-1>0$. Substitution into Eq.~\eqref{eq:inverse} gives
+\begin{equation}
+ \frac{\widehat M}{M}=\frac{d(1+e)}{d+(1+d)e},\qquad
+ \frac{\widehat M-M}{M}=\frac{-e}{d+(1+d)e}.
+\end{equation}
+If $|e|\leq\eta<d/(1+d)$, the denominator stays positive and
+\begin{equation}
+ \left|\frac{\widehat M-M}{M}\right|
+ \leq\frac{\eta}{d-(1+d)\eta}.
+\end{equation}
+Thus fixed relative precision in $S$ eventually becomes inadequate as $r/M$ decreases. At $r/M=10^{-3}$, $\kappa_S=1499$, so a $10^{-4}$ relative error in $S$ already produces an approximately $15\%$ linearized mass error.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{reconstruction.pdf}
+\caption{Exact results for the specified Schwarzschild cloud. Left, $S$ approaches the universal Kasner value $1/3$ as $r/M$ decreases. Right, the sensitivity of the inverse map grows. These curves quantify a particular choice of observable and error model, rather than a universal loss of physical information.}
+\end{figure}
+
+If one instead measures the small residual $D=S-1/3$ to fixed relative precision, then
+\begin{equation}
+ M=\frac{2r}{9D}+\frac{2r}{3},\qquad
+ \left|\frac{\partial\ln M}{\partial\ln D}\right|_r
+ =\frac{1}{1+3D}\longrightarrow1.
+\end{equation}
+This alternative is well-conditioned in relative residual error, but fixed relative precision in $D$ demands increasingly small absolute errors in $S$. The conditioning claim must therefore specify what the instrument actually measures.
+
+\section{Can reconstruction be made geometric?}
+\subsection{The Misner--Sharp mass}
+For a general spherically symmetric geometry,
+\begin{equation}
+ ds^2=h_{AB}(y)\dd y^A\dd y^B+r(y)^2\dd\Omega^2,
+\end{equation}
+where $h_{AB}$ is the two-dimensional Lorentzian metric orthogonal to symmetry spheres, define
+\begin{equation}
+ m_{\rm MS}=\frac r2\left(1-h^{AB}\partial_A r\partial_B r\right).
+\end{equation}
+In spherical vacuum this equals the constant Schwarzschild mass~\cite{hayward}. In Eq.~\eqref{eq:interior}, $(\nabla r)^2=-F=1-2M/r$, so substitution gives $m_{\rm MS}=M$. This identity applies on either side of the horizon. It uses geometric data rather than a selected cloud congruence.
+
+If matter lies between the measurement region and infinity, the local enclosed mass need not equal the total asymptotic mass. A spherically symmetric shell outside a central vacuum region illustrates the missing information. The inner vacuum curvature fixes the central mass, while the outer Schwarzschild mass also includes the shell's contribution. A local measurement cannot establish the absence of such additional matter. Reconstruction of a global exterior therefore requires a model for the intervening region.
+
+\subsection{An explicit local curvature reconstruction}
+Even areal radius can be eliminated if additional local curvature data are available in an exact Schwarzschild geometry. Define the Kretschmann scalar and its signed gradient norm by
+\begin{equation}
+ K=R_{abcd}R^{abcd}=\frac{48M^2}{r^6},\qquad
+ H=\nabla_aK\nabla^aK.
+\end{equation}
+Since $\partial_rK=-6K/r$ and $g^{rr}=1-2M/r$,
+\begin{equation}
+ H=\frac{36K^2}{r^2}\left(1-\frac{2M}{r}\right).
+\end{equation}
+In particular, $H<0$ inside the horizon. It is a Lorentzian norm, and must not be replaced by its absolute value. Set
+\begin{equation}
+ q=\frac{H}{K^{5/2}},\qquad z=\frac rM.
+\end{equation}
+Cancellation gives
+\begin{equation}
+ q=\frac{36}{\sqrt{48}}(z-2),\qquad
+ \boxed{z=2+\frac{\sqrt{48}}{36}q,\quad
+ M=\left(\frac{48}{Kz^6}\right)^{1/4},\quad r=zM.}
+\end{equation}
+For $M>0$ and $r>0$, this determines both parameters from curvature and its derivative, assuming Schwarzschild geometry. The scalar $K$ alone leaves a continuous mass--radius degeneracy. The dimensionless $q$ resolves the ratio, and dimensionful $K$ supplies the scale. This is an explicit illustration of the established program of invariant parameter extraction~\cite{lake}, rather than a claim that reconstruction from curvature is new.
+
+\section{Rotation, chaos, and the limits of extrapolation}
+For Kerr, curvature-invariant methods already recover mass and angular momentum from local geometric measurements~\cite{lake}. Their existence supports the general reconstruction principle. It does not establish that the single stretching statistic $S$, or its BKL histogram, contains the required data.
+
+A cloud-based extension would first specify a geodesic congruence and an orthonormal frame. If $\Xi(\tau)$ maps initial separations to Jacobi fields in a parallel-transported frame, then
+\begin{equation}
+ \ddot\Xi=-\mathcal E\Xi,\qquad
+ \mathcal E_{ij}=R_{\hat i\hat0\hat j\hat0},\qquad
+ B=\dot\Xi\Xi^{-1},\quad \dot B+B^2=-\mathcal E.
+\end{equation}
+Here dots denote proper-time derivatives and the curvature convention is fixed by the stated deviation equation. Principal lengths come from singular values of $\Xi$. Their behavior depends on initial relative velocities as well as curvature. Recovering $B$ requires directional deformation information. A single cloud congruence primarily probes the electric tidal tensor $\mathcal E$ relative to its observer. Reconstructing the full curvature, including its magnetic part, requires further measurements. Rotation of apparent cloud axes by itself does not uniquely measure Kerr spin.
+
+Generic collapse is a still broader inverse problem. Local geometry in a small interior region does not specify all exterior matter, incoming radiation, or future accretion. A complete evolving spacetime requires suitable initial or characteristic data satisfying the Einstein constraints. The reconstruction in this paper is conditional on membership in a specified solution family, rather than a general interior-to-exterior uniqueness theorem.
+
+The BKL statistics in the companion paper have an additional limitation. They summarize dimensionless exponents and their occupation frequencies. They do not specify dimensional normalization, epoch durations, full frame transport, or the exterior initial data. A universal statistic shared across many solutions cannot distinguish those solutions by itself. Whether finite corrections or additional curvature observables support useful reconstruction in a studied BKL region remains a separate question.
+
+\section{What can be tested?}
+Exterior observations already constrain mass, spin, and Kerr consistency. Ringdown spectroscopy measures characteristic frequencies and decay times, as illustrated by analyses of GW250114~\cite{lvk}. A reconstruction identity here would predict those familiar exterior quantities once its interior inputs were supplied. No additional ringdown shift, shadow distortion, echo amplitude, or other new observable has been derived.
+
+Numerical tests can nevertheless be precise. An exact Schwarzschild implementation can independently integrate the geodesic cloud, estimate $S$ from lengths and volumes, and compare Eq.~\eqref{eq:inverse} with the input mass over a range of radii. Perturbing the extracted lengths tests the finite-error law. A Kerr calculation can compare a carefully defined deformation-based estimator with established invariant estimates. A dynamical simulation can then test how departures from the assumed solution affect reconstruction. Only the latter steps address robustness beyond the exact controlled example.
+
+The connection to the original paper is therefore specific. Its leading Kasner law shows why normalized collapse exponents can look the same across different masses. Exact Schwarzschild geometry supplies the omitted correction, and an inverse formula quantifies the precision needed to recover mass. Interior geometry can encode parameters that determine an exterior under suitable assumptions, while the event horizon continues to prevent outward transmission of the interior measurement. The established relationship is a conditional geometric reconstruction within general relativity. A distinct observational signature of the BKL statistics remains unestablished.
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{landers} J. R. Landers, \emph{Black Hole Interiors: From Exterior Simplicity to Chaotic Deformation}, companion manuscript, December 23, 2026. Privately supplied manuscript, no public identifier assigned.
+\bibitem{unique} P. T. Chru\'sciel, J. L. Costa, and M. Heusler, ``Stationary Black Holes: Uniqueness and Beyond,'' \emph{Living Reviews in Relativity} \textbf{15}, 7 (2012). \href{https://arxiv.org/abs/1205.6112}{arXiv:1205.6112}.
+\bibitem{hayward} S. A. Hayward, ``Gravitational Energy in Spherical Symmetry,'' \emph{Physical Review D} \textbf{53}, 1938--1949 (1996). \href{https://arxiv.org/abs/gr-qc/9408002}{arXiv:gr-qc/9408002}.
+\bibitem{lake} M. Abdelqader and K. Lake, ``Invariant characterization of the Kerr spacetime: Locating the horizon and measuring the mass and spin of rotating black holes using curvature invariants,'' \emph{Physical Review D} \textbf{91}, 084017 (2015). \href{https://arxiv.org/abs/1412.8757}{arXiv:1412.8757}.
+\bibitem{lvk} LIGO Scientific Collaboration, Virgo Collaboration, and KAGRA Collaboration, ``Black Hole Spectroscopy and Tests of General Relativity with GW250114'' (2025). \href{https://arxiv.org/abs/2509.08099}{arXiv:2509.08099}.
+\end{thebibliography}
+\end{document}

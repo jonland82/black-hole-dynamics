@@ -1,0 +1,210 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Jonathan R. Landers},pdftitle={Order and Chaos in Free Fall Inside a Black Hole}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\paper}[3]{\noindent #1\enspace #2\enspace\href{https://arxiv.org/abs/#3}{\texttt{arXiv:#3}}\par}
+\begin{document}
+\begingroup
+\setlength{\parskip}{3pt}
+\begin{center}
+{\LARGE\bfseries Order and Chaos in Free Fall\\[3pt]Inside a Black Hole\par}
+\vspace{8pt}
+{\large Jonathan R. Landers}
+\end{center}
+
+\textbf{Abstract.} \emph{How much can we predict about a cloud of matter falling toward a spacelike singularity? In a single Kasner epoch, halving the remaining proper time halves the volume of a comoving cloud. How far the cloud stretches depends on a parameter whose evolution is chaotic. We pair the stretching exponent with the invariant measure of the Belinski--Khalatnikov--Lifshitz (BKL) era map. An era of $k$ epochs begins with a stretching exponent asymptotic to $1/k$ and accumulates a sum of exponents equal to $\ln k+O(1)$. Although the mean number of epochs per era is infinite, the mean sum is exactly $\pi/(3\sqrt{3}\ln 2)$. Thus a positive exponent occurs in every epoch of a typical sequence, yet its average over epochs tends to zero almost surely.}
+
+\section{What the Exterior Tells Us}
+Under the usual hypotheses of the black hole uniqueness (no-hair) theorems, an isolated, stationary, asymptotically flat vacuum black hole with a single connected horizon has a Kerr exterior~[1]. When an asymmetric distribution of matter falls across the event horizon, perturbations of the exterior geometry decay during ringdown. The final black hole can still have higher gravitational multipole moments, but $M$ and $\vec J$ fix them all.
+
+This leads to a straightforward physical question.
+
+{\setlength{\fboxsep}{7pt}%
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{Does the $(M,\vec J)$ coarse-graining occur because infalling matter rapidly diffuses into a uniform spatial distribution inside the black hole?}}}\par}
+
+In classical general relativity, the exterior can settle down without any such diffusion. In the Schwarzschild interior, for example, the radial coordinate $r$ becomes timelike, and a freely falling observer reaches the spacelike singularity in finite proper time. The interior of a rotating black hole is more complicated. Here we consider a region approaching a spacelike singularity where we assume the BKL description applies~[2].
+
+In this picture, neighboring spatial points progressively lose causal contact. Each patch evolves approximately independently through a sequence of anisotropic contractions and expansions. Imagine marking a small sphere of freely falling particles and watching it deform into an ellipsoid. We can ask how much space the particles occupy, or we can ask which way the ellipsoid stretches. The first question turns out to be much easier than the second.
+
+The BKL picture brings together two seemingly conflicting ideas.
+
+\begingroup
+\setlength{\leftskip}{1.65em}
+\textbf{1. Limited spatial mixing.} A free-falling particle has progressively less opportunity to sample the surrounding matter as its remaining causal reach shrinks.
+
+\textbf{2. Statistical chaos in the geometry.} The sequence of local tidal distortions is governed, in the BKL approximation, by a chaotic map with an exact invariant probability measure.
+
+We begin with the geometry of one interval of nearly constant exponents, called an \emph{epoch}. We then group epochs into \emph{eras} and ask how the sum of stretching exponents grows with era length.\par
+\endgroup
+\endgroup
+
+\newpage
+\begingroup\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\section{The Geometry of a Falling Cloud}
+Near a spacelike singularity ($t\to 0$), the BKL model approximates the geometry in each decoupling spatial patch by a sequence of vacuum \textbf{Kasner epochs}. Within a single epoch, the metric takes the diagonal form
+\[
+ ds^2=-dt^2+t^{2p_1}(dx^1)^2+t^{2p_2}(dx^2)^2+t^{2p_3}(dx^3)^2,
+\]
+where $t$ is the remaining comoving proper time in the Kasner solution ($c=1$). As $t$ decreases, positive exponents give contraction. The vacuum Einstein constraints are
+\[
+ p_1+p_2+p_3=1,\qquad p_1^2+p_2^2+p_3^2=1.
+\]
+Except for permutations of the degenerate case $(0,0,1)$, these constraints force one exponent to be negative and two to be positive. Ordering the exponents, we can parameterize them by a single real number $u\geq 1$. With $D=1+u+u^2$, we have
+\[
+ p_1(u)=-\frac{u}{D},\qquad p_2(u)=\frac{1+u}{D},\qquad
+ p_3(u)=\frac{u(1+u)}{D}.
+\]
+
+\subsection*{Geodesic Deviation and Tidal Deformation}
+Consider a small cloud of comoving, free-falling particles with proper separations $L_i(t)$ along the three principal axes. In a parallel-transported orthonormal frame, the geodesic deviation equation along axis $i$ reduces to
+\[
+ \frac{d^2 L_i}{dt^2}=-R^{\hat i}{}_{\hat 0\hat i\hat 0}L_i
+ =\frac{p_i(p_i-1)}{t^2}L_i \qquad (\text{no sum over }i).
+\]
+Comoving particles have fixed coordinate separations $\Delta x^i$. The metric gives their proper separations directly, $L_i=t^{p_i}|\Delta x^i|$. At times $t<t_0$ in the same epoch,
+\[
+ L_i(t)=L_i(t_0)\left(\frac{t}{t_0}\right)^{p_i}.
+\]
+For a comoving cell, multiplying the three length ratios eliminates $u$ entirely,
+\[
+ \boxed{\frac{V(t)}{V(t_0)}
+ =\left(\frac{t}{t_0}\right)^{p_1+p_2+p_3}=\frac{t}{t_0}.}
+\]
+\textbf{Halving the remaining Kasner time halves the volume.} Take $u=2$, for example. The exponents are $(-2/7,3/7,6/7)$, so the three lengths change by factors $2^{2/7}$, $2^{-3/7}$ and $2^{-6/7}$. The cloud stretches by about $22\%$ along one axis even as it loses half its volume. This calculation assumes comoving initial data and stays within a single epoch.
+
+\subsection*{What the Volume Leaves Undetermined}
+Let $\ell=\ln(t_0/t)$ measure how far the collapse has progressed. Since $\ell=\ln[V(t_0)/V(t)]$, we can measure stretching directly against volume loss. Along the expanding axis,
+\[
+ \boxed{S(u)=\frac{d\ln L_1}{d\ell}=-p_1(u)=\frac{u}{1+u+u^2}.}
+\]
+The same volume loss permits different amounts of stretching. To predict $S$ beyond this epoch, we need to know how $u$ changes.
+\endgroup
+
+\newpage
+\section{The Statistics of a Changing Geometry}
+A single Kasner epoch does not last forever. As $t\to 0$, spatial curvature terms can grow and act as potential walls, bouncing the local geometry into a new Kasner epoch. After reordering the principal axes, the BKL transition takes the form~[2, 3]
+\[
+ u\longmapsto
+ \begin{cases}
+ u-1,&u\geq 2,\\
+ 1/(u-1),&1<u<2.
+ \end{cases}
+\]
+The ordering $p_1<0<p_2\le p_3$ labels the axes by their current roles. After a bounce, axis 1 may refer to a different physical direction. The map for $u$ tracks the exponents, while a permutation tracks which axis carries each exponent.
+
+An \textbf{era} consists of the consecutive epochs linked by subtraction. Writing the parameter at the start of era $n$ as $u_n=k_n+x_n$, with $k_n=\lfloor u_n\rfloor$ and $0<x_n<1$, we obtain
+\[
+ \underbrace{k_n+x_n,\quad k_n-1+x_n,\quad\ldots,\quad 1+x_n}_{k_n\text{ Kasner epochs}}
+ \quad\longrightarrow\quad u_{n+1}=\frac{1}{x_n}.
+\]
+Thus the fractional part of one era determines the length of the next. For an infinite sequence we take $u_0$ irrational. The era-to-era transition is governed by the \textbf{Gauss map}
+\[
+ x_{n+1}=T(x_n)=\left\{\frac{1}{x_n}\right\}
+ =\frac{1}{x_n}-\left\lfloor\frac{1}{x_n}\right\rfloor,
+ \qquad k_{n+1}=\left\lfloor\frac{1}{x_n}\right\rfloor.
+\]
+For example, an era beginning at $3+x$ passes through $2+x$ and $1+x$ before the inversion. A tiny change in $x$ barely affects those three epochs. If $x$ is small, the same change can have a large effect on $1/x$ and hence on the number of epochs in the next era.
+
+\subsection*{From Sensitivity to Probability}
+The Gauss map is ergodic for the Gauss--Kuzmin density $\rho(x)=1/[(1+x)\ln 2]$. Under this measure, its Lyapunov exponent per era is
+\[
+ \lambda=\int_0^1\ln|T'(x)|\,\rho(x)\,dx
+ =\frac{2}{\ln 2}\int_0^1\frac{-\ln x}{1+x}\,dx
+ =\frac{\pi^2}{6\ln 2}.
+\]
+Thus the era parameter evolves deterministically, but small errors grow by a geometric mean factor of about $10.7$ per era in the linear regime. The exponent describes sensitivity in $x$. Predicting a cloud's orientation would also require tracking the axes through each bounce.
+
+Sample once per era in the stationary sequence. Since the next starting value is $U=1/x$, its density and the tail of its epoch count $K=\lfloor U\rfloor$ are
+\[
+ f_U(u)=\frac{1}{u(u+1)\ln 2},\quad u\ge1,\qquad
+ \Prob(K\ge m)=\int_m^\infty f_U(u)\,du=\log_2(1+1/m).
+\]
+About $41.5\%$ of eras contain just one epoch. Yet the mean number of epochs is infinite,
+\[
+ \E K=\lim_{M\to\infty}\sum_{m=1}^M\Prob(K\ge m)
+ =\lim_{M\to\infty}\log_2(M+1)=\infty.
+\]
+The geometry tells us how strongly a cloud stretches in one epoch. The statistics tell us how many epochs occur in one era. \textbf{Does an infinite mean count also imply an infinite mean sum of stretching exponents?}
+\newpage
+\section{How Era Length Governs Stretching}
+Consider two eras with the same fractional part $x$, one starting at $k+x$ and the other at $k+1+x$. After one subtraction the longer era follows exactly the same sequence of ordered exponents as the shorter one. \textbf{The extra epoch comes at the beginning, where stretching is weakest.}
+
+\subsection*{The Inverse Law at the Start of an Era}
+Since $S'(u)=(1-u^2)/(1+u+u^2)^2$, the stretching exponent decreases with $u>1$. For every $0<x<1$,
+\[
+ \frac{k+1}{k^2+3k+3}<S(k+x)<\frac{k}{k^2+k+1}.
+\]
+Multiplying through by $k$ shows that $kS(k+x)\to1$ uniformly in $x$. An era of a hundred epochs begins with a stretching exponent close to $0.01$. By its final epoch, $u=1+x$ and the exponent lies between $2/7$ and $1/3$, regardless of how long the era has lasted.
+
+\subsection*{What Accumulates over an Era}
+Heinzle and Uggla [3] study epoch averages of a curvature scalar. Here we give each epoch equal weight and sum the exponent of whichever axis is expanding. Listing the epochs in reverse order gives
+\[
+ A(k,x)=\sum_{j=1}^k S(j+x).
+\]
+For $v>1$, we have $1/(v+2)<S(v)<1/v$. Thus, writing $H_k=\sum_{j=1}^k 1/j$,
+\[
+ H_{k+3}-H_3<A(k,x)<H_k
+ \quad\Longrightarrow\quad
+ \boxed{A(k,x)=\ln k+O(1).}
+\]
+The bound is uniform in $x$. The sum grows without bound, but the average exponent within a long era falls like $(\ln k)/k$.
+
+\subsection*{The Exact Mean Sum}
+Let $A=A(K,U-K)$. The epoch reached after $r$ subtractions exists when $U\ge r+1$ and has parameter $U-r$. All terms are nonnegative, so Tonelli's theorem gives
+\[
+\begin{aligned}
+ (\ln 2)\,\E A
+ &=\sum_{r=0}^\infty\int_{r+1}^\infty \frac{S(u-r)}{u(u+1)}\,du\\
+ &=\int_1^\infty S(v)\sum_{r=0}^\infty
+ \left(\frac1{v+r}-\frac1{v+r+1}\right)dv
+ =\int_1^\infty\frac{dv}{v^2+v+1}.
+\end{aligned}
+\]
+The sum telescopes to $1/v$, canceling the numerator of $S(v)$. Completing the square gives
+\[
+ \boxed{\E A=\frac{2}{\sqrt3\ln2}
+ \left[\arctan\frac{2v+1}{\sqrt3}\right]_1^\infty
+ =\frac{\pi}{3\sqrt3\ln2}\approx0.872253.}
+\]
+\newpage
+\section{What a Typical Epoch Looks Like}
+Choose an era uniformly from a long record and a one-epoch era is commonplace. Choose an epoch uniformly from that same record and an era of a thousand epochs has a thousand chances to be represented. This difference changes the answer to a simple question. How large is the stretching exponent on average?
+
+\textbf{Theorem.} Let $s_m$ be the stretching exponent in the $m$th successive epoch of the BKL sequence. For almost every initial era parameter under $f_U$,
+\[
+ \boxed{\E K=\infty,\qquad \E A=\frac{\pi}{3\sqrt3\ln2},\qquad
+ \lim_{M\to\infty}\frac1M\sum_{m=1}^M s_m=0.}
+\]
+
+\textit{Proof.} The first two statements follow from Sections 3 and 4. Write $A_n$ and $K_n$ for the exponent sum and epoch count in era $n$. Let $B_N=\sum_{n=1}^N A_n$ and $C_N=\sum_{n=1}^N K_n$. The ergodic theorem applied to $A_n$ and, separately, to each bounded count $\min(K_n,b)$ gives almost surely, for every positive integer $b$,
+\[
+ \frac{B_N}{N}\longrightarrow \E A,\qquad
+ \liminf_{N\to\infty}\frac{C_N}{N}
+ \ge \E[\min(K,b)]=\log_2(b+1).
+\]
+Letting $b$ grow shows that $C_N/N\to\infty$. Even if the record ends partway through an era, choose $N$ so that $C_N\le M<C_{N+1}$. By positivity,
+\[
+ 0\le\frac1M\sum_{m=1}^M s_m
+ \le\frac{B_{N+1}}{C_N}
+ =\frac{B_{N+1}/(N+1)}{C_N/N}\frac{N+1}{N}\longrightarrow0.
+ \qquad\square
+\]
+Every era still ends with $S>2/7$. Those stronger episodes recur infinitely often, but occupy a vanishing fraction of the record. Indeed, for any fixed $\varepsilon>0$, the fraction of epochs with $s_m\ge\varepsilon$ is at most the sample mean divided by $\varepsilon$.
+
+\subsection*{What This Means for Falling Matter}
+The volume law and the statistical law answer different questions. Within an epoch we know exactly how much a comoving cloud shrinks. Across epochs, the longest eras contribute many weak stretching exponents and relatively few strong ones. That is how the average can vanish while stretching continues.
+
+To compute deformation, we would weight epoch $m$ by $\Delta\ell_m=\ln(t_{m,\mathrm{in}}/t_{m,\mathrm{out}})$, giving a logarithmic stretch of $s_m\Delta\ell_m$. The era map alone supplies neither these intervals nor the full transport of a material axis through bounces. The vanishing average therefore leaves open how far an actual cloud stretches. Tidal accelerations can still grow through the $t^{-2}$ factor in geodesic deviation.
+
+\medskip
+{\footnotesize\raggedright\textbf{References}\par
+\paper{[1]}{P. T. Chru\'sciel, J. L. Costa and M. Heusler, \emph{Stationary Black Holes: Uniqueness and Beyond}.}{1205.6112}
+\paper{[2]}{T. Damour and O. M. Lecian, \emph{Statistical Properties of Cosmological Billiards}.}{1011.5797}
+\paper{[3]}{J. M. Heinzle and C. Uggla, \emph{Spike Statistics}, especially Sec.~3.3 on Weyl curvature.}{1212.5500}}
+\end{document}

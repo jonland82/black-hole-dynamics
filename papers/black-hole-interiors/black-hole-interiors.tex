@@ -1,0 +1,363 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Black Hole Interiors}\fancyhead[R]{\small J. R. Landers}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4pt}\setlength{\parindent}{1em}
+\setlist{nosep,leftmargin=*}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\takeaway}[1]{\par\smallskip\noindent\textbf{Interpretation.} #1\par\smallskip}
+\title{\vspace{-1.4em}\textbf{Black Hole Interiors:\\From Exterior Simplicity to Chaotic Deformation}}
+\author{J. R. Landers}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A settled black hole has a simple exterior description, but this does not establish a simple or well-mixed interior. This paper follows a sequence of questions about that distinction. We first separate classical exterior uniqueness from holographic information. We then use a small cloud of freely falling test particles to make local interior geometry operational: its principal diameters change as Kasner power laws, whereas its volume decreases linearly in the Kasner time coordinate. The Belinski--Khalatnikov--Lifshitz (BKL) map supplies a deterministic sequence of directional exponents. A plot of this sequence shows smooth evolution within eras and irregular changes between them. Statistical statements concern how often different stretching strengths occur; they do not by themselves supply a particle-speed distribution or a cloud trajectory over proper time. We derive the stretching--volume relation and long-era averaging consequences, then construct a fully specified illustrative sequence of cloud shapes by adding a clock and an axis-update rule. Established geometric results, conjectural black-hole applications, and choices introduced for visualization are kept distinct throughout.
+\end{abstract}
+
+\section{Does a simple exterior imply a simple interior?}
+The starting question is whether the exterior of a black hole hides complexity because its interior has physically mixed into a uniform state. Classical exterior uniqueness does not require such a process. Under the applicable regularity and uniqueness hypotheses, an isolated, stationary, asymptotically flat, uncharged vacuum black-hole exterior is Kerr, up to isometry \cite{uniqueness}. Its intrinsic geometry is specified by mass $M$ and spin magnitude $J$. A spin vector $\vec J$ additionally records orientation relative to a chosen asymptotic frame. The nonrotating case, $J=0$, is Schwarzschild.
+
+For bookkeeping, let
+\begin{equation}
+ B=(\mathcal M,g,\Phi),\qquad \mathcal C(B)=(M,\vec J),
+ \qquad g_{\rm ext}\cong g_{\rm Kerr}(M,J).
+ \label{eq:coarse}
+\end{equation}
+Here $\mathcal M$ is a spacetime manifold, $g$ its metric, and $\Phi$ any matter fields in the full description. We use $B$ for that structure, rather than for the black-hole region alone; $\mathcal C$ is our notation for extracting the exterior parameters. It is not a standard physical mixing operator. Neither $\mathcal C$ nor exterior uniqueness provides an inverse reconstruction of the full interior.
+
+Einstein's equations, written with vanishing cosmological constant,
+\begin{equation}
+ G_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu},
+\end{equation}
+do not require averaging a matter distribution. The reduction to Kerr uses additional conditions, including stationarity and vacuum in the exterior. General evolving solutions need much more information than mass and spin. Consequently the exterior description, on its own, implies neither a uniform nor a disordered interior.
+
+\emph{Does holography change this conclusion?} Holography concerns a much richer possible encoding of gravitational physics in boundary degrees of freedom. The AdS/CFT correspondence supplies a concrete framework in particular asymptotically anti-de Sitter settings \cite{maldacena}; it is not an identification of all information with two Kerr parameters, nor a ready-made boundary reconstruction for an astrophysical Kerr black hole. Distinct microscopic states can have the same macroscopic charges. No holographic model is assumed here.
+
+\takeaway{The exterior is simple as a geometric description. That simplicity does not establish spatial uniformity, mixing, or complete information loss inside.}
+
+\section{What is the interior model actually describing?}
+\emph{Could matter still have a spatial distribution?} Yes. On a chosen spatial slice, matter can be represented by a density $\rho(\mathbf x,\tau)$ and, more generally, by a stress-energy tensor or a phase-space distribution. The important distinction is that we are not initially solving for the arrangement of all matter inside a black hole. Instead, a small cloud serves as a probe of local geometry. Its particles are freely falling, initially comoving with the chosen local congruence, and have negligible gravitational backreaction. Pressure and collisions are omitted.
+
+The BKL picture proposes that near an appropriate spacelike singularity, local evolution is approximately a succession of anisotropic Kasner phases \cite{bkl,uggla}. Spatial communication becomes increasingly restricted, but this is distinct from the claim of chaos. Restricted communication concerns the relationship between neighboring regions; chaos concerns sensitivity of a region's temporal evolution to its initial conditions. Matter need not move faster than light, and spatial isolation does not itself generate chaos.
+
+The scope of this picture matters. Kasner metrics are exact vacuum solutions. Rigorous results support oscillatory behavior and attractor structures in restricted models, notably Bianchi IX \cite{ringstrom}. Numerical work also finds BKL-like behavior in studied settings, including simplified accreting rotating-black-hole interiors \cite{hamilton}. These are mathematical and numerical forms of support, not experimental observations of interior epochs. There is no direct observational confirmation of BKL dynamics inside an astrophysical black hole. Its applicability to a general black-hole interior is not a universal theorem. Exact Schwarzschild is nonoscillatory, while rotating interiors involve additional causal structure that cannot simply be replaced everywhere by a spacelike BKL region.
+
+Our conditional question is therefore precise: \emph{if a local region approaches a spacelike singularity through Kasner-like epochs, what happens to a small comoving cloud?}
+
+\subsection{The local geometry and the directional exponents}
+During one idealized vacuum Kasner epoch, write
+\begin{equation}
+ \dd s^2=-c^2\dd\tau^2+\sum_{i=1}^3 a_i(t)^2\dd X_i^2,
+ \qquad t=\tau_*-\tau>0,
+ \qquad a_i(t)=a_i(t_0)\left(\frac{t}{t_0}\right)^{p_i},
+ \label{eq:metric}
+\end{equation}
+where $\tau$ increases toward the singularity and $t$ is remaining proper time in this Kasner model. The labels $X_i$ are comoving coordinates. The dimensionless exponents obey
+\begin{equation}
+ \sum_i p_i=1,\qquad \sum_i p_i^2=1.
+ \label{eq:constraints}
+\end{equation}
+Generically, one exponent is negative and two are positive. As $t$ decreases, a negative exponent stretches its direction and a positive exponent contracts it. The $p_i$ are powers, not probabilities. Degenerate Kasner cases, such as permutations of $(0,0,1)$, require separate qualification.
+
+For opposite particles aligned with principal direction $i$, let $h_i$ be their physical separation, interpreted as the cloud's diameter along that direction. Then
+\begin{equation}
+ \boxed{h_i(t)=h_i(t_0)\left(\frac{t}{t_0}\right)^{p_i}},
+ \qquad
+ \frac{\dd h_i}{\dd t}=\frac{p_i}{t}h_i,
+ \qquad
+ \boxed{\frac{\dd h_i}{\dd\tau}=-\frac{p_i}{t}h_i}.
+ \label{eq:diameter}
+\end{equation}
+The sign difference is entirely due to the countdown clock: $\dd t/\dd\tau=-1$. These formulas describe the selected comoving test cloud, not arbitrary particles with arbitrary peculiar velocities.
+
+\subsection{Why volume can shrink while a diameter grows}
+An initially spherical cloud becomes an ellipsoid in this diagonal approximation. Its volume is
+\begin{equation}
+ V(t)=\frac{\pi}{6}h_1(t)h_2(t)h_3(t).
+\end{equation}
+Multiplying the three power laws and using $\sum p_i=1$ gives
+\begin{equation}
+ \boxed{\frac{V(t)}{V(t_0)}=\frac{t}{t_0}},\qquad
+ \frac{\dd V}{\dd t}=\frac{V(t_0)}{t_0}=\frac{V(t)}{t},\qquad
+ \boxed{\frac{\dd V}{\dd\tau}=-\frac{V(t)}{t}}.
+ \label{eq:volume}
+\end{equation}
+This is a geometric statement, requiring no probability distribution of matter. Halving remaining time halves volume, even though one diameter increases. The exact linear law applies within an ideal Kasner epoch; extending it unchanged through physical transitions needs additional justification.
+
+\begin{figure}[tb]
+ \centering\includegraphics[width=\linewidth]{figures/volume-diameters.pdf}
+ \caption{One Kasner epoch with $(p_1,p_2,p_3)=(-1/3,2/3,2/3)$. The illustrative countdown starts at $t_0=10$ seconds; elapsed proper time is $\tau=10-t$. Volume decreases linearly while one diameter grows and the other two shrink. Rendering stops at $t=0.1$ seconds. The seconds scale is not a prediction for a particular black hole.}
+ \label{fig:single}
+\end{figure}
+
+\section{Does deformation mean a wave, or a distribution of speeds?}
+The cloud's changing shape suggests two natural alternatives: perhaps it is a wave, or perhaps its motion should be summarized statistically. Both are meaningful questions, but neither follows from a diameter law alone.
+
+\subsection{Shape change is not automatically a propagating wave}
+For comparison, consider the ideal transverse displacement
+\begin{equation}
+ x=X,\qquad y=Y+A\sin(kX-\omega s),\qquad z=Z,
+ \label{eq:wave}
+\end{equation}
+where $s$ is elapsed time, $A$ is amplitude, $k$ is wave number, and $\omega$ is angular frequency. This example is a prescribed shear motion, not a solution claimed for a gas cloud. Its deformation gradient has determinant one, so material volume stays constant. Yet two particles initially at $(0,0,0)$ and $(L,0,0)$ have separation
+\begin{equation}
+ h(s)=\sqrt{L^2+A^2\big[\sin(kL-\omega s)+\sin(\omega s)\big]^2}.
+\end{equation}
+Thus particle separations can oscillate without volume loss. A wavy boundary also need not be ellipsoidal, so multiplying three overall widths does not generally give its volume.
+
+Ordinary sound in air is longitudinal and requires pressure dynamics. Gravity can drive gas motions and, through compression, excite acoustic disturbances; stable stratification also supports buoyancy-restored atmospheric gravity waves. Neither process is included in our pressureless test cloud. BKL's use of the word \emph{oscillatory} refers to changes in geometric contraction and stretching, not automatically to a traveling sound wave or an outward gravitational-wave signal.
+
+\subsection{What would repeated single-particle speed measurements require?}
+At a fixed epoch and time, choose one particle repeatedly from the cloud and measure its speed relative to the center in a sufficiently small local freely falling frame. To leading order in cloud size, Eq.~\eqref{eq:diameter} gives
+\begin{equation}
+ v_i(\mathbf x)=-\frac{p_i x_i}{t},\qquad
+ v(\mathbf x)=\frac{\sqrt{\sum_i p_i^2x_i^2}}{t}.
+ \label{eq:speed}
+\end{equation}
+These are local relative-velocity approximations, not a prescription for comparing velocities at widely separated events. Let $f(\mathbf x)$ be the normalized sampling density with respect to local physical volume, so $\int f\,\dd^3x=1$. The resulting speed density is
+\begin{equation}
+ \boxed{P(v\mid t,\mathbf p)=
+ \int f(\mathbf x)\,
+ \delta\!\left(v-\frac{\sqrt{\sum_i p_i^2x_i^2}}{t}\right)\dd^3x}.
+ \label{eq:speeddensity}
+\end{equation}
+Here $\delta$ is the Dirac delta. This is precisely where a particle distribution enters. The BKL map alone does not specify $f$, initial peculiar velocities, an observer, or a physical observation time, and hence does not give a universal speed density.
+
+\takeaway{Geometric stretching, propagating waves, and a distribution of particle speeds are different descriptions requiring different inputs.}
+
+\section{Where does the chaos enter?}
+A single Kasner epoch has an elementary power law. The BKL dynamics arise through the sequence of changing exponents. After ordering the exponents, a parameter $u\geq1$ specifies them:
+\begin{equation}
+ p_1=-\frac{u}{1+u+u^2},\qquad
+ p_2=\frac{1+u}{1+u+u^2},\qquad
+ p_3=\frac{u(1+u)}{1+u+u^2}.
+ \label{eq:u}
+\end{equation}
+The positive magnitude of the negative exponent is the stretching strength
+\begin{equation}
+ \boxed{S(u)=-p_1=\frac{u}{1+u+u^2}},\qquad
+ \boxed{\frac{h(t)}{h(t_0)}=\left(\frac{t_0}{t}\right)^{S(u)}}.
+ \label{eq:S}
+\end{equation}
+The symbol $S$ here is not entropy. It is a dimensionless power-law exponent: larger $S$ means more stretching for a fixed fractional decrease in remaining time.
+
+The ideal epoch map is
+\begin{equation}
+ u_{n+1}=F(u_n),\qquad
+ F(u)=\begin{cases}u-1,&u\geq2,\\[2pt](u-1)^{-1},&1<u<2.\end{cases}
+ \label{eq:map}
+\end{equation}
+It is understood away from terminating or degenerate endpoints. An \emph{era} groups the subtraction steps ending just before the reciprocal reset. Within an era the evolution is orderly. If its last value is $1+x$, the next era starts at $1/x$, whose sensitivity is $|\dd(1/x)/\dd x|=1/x^2$. Repeated resets produce the sensitive dynamics associated with the Gauss map and continued fractions \cite{damour}. Chaos here is deterministic; randomness is not inserted into Eq.~\eqref{eq:map}.
+
+\begin{figure}[tb]
+ \centering\includegraphics[width=\linewidth]{figures/bkl-sequence.pdf}
+ \caption{The central observable $S_n=S(u_n)$ from Eq.~\eqref{eq:map}, initialized numerically at $u_0=2.731984563901728$. Smooth rises within eras coexist with irregular resets and intermittent weak-stretching intervals. The horizontal axis counts epochs, not seconds or remaining proper time. No random forcing is added. This floating-point orbit illustrates the map; roundoff prevents interpreting its late iterates as a certified exact orbit of the printed initial decimal. Lines connect discrete samples for readability.}
+ \label{fig:chaos}
+\end{figure}
+
+Figure~\ref{fig:chaos} makes the distinction visible. Its irregularity is not evidence of experimental noise, and its smooth portions are not exceptions to determinism: both features come from the same map. A noisy-looking plot does not itself prove chaos. Also, not every initial condition has a typical chaotic orbit. For example, $u=(1+\sqrt5)/2$ is fixed by the reciprocal branch. Statistical conclusions below concern typical initial data under a specified invariant measure.
+
+\takeaway{The key link is $u_n\mapsto S(u_n)\mapsto$ directional diameter change. The plot shows the sequence of stretching strengths, not a complete cloud diameter over proper time.}
+
+\section{What do the stretching statistics imply?}
+\subsection{Bounds that do not require a probability model}
+Differentiation gives
+\begin{equation}
+ S'(u)=\frac{1-u^2}{(1+u+u^2)^2}\leq0,
+ \qquad 0<S(u)\leq\frac13,
+ \qquad S(u)\sim\frac1u.
+\end{equation}
+Combining Eqs.~\eqref{eq:volume} and \eqref{eq:S}, and writing $R=V(t_0)/V(t)>1$, yields
+\begin{equation}
+ \boxed{\frac{h(t)}{h(t_0)}=R^{S(u)}\leq R^{1/3}}.
+ \label{eq:stretchvolume}
+\end{equation}
+A thousandfold volume decrease therefore permits at most tenfold stretching along the stretching direction during one ideal epoch. For a volume halving, the diameter multipliers are $2^{1/3}\simeq1.260$ at $u=1$, $2^{2/7}\simeq1.219$ at $u=2$, and $2^{10/111}\simeq1.064$ at $u=10$. The same volume loss need not imply the same shape change.
+
+If a specified sampling scheme has normalized density $f(u)$, then
+\begin{equation}
+ \E[S]=\int_1^\infty S(u)f(u)\dd u,
+ \qquad
+ \E[h/h_0]=\int_1^\infty R^{S(u)}f(u)\dd u
+ \geq R^{\E[S]}.
+ \label{eq:jensen}
+\end{equation}
+The inequality is Jensen's inequality. Averaging an exponent and exponentiating it generally understates the mean multiplier. A smooth statistical density can summarize irregular trajectories without removing their sensitivity to initial conditions. The choice of sampling scheme is essential: equal weights per era, per epoch, and per unit proper time are different operations.
+
+\subsection{Long eras dilute strong stretching}
+An era beginning at $u=k+x$, with integer $k\geq1$ and $0<x<1$, visits
+\begin{equation}
+ k+x,\ k-1+x,\ \ldots,\ 1+x.
+\end{equation}
+Its first stretching strength is $S(k+x)\sim1/k$. Define its total exponent reward
+\begin{equation}
+ A(k,x)=\sum_{j=1}^{k}S(j+x).
+\end{equation}
+Since $S(j+x)=1/j+O(j^{-2})$ uniformly for $0<x<1$,
+\begin{equation}
+ \boxed{A(k,x)=\log k+O(1)},\qquad
+ \boxed{\frac{A(k,x)}{k}\longrightarrow0}.
+ \label{eq:longera}
+\end{equation}
+Thus a long era contains many weak-stretching epochs before its stronger final epochs. The sum grows only logarithmically while the number of epochs grows linearly. Importantly, $A$ sums exponents. It is not a physical logarithmic diameter gain unless the time factors and tracked directions are also specified.
+
+\subsection{A precise sampling law and the vanishing epoch average}
+For the standard era map, the invariant density at era starts is \cite{damour}
+\begin{equation}
+ f_{\rm era}(u)=\frac{1}{\log2}\frac1{u(u+1)},\qquad u\geq1.
+ \label{eq:erameasure}
+\end{equation}
+It induces the era-length distribution
+\begin{equation}
+ \Pr(K=k)=\frac1{\log2}\log\frac{(k+1)^2}{k(k+2)},\qquad
+ \Pr(K\geq k)=\frac{\log(1+1/k)}{\log2}.
+\end{equation}
+The tail is of order $1/k$, so $\E[K]=\infty$. On the other hand, the mean exponent reward of a complete era is finite. Summing the translated densities telescopes:
+\begin{align}
+ \E[A]
+ &=\int_1^\infty S(v)\sum_{j=0}^\infty f_{\rm era}(v+j)\dd v
+ =\frac1{\log2}\int_1^\infty\frac{\dd v}{v^2+v+1}\\
+ &=\boxed{\frac{\pi}{3\sqrt3\log2}\simeq0.8723}.
+ \label{eq:reward}
+\end{align}
+Under the ergodic era measure, finite mean reward combined with infinite mean era length gives
+\begin{equation}
+ \boxed{\frac1N\sum_{n=0}^{N-1}S(u_n)\longrightarrow0
+ \quad\text{for almost every initial condition}.}
+ \label{eq:epochaverage}
+\end{equation}
+A justification is given in the appendix. The induced epoch occupation measure has density proportional to $1/u$ and cannot be normalized on $[1,\infty)$; Eq.~\eqref{eq:erameasure} must not be mislabeled as an equally weighted epoch density.
+
+\takeaway{Every ordinary epoch has a positive stretching exponent, yet its long-run epoch average can vanish. Strong stretching recurs, but occupies a vanishing fraction of epochs under this sampling. This is not a statement that tides vanish or that the cloud stops deforming.}
+
+\section{How can a sequence of exponents become a sequence of shapes?}
+Figure~\ref{fig:chaos} is indexed by epoch number. It supplies neither the physical duration of an epoch nor the identity of a material direction across transitions. Both are needed to reconstruct a cloud.
+
+First, the same exponent can accumulate different stretching. With $S=1/3$, decreasing remaining time from $10$ to $9$ multiplies the stretching diameter by $(10/9)^{1/3}\simeq1.036$; decreasing it from $10$ to $1$ gives $10^{1/3}\simeq2.154$. Second, a direction that stretches in one epoch can contract in the next. Multiplying all positive stretching factors would then splice together different material directions rather than follow one diameter.
+
+\subsection{A fully specified illustrative construction}
+We now add the missing ingredients explicitly, solely to produce a reproducible visualization. Choose a sphere of radius $R_0$, initial diameters $h_{i,0}=2R_0$, and boundaries
+\begin{equation}
+ t_n=T2^{-n},\qquad T=10\ \text{illustrative seconds},
+ \qquad \tau=T-t.
+ \label{eq:clock}
+\end{equation}
+These are equal intervals in logarithmic remaining time. They are not timings predicted by the BKL epoch map.
+
+Keep a fixed diagonal frame labeled $X,Y,Z$. Start with Eq.~\eqref{eq:u} and the same $u_0$ as in Fig.~\ref{fig:chaos}. If $p_j^{(n)}<0$ is the negative exponent in epoch $n$, update at its boundary using the standard Kasner curvature-transition law \cite{uggla}:
+\begin{equation}
+ \boxed{
+ p_j^{(n+1)}=\frac{-p_j^{(n)}}{1+2p_j^{(n)}},\qquad
+ p_i^{(n+1)}=\frac{p_i^{(n)}+2p_j^{(n)}}{1+2p_j^{(n)}}\quad(i\ne j).
+ }
+ \label{eq:bounce}
+\end{equation}
+It preserves both constraints in Eq.~\eqref{eq:constraints} and reproduces the ordered $u$ map after relabeling. In this construction the stretching directions begin $X,Y,X,Z,Y,Z,X,Y,X$. The frame itself is not arbitrarily rotated; the directional roles change. More general frame transport is discussed below.
+
+For $t_{n+1}\leq t\leq t_n$, continuity of the diameters gives the complete history
+\begin{equation}
+ \boxed{
+ h_i(t)=h_{i,0}
+ \left[\prod_{m=0}^{n-1}
+ \left(\frac{t_{m+1}}{t_m}\right)^{p_i^{(m)}}\right]
+ \left(\frac{t}{t_n}\right)^{p_i^{(n)}}.
+ }
+ \label{eq:fullh}
+\end{equation}
+The product carries the earlier stretching and contraction forward. For the chosen clock, it becomes
+\begin{equation}
+ h_i(t)=h_{i,0}\,2^{-\sum_{m<n}p_i^{(m)}}
+ \left(\frac{t}{t_n}\right)^{p_i^{(n)}}.
+\end{equation}
+Each initial particle $\mathbf X$ is placed at
+\begin{equation}
+ x_i(t)=\frac{h_i(t)}{h_{i,0}}X_i,
+ \qquad
+ \sum_i\frac{4x_i(t)^2}{h_i(t)^2}\leq1.
+ \label{eq:cloud}
+\end{equation}
+The boundary is an ellipsoid; its maximum diameter is $\max_i h_i(t)$, which need not be the direction currently stretching. Figure~\ref{fig:cloud} follows the same particle labels and uses an identical spatial scale in every panel.
+
+\begin{figure}[p]
+ \centering\includegraphics[width=.97\linewidth]{figures/cloud-sequence.pdf}
+ \caption{A cloud across idealized epochs generated by Eqs.~\eqref{eq:clock}--\eqref{eq:cloud}. Remaining time is shown, so later snapshots have smaller $t$. The dotted sphere marks the initial size. Red, green, and blue line segments mark the $X,Y,Z$ diameters; particle colors retain their initial identities. The cloud loses volume while the stretching role changes among axes. These are selected steps $0,1,2,3,5,8$, with a fixed camera and scale. The timing and abrupt joining are visualization assumptions, not an exact BKL transition solution.}
+ \label{fig:cloud}
+\end{figure}
+
+For this particular joining prescription, the volume factors telescope:
+\begin{equation}
+ \frac{V(t)}{V_0}
+ =\prod_{m<n}\frac{t_{m+1}}{t_m}\frac{t}{t_n}
+ =\boxed{\frac{t}{T}}.
+ \label{eq:joinedvolume}
+\end{equation}
+This exact global linearity is built into the construction. The metric and cloud size can be continuous while their time derivatives jump at idealized boundaries. Those abrupt joins are not an exact vacuum solution across transitions. A physical reconstruction would resolve the bounces and determine their timing from the gravitational evolution instead of imposing Eq.~\eqref{eq:clock}.
+
+\subsection{The matrix formulation when directions change more generally}
+The necessary ingredients can be combined without restricting them to a permanently diagonal frame. Let $F$ be the deformation matrix mapping initial particle offsets to current physical offsets. Let $R_n$ be an orthogonal matrix specifying the principal directions during epoch $n$ relative to a consistently transported reference frame, and define
+\begin{equation}
+ D_n(r)=\operatorname{diag}(r^{p_1^{(n)}},r^{p_2^{(n)}},r^{p_3^{(n)}}),
+ \qquad A_n(r)=R_nD_n(r)R_n^{\mathsf T}.
+\end{equation}
+In the corresponding piecewise affine model,
+\begin{equation}
+ \boxed{F(t)=A_n(t/t_n)\,A_{n-1}(t_n/t_{n-1})\cdots A_0(t_1/t_0)}.
+ \label{eq:matrix}
+\end{equation}
+For an initial sphere, the three principal diameters are $2R_0\sigma_i(F)$, where $\sigma_i$ are singular values; the maximum diameter is $2R_0\sigma_{\max}(F)$. Volume is $V_0|\det F|$. Because $\det A_n(r)=r^{\sum p_i}=r$, volume telescopes even when the prescribed principal frames differ. Shapes, however, depend on the ordered matrix product. This is a kinematic way to combine clocks, exponents, and directions, not a derivation of the required $R_n$ from Einstein's equations. In Fig.~\ref{fig:cloud}, $R_n=I$ and the exponent labels are updated by Eq.~\eqref{eq:bounce}.
+
+\takeaway{The exponent sequence becomes a shape history only after a clock and a rule for carrying directions have been supplied. A complete physical model must determine those ingredients rather than infer them from the stretching histogram.}
+
+\section{Physical interpretation and observational limits}
+\emph{Could the narrow cloud be the origin of observed jets?} Its shape can resemble a jet, but the resemblance does not supply the mechanism. Our interior cloud remains on infalling trajectories: an increasing separation does not imply outward escape. Astrophysical jets are exterior outflows. Their leading models involve magnetized plasma, accretion, and sometimes extraction of rotational energy. Polarized observations of M87* constrain near-horizon magnetic fields and support magnetically important accretion models \cite{eht}. The test-cloud model contains none of the plasma dynamics needed to launch or collimate a jet, and gives no signal propagating out of the classical event horizon.
+
+\emph{Does a small average $S$ mean weak gravity?} No. In a Kasner epoch the directional scale-factor acceleration is
+\begin{equation}
+ \frac1{a_i}\frac{\dd^2 a_i}{\dd\tau^2}
+ =\frac{p_i(p_i-1)}{t^2}.
+\end{equation}
+The corresponding tidal curvature components have this $t^{-2}$ scale, up to sign convention and the appropriate factors of $c$. They can grow without bound toward the singularity even when an epoch-counted average of $S$ vanishes. Averaging a dimensionless exponent is not the same as averaging physical tidal acceleration.
+
+\emph{What has actually been learned?} Exterior uniqueness does not establish interior mixing. Conditional on a Kasner epoch, the cloud's volume law is geometric and its directional diameters are explicit. Conditional on BKL dynamics, stretching strengths form a deterministic, statistically analyzable sequence. The statistics describe how frequently different directional diameter multipliers would occur for a fixed fractional volume reduction. They are not direct observations, not a universal particle-speed density, and not a cloud trajectory until timing and axis transport are added.
+
+The narrative therefore ends with a precise division of information. Mass and spin characterize the settled vacuum exterior under the uniqueness hypotheses. The Kasner constraints fix an elementary local volume law. The BKL map organizes directional exponents. A physical cloud history requires the richer temporal and geometric data encoded in Eq.~\eqref{eq:matrix}. The visual coexistence of smooth within-era rises and irregular resets is the useful bridge between those statements: simple local laws can generate a complicated sequence without adding random forces.
+
+\appendix
+\section{Why the epoch-counted average vanishes}
+Let era $m$ have length $K_m$ and reward $A_m$, and let $N_M=\sum_{m=1}^M K_m$ count epochs in $M$ completed eras. Under the ergodic invariant era measure, integrability of $A_m$ gives
+\begin{equation}
+ \frac1M\sum_{m=1}^M A_m\longrightarrow\E[A]<\infty.
+\end{equation}
+For every finite cutoff $L$, Birkhoff's theorem applied to $\min(K_m,L)$ gives
+\begin{equation}
+ \liminf_{M\to\infty}\frac{N_M}{M}
+ \geq \E[\min(K,L)].
+\end{equation}
+The right side diverges as $L\to\infty$ because $\E[K]=\infty$. Hence
+\begin{equation}
+ \frac{\sum_{m=1}^M A_m}{N_M}\longrightarrow0.
+\end{equation}
+An observation ending partway through the next era adds at most $O(\log(\ell+1))$ reward from its first $\ell$ epochs. To see this, those first $\ell$ exponents are a subset with terms no larger, in reverse order, than $S(1+x),\ldots,S(\ell+x)$, and $S(j+x)\leq1/j$. Their sum is bounded by the harmonic number $H_\ell$. Thus the unfinished-era contribution divided by the total epoch count also tends to zero, establishing Eq.~\eqref{eq:epochaverage}. Independence between successive eras is not required. Exceptional periodic and terminating trajectories are excluded by the almost-everywhere statement.
+
+\section*{Reproducibility and scope}
+The figures were generated with Python, NumPy, and Matplotlib. Figure~\ref{fig:single} uses exact power laws. Figure~\ref{fig:chaos} uses a direct floating-point iteration of Eq.~\eqref{eq:map}. Figure~\ref{fig:cloud} uses Eq.~\eqref{eq:bounce}, prescribed boundaries $10\,2^{-n}$, and the same 450 uniformly sampled initial particles at every snapshot; sampling affects only the point rendering, not the ellipsoidal geometry. The code checks the two Kasner constraints, consistency of the ordered bounce map, and the constructed volume law. The derivations and figures are explanatory consequences of established model ingredients; no new empirical confirmation or general black-hole-interior theorem is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{uniqueness} P. T. Chru\'sciel, J. L. Costa, and M. Heusler, ``Stationary Black Holes: Uniqueness and Beyond,'' \emph{Living Reviews in Relativity} \textbf{15}, 7 (2012). \href{https://doi.org/10.12942/lrr-2012-7}{doi:10.12942/lrr-2012-7}.
+\bibitem{maldacena} J. M. Maldacena, ``The Large $N$ Limit of Superconformal Field Theories and Supergravity,'' \emph{Advances in Theoretical and Mathematical Physics} \textbf{2}, 231--252 (1998). \href{https://arxiv.org/abs/hep-th/9711200}{arXiv:hep-th/9711200}.
+\bibitem{bkl} V. A. Belinski\u\i, I. M. Khalatnikov, and E. M. Lifshitz, ``Oscillatory approach to a singular point in the relativistic cosmology,'' \emph{Advances in Physics} \textbf{19}, 525--573 (1970). \href{https://doi.org/10.1080/00018737000101171}{doi:10.1080/00018737000101171}.
+\bibitem{ringstrom} H. Ringstr\"om, ``The Bianchi IX attractor,'' \emph{Annales Henri Poincar\'e} \textbf{2}, 405--500 (2001). \href{https://arxiv.org/abs/gr-qc/0006035}{arXiv:gr-qc/0006035}.
+\bibitem{uggla} C. Uggla, H. van Elst, J. Wainwright, and G. F. R. Ellis, ``The past attractor in inhomogeneous cosmology,'' \emph{Physical Review D} \textbf{68}, 103502 (2003). \href{https://arxiv.org/abs/gr-qc/0304002}{arXiv:gr-qc/0304002}.
+\bibitem{damour} T. Damour and O. M. Lecian, ``Statistical properties of cosmological billiards,'' \emph{Physical Review D} \textbf{83}, 044038 (2011). \href{https://arxiv.org/abs/1011.5797}{arXiv:1011.5797}.
+\bibitem{hamilton} A. J. S. Hamilton, ``Mass inflation followed by Belinskii--Khalatnikov--Lifshitz collapse inside accreting, rotating black holes,'' \emph{Physical Review D} \textbf{96}, 084041 (2017). \href{https://arxiv.org/abs/1703.01921}{arXiv:1703.01921}.
+\bibitem{eht} Event Horizon Telescope Collaboration, ``First M87 Event Horizon Telescope Results. VIII. Magnetic Field Structure near the Event Horizon,'' \emph{Astrophysical Journal Letters} \textbf{910}, L13 (2021). \href{https://doi.org/10.3847/2041-8213/abe4de}{doi:10.3847/2041-8213/abe4de}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,134 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\dd}{\mathrm{d}}
+\title{White Holes and the Big Bang\\\large From Time-Reversed Collapse to a Daughter-Universe Conjecture}
+\author{J. R. Landers}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+\begin{abstract}
+Could the universe be a white hole, and could that white hole be the ``other side'' of a black hole? This note develops the questions in sequence. Time reversal exchanges collapsing and expanding geometries, but does not by itself connect them across a singularity. The Big Bang shares a past-directed singular structure with classical white holes, while differing from the vacuum Schwarzschild geometry. A stronger conjecture identifies gravitational collapse in a parent spacetime with the origin of an expanding daughter universe. We explain the additional mathematics this requires, derive a restricted obstruction to a smooth bounce, and distinguish observational constraints from a general exclusion. This is an expository conjectural note, not a new solution of the gravitational field equations.
+\end{abstract}
+
+\section{What does it mean to reverse a black hole?}
+The starting intuition is simple: a black hole is associated with inward collapse, whereas the early universe is associated with expansion. Could reversing the first produce the second? General relativity makes part of this intuition precise. With units $c=1$, its field equations are
+\begin{equation}
+G_{\mu\nu}+\Lambda g_{\mu\nu}=8\pi G T_{\mu\nu},
+\end{equation}
+where $g_{\mu\nu}$ is the spacetime metric, $G_{\mu\nu}$ its Einstein tensor, $T_{\mu\nu}$ the stress-energy tensor, $G$ Newton's constant, and $\Lambda$ the cosmological constant. For time-reversal-compatible matter, reversing the geometry and the matter motion produces another solution. It need not produce the same physical history or the same boundary conditions.
+
+For an uncharged, nonrotating vacuum black hole with $\Lambda=0$, the Schwarzschild metric is
+\begin{equation}
+\dd s^2=-f(r)\dd t^2+f(r)^{-1}\dd r^2+r^2\dd\Omega^2,
+\qquad f(r)=1-\frac{2GM}{r},
+\end{equation}
+where $M>0$ is the mass, $r$ is the areal radius, and $\dd\Omega^2$ is the metric of the unit two-sphere. The horizon lies at $r=2GM$. In its black-hole interior, future-directed causal motion leads toward smaller $r$. In the time-reversed white-hole interior, future-directed motion leads toward larger $r$. Both have positive mass: time reversal does not turn gravity into repulsion \cite{tong}.
+
+For a symmetry sphere of area $A=4\pi r^2$, define its future-directed radial null expansions by
+\begin{equation}
+\theta_\pm=\frac{1}{A}\frac{\dd A}{\dd\lambda_\pm}
+=\frac{2}{r}\frac{\dd r}{\dd\lambda_\pm}.
+\end{equation}
+Here $\lambda_\pm$ parameterize the two future-directed null normal families. In a black-hole interior both expansions are negative: even the outward-directed light front shrinks. In a white-hole interior both are positive: both fronts grow. These are respectively trapped and anti-trapped spheres. \textit{The reversal concerns which future directions spacetime permits, not merely the velocity of expelled matter.}
+
+\newpage
+\section{Why the Big Bang suggests a white hole}
+A classical white hole has a singularity in its past; a classical black hole has one in its future. An expanding Big Bang cosmology also has a past singular limit when its classical equations are extrapolated far enough. This is the first connection, but a shared temporal orientation does not establish identical geometry.
+
+For an exactly homogeneous and isotropic universe, the Friedmann--Lema\^itre--Robertson--Walker (FLRW) metric is
+\begin{equation}
+\dd s^2=-\dd\tau^2+a(\tau)^2
+\left[\frac{\dd\chi^2}{1-k\chi^2}+\chi^2\dd\Omega^2\right].
+\end{equation}
+Here $\tau$ is cosmic proper time, $a$ the scale factor, $\chi$ a dimensionless radial coordinate, and $k\in\{-1,0,1\}$ the spatial-curvature index. With energy density $\rho$, pressure $p$, and $H=\dot a/a$, the classical evolution satisfies
+\begin{align}
+H^2&=\frac{8\pi G}{3}\rho+\frac{\Lambda}{3}-\frac{k}{a^2},\label{friedmann}\\
+\dot\rho+3H(\rho+p)&=0.\label{continuity}
+\end{align}
+Dots denote derivatives with respect to $\tau$. For $k=\Lambda=0$ and a constant equation of state $p=w\rho$, with $w>-1$, these give
+\begin{equation}
+\rho\propto a^{-3(1+w)},\qquad
+ a(\tau)\propto(\tau-\tau_B)^{2/[3(1+w)]},\quad \tau>\tau_B.
+\end{equation}
+Radiation ($w=1/3$) gives $a\propto(\tau-\tau_B)^{1/2}$; pressureless matter ($w=0$) gives exponent $2/3$. The classical limit $a\to0$ is approached toward the past. It occurs throughout the homogeneous spatial slices, rather than at a central point in pre-existing space. Evidence for the hot early universe does not establish the literal singular limit.
+
+The analogy can also be expressed using light fronts. For spatially flat FLRW, the areal radius is $R=a\chi$ and radial light rays obey $\dd\chi/\dd\tau=\pm1/a$. Consequently, their area expansions, using $\tau$ as a nonaffine parameter, are
+\begin{equation}
+\Theta_\pm=\frac{2}{R}(HR\pm1).
+\end{equation}
+During expansion, spheres with $R>H^{-1}$ are anti-trapped. This is a local similarity to a white-hole interior. The Hubble radius $H^{-1}$, however, is not generally an event horizon; anti-trapping alone does not identify the global spacetime as a white hole.
+
+There is also a sharp mathematical distinction. In exact FLRW the Weyl tensor vanishes, whereas in Schwarzschild
+\begin{equation}
+C_{\alpha\beta\gamma\delta}C^{\alpha\beta\gamma\delta}
+=\frac{48G^2M^2}{r^6}>0.
+\end{equation}
+This coordinate-invariant difference prevents identifying the two exact metrics. It does \emph{not} forbid a matter-filled FLRW region embedded in a larger spacetime with a white-hole interpretation. Gibbs constructed a matter-filled cosmological white-hole model \cite{gibbs}. Its existence supplies a mathematical example, not a demonstration that it describes our universe.
+
+\newpage
+\section{Could a black hole have a universe on its other side?}
+The maximally extended, eternal Schwarzschild solution contains two exterior regions, a black-hole interior, and a white-hole interior. Its diagram must not be read as a sequence in which matter falls into the black hole and exits through the white hole. An observer entering its black-hole interior reaches the future singularity; there is no classical continuation through it within that solution. A black hole formed by stellar collapse need not contain the eternal solution's past white-hole region \cite{tong}.
+
+Thus ``the other side'' requires an additional hypothesis. It could mean an expanding region following collapse through a nonsingular transition, possibly with a causal future distinct from the parent's exterior. We formulate the stronger idea as follows:
+
+\begin{quote}
+\textbf{Daughter-universe conjecture.} Gravitational collapse in a parent spacetime can undergo a nonsingular transition into an expanding cosmological region. Our hot Big Bang arose from such a transition. A white-hole interpretation additionally requires an appropriate past-horizon structure in the completed spacetime.
+\end{quote}
+
+This separates three claims: collapse can avoid a singularity; expansion can follow; and the result can possess the global geometry of a white hole or daughter universe. A model proving one claim need not prove the others. Black-to-white transition proposals exist, including the construction of Haggard and Rovelli \cite{haggard}; an outward bounce into an existing exterior is not automatically a new universe.
+
+\subsection*{A restricted mathematical obstruction to the transition}
+Suppose, specifically, that the transition can be approximated by a smooth FLRW bounce in classical Einstein gravity. At a strict, nondegenerate minimum of $a$,
+\begin{equation}
+a_b>0,\qquad H_b=0,\qquad
+\dot H_b=\frac{\ddot a_b}{a_b}>0.
+\end{equation}
+The second Friedmann relation is
+\begin{equation}
+\dot H=-4\pi G(\rho+p)+\frac{k}{a^2}.\label{hdot}
+\end{equation}
+For a \emph{spatially flat} bounce, $k=0$, it follows immediately that
+\begin{equation}
+\dot H_b>0\quad\Longrightarrow\quad \rho_b+p_b<0.
+\end{equation}
+For a perfect fluid, the null energy condition is $T_{\mu\nu}\ell^\mu\ell^\nu\geq0$ for all null $\ell^\mu$, equivalent to $\rho+p\geq0$. Ordinary matter satisfying this condition therefore cannot generate this flat FLRW bounce in classical general relativity. Equation~\eqref{friedmann} also requires $\rho_b=-\Lambda/(8\pi G)$ when $k=0$. These are constraints on an assumed model, not a theorem excluding every black-hole-to-universe transition \cite{ijjas}.
+
+Positive spatial curvature changes the conclusion: for $k=+1$, Eq.~\eqref{hdot} allows $\dot H_b>0$ without violating the null energy condition when $a_b^{-2}>4\pi G(\rho_b+p_b)$, provided the other equations hold. Modified gravitational dynamics or quantum corrections can also change the assumptions. A black-hole interior need not be FLRW in the first place. \textit{The obstacle tells us which assumptions a proposed transition must justify or replace; it does not supply the missing transition.}
+
+\newpage
+\section{What could rule it out, and what remains open?}
+The phrase ``the universe is a white hole'' covers inequivalent models. An exact vacuum Schwarzschild identification fails as a description of a matter-filled FLRW cosmos. The stronger daughter-universe conjecture is not settled by that failure. Conversely, the absence of a blanket exclusion provides no evidence that the conjecture is true.
+
+A concrete model must pass several linked tests. First, it must reproduce the nearly isotropic expansion observed today. In homogeneous anisotropic cosmologies, Planck temperature and polarization data strongly constrain residual shear \cite{saadeh}. For example, the regular tensor mode in that analysis obeys $(\sigma_{T,\mathrm{reg}}/H)_0<10^{-6}$ at 95\% confidence, where $\sigma_{T,\mathrm{reg}}$ measures that mode's shear and subscript $0$ denotes today. This is a model-specific bound, not a universal constraint on every possible early transition. An initially anisotropic geometry could be viable only if its subsequent evolution suppresses the observable anisotropy appropriately.
+
+Second, expansion alone is insufficient. A model must recover the thermal history required by light-element abundances, the cosmic microwave background, and structure formation. The detailed microwave-background spectra provide a particularly demanding benchmark for alternatives to standard cosmology \cite{planck}. Third, the transition and any proposed horizon must survive an appropriate perturbation analysis. Classical white-hole instability results concern specified exterior conditions and incoming disturbances; applying them to a whole cosmological construction requires checking those assumptions \cite{eardley}.
+
+Finally, the geometric pieces must actually fit. Across a non-null matching hypersurface without a thin shell, the induced metric $h_{ab}$ and extrinsic curvature $K_{ab}$ must satisfy
+\begin{equation}
+[h_{ab}]=0,\qquad [K_{ab}]=0,
+\end{equation}
+where brackets denote the difference between the two sides, with a consistent normal convention. If the second condition fails, a surface stress-energy is required; null matching requires its own formalism. Merely drawing a contracting region beside an expanding one does not construct a solution.
+
+The discussion therefore moves from an analogy to a precise research question. A white hole supplies the time-reversed causal pattern of a black hole. The Big Bang supplies an expanding cosmology with a classical past singular limit. Joining gravitational collapse to such expansion requires new dynamics or a carefully justified classical construction, a global causal geometry, and agreement with observations. \textbf{The open conjecture is that our expanding universe is the cosmological continuation of collapse elsewhere. The mathematical task is to construct that continuation and derive a distinguishing observable.}
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{tong} D. Tong, \emph{Lectures on General Relativity}, Sec.~6, University of Cambridge. \url{https://www.damtp.cam.ac.uk/user/tong/gr.html}.
+\bibitem{gibbs} P. E. Gibbs, ``A White Hole Model of the Big Bang'' (1998), \href{https://arxiv.org/abs/gr-qc/9803014}{arXiv:gr-qc/9803014}.
+\bibitem{haggard} H. M. Haggard and C. Rovelli, ``Black hole fireworks: quantum-gravity effects outside the horizon spark black to white hole tunneling,'' \emph{Phys. Rev. D} \textbf{92}, 104020 (2015), \href{https://arxiv.org/abs/1407.0989}{arXiv:1407.0989}.
+\bibitem{ijjas} A. Ijjas and P. J. Steinhardt, ``Classically stable non-singular cosmological bounces,'' \emph{Phys. Rev. Lett.} \textbf{117}, 121304 (2016), \href{https://arxiv.org/abs/1606.08880}{arXiv:1606.08880}.
+\bibitem{saadeh} D. Saadeh et al., ``How isotropic is the Universe?,'' \emph{Phys. Rev. Lett.} \textbf{117}, 131302 (2016), \href{https://arxiv.org/abs/1605.07178}{arXiv:1605.07178}.
+\bibitem{planck} Planck Collaboration, ``Planck 2018 results. I. Overview and the cosmological legacy of Planck,'' \emph{Astron. Astrophys.} \textbf{641}, A1 (2020), \href{https://arxiv.org/abs/1807.06205}{arXiv:1807.06205}.
+\bibitem{eardley} D. M. Eardley, ``Death of White Holes in the Early Universe,'' \emph{Phys. Rev. Lett.} \textbf{33}, 442 (1974), \href{https://doi.org/10.1103/PhysRevLett.33.442}{doi:10.1103/PhysRevLett.33.442}.
+\end{thebibliography}
+\endgroup
+\end{document}

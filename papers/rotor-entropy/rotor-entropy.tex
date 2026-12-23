@@ -1,0 +1,315 @@
+% Self-contained manuscript. Compile twice with pdflatex.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stretching, Cancellation, and Entropy in the Weakly Kicked Rotor},pdfauthor={J. R. Landers}}
+\linespread{1.035}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Entropy in the weakly kicked rotor}
+\fancyhead[R]{\small J.\ R.\ Landers}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem*{claim}{Proposed bound}
+\newtheorem*{conj}{Conjecture}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\av}{\mathcal G}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\arcosh}{arcosh}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Stretching, Cancellation, and Entropy\\[4pt] in the Weakly Kicked Rotor\par}
+\vspace{10pt}
+{\large J. R. Landers}\par
+\vspace{4pt}
+{\small December 21, 2026}
+\end{center}
+\begin{abstract}
+A rotor receives a weak kick once per unit time. How much information about its initial state does a long record of its motion reveal per kick? For a fixed rectangular grid the unforced rotor generates at most polynomially many records. We ask whether arbitrarily weak kicks can make that count grow exponentially. For the standard map, a third of phase space has a locally expanding eigenvalue bounded away from one at each fixed positive kick strength. Yet successive kicks can undo one another's stretching. We quantify this loss by grouping kicks into blocks of doubling length. We then give a proposed proof of an upper bound $C\exp(-cK^{-1/3})$ on metric entropy at small kick strength $K$. The argument combines cancellation near rational rotations, Hamiltonian interpolation, and a moving basis for tangent vectors. A sharper two-sided estimate on the scale $\exp(-c/\sqrt K)$ remains conjectural. In particular, the upper bound allows zero entropy.
+\end{abstract}
+
+\section{What makes a prediction difficult?}
+A harmonic oscillator, a chaotic gravitational triple, a sum over particle orderings, and a quantum spin chain illustrate four different demands on prediction. For the oscillator one can evaluate $x(t)=A\cos\omega t+B\sin\omega t$ directly. Along a chaotic orbit, an error amplified by $e^{\lambda t}$ costs roughly $\lambda t/\log 2$ additional bits of initial precision. Listing all $n!$ orderings takes superexponentially many outputs, even if a weighted sum admits shortcuts. For certain families of spin chains, deciding whether a spectral gap survives the infinite-size limit is undecidable \cite{gap}.
+
+These examples suggest two questions. How fast does the number of distinguishable histories grow? How long must we observe the system to settle a particular question? Counting histories addresses the first. Even an exact count need not give a runtime bound or a stopping rule for the second.
+
+We study the first question for a system in which a single parameter controls the departure from regular motion. Write $\T=\R/(2\pi\mathbb Z)$. A kick changes the momentum $p$, then the rotor turns through its new momentum. On $\T^2$ this gives the standard map
+\begin{equation}\label{map}
+ p'=p+K\sin\theta,\qquad \theta'=\theta+p',\qquad
+ F_K(\theta,p)=(\theta',p').
+\end{equation}
+Both coordinates are reduced modulo $2\pi$. We ask how rapidly its entropy can emerge as $K$ increases from zero. The central difficulty is to connect the stretching seen in a single kick to what survives after arbitrarily many kicks.
+
+\paragraph{Contributions.}
+We express the surviving rate as a sum of losses subtracted from the one-step rate, then use short returns near rational rotations to estimate it. The argument exploits a special feature of the sine kick. Its leading contributions cancel over a full rational period. This permits a longer range of periods in the estimate.
+\newpage
+\section{From observable histories to tangent vectors}
+Use normalized area $d\mu=d\theta\,dp/(2\pi)^2$, which $F=F_K$ preserves since $\det DF=1$. A finite measurable partition $\mathcal P$ represents a detector that reports one symbol per kick. The cells of $\mathcal P_n=\bigvee_{j=0}^{n-1}F^{-j}\mathcal P$ collect all starting points giving the same $n$ symbols. Define
+\[
+ H_n=-\sum_{A\in\mathcal P_n}\mu(A)\log\mu(A),\qquad
+ N_{\rm eff}(n)=e^{H_n},\qquad
+ \av(K)=\sup_{\mathcal P}\lim_{n\to\infty}\frac{\log N_{\rm eff}(n)}{n}.
+\]
+We use natural logarithms and $0\log0=0$. If $M$ records occur equally often, $N_{\rm eff}=M$. Rare records contribute less. The limit exists by subadditivity. The supremum gives Kolmogorov--Sinai entropy in nats per kick.
+
+For the Euclidean operator norm, let
+\begin{equation}\label{L}
+ L_n=\frac1n\int_{\T^2}\log\norm{DF^n(x)}\,d\mu(x),\qquad
+ \lambda_+(x)=\lim_{n\to\infty}\frac1n\log\norm{DF^n(x)}.
+\end{equation}
+The multiplicative ergodic theorem gives the limit almost everywhere. The two exponents sum to zero. Pesin's entropy formula for smooth volume-preserving maps \cite{pesin} and dominated convergence therefore give
+\begin{equation}\label{pesin}
+ \av(K)=\int\lambda_+\,d\mu=\lim_{n\to\infty}L_n=\inf_{n\geq1}L_n .
+\end{equation}
+Indeed, the integrands after division by $n$ lie in $[0,\log\sup_x\norm{DF(x)}]$. The last equality uses subadditivity of $nL_n$, by the chain rule and invariance of area.
+
+\begin{prop}[Cancellation across time scales]\label{cancel}
+Put $D_n=L_n-L_{2n}$. Then $D_n\geq0$ and for every integer $m\geq0$,
+\begin{equation}\label{tail}
+ \av(K)=L_{2^m}-\sum_{j=m}^{\infty}D_{2^j}.
+\end{equation}
+\end{prop}
+\begin{proof}
+For $A=DF^n(x)$ and $B=DF^n(F^nx)$, area invariance gives
+\[
+ 2nD_n=\int\log\frac{\norm B\,\norm A}{\norm{BA}}\,d\mu(x)\geq0.
+\]
+Sum the differences through scale $2^r$ and use \eqref{pesin} as $r\to\infty$.
+\end{proof}
+
+Each block can have its own most expanded direction. The output of the first block need not point along the preferred input of the second. The ratio in the proof measures exactly the resulting loss. The individual losses depend on the chosen norm, while their subtraction in \eqref{tail} gives the same entropy in every fixed equivalent norm.
+
+\paragraph{A numerical scale for the loss.}
+For the unforced rotor, the exact formula derived next gives the following values in nats per kick. Each entry in the last row is the difference between consecutive entries in the row above, using $L_{32}$ for the final column.
+\begin{center}
+\small
+\begin{tabular*}{.83\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Block length $n$ & 1 & 2 & 4 & 8 & 16\\
+\midrule
+$L_n(0)$ & 0.4812 & 0.4407 & 0.3609 & 0.2618 & 0.1735\\
+$D_n(0)$ & 0.0405 & 0.0798 & 0.0991 & 0.0883 & 0.0652\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\newpage
+\subsection{What would a change in growth look like?}
+Imagine dividing the angle and momentum axes into equal intervals and labeling each grid cell with a letter. Start the rotor many times, sampling initial states uniformly. Read the cell at time zero and after each kick. Two runs that both yield $ABCD$ count as one history, even if their exact trajectories differ. A run yielding $ABCE$ first becomes distinguishable from them at the fourth reading.
+
+\paragraph{Without kicks.}
+Fix a rectangular grid $\mathcal P$ with $b$ angular and $d$ momentum intervals. When $K=0$ the $j$th reading sees
+\[
+ (\theta_j,p_j)=(\theta_0+jp_0,p_0)\pmod{2\pi}.
+\]
+How many distinct length-$n$ records can that simple shear produce? Draw in the plane of initial conditions every boundary across which a reading changes. Each angular boundary $\alpha$ at time $j$ gives one closed curve
+\[
+ \theta_0+jp_0=\alpha\pmod{2\pi}.
+\]
+Curves from times $i<j$ meet at $j-i$ points per pair, since subtracting their equations fixes $(j-i)p_0$ modulo $2\pi$. Each curve also meets each of the $d$ momentum boundaries once. A new curve with $s$ intersections adds at most $s+1$ regions, one per new arc or uncut loop. Ignoring boundaries of zero area, the number $W_n$ of records of positive probability therefore satisfies
+\[
+ N_{\rm eff}(n,0;\mathcal P)\leq W_n
+ \leq d+bn(1+d)+b^2\!\!\sum_{0\leq i<j<n}(j-i)
+ =d+bn(1+d)+b^2\frac{n^3-n}{6}.
+\]
+The first inequality follows because entropy on $W_n$ outcomes is at most $\log W_n$. The grid can distinguish more initial states as we wait, but it gains at most $3\log n+O(1)$ nats over the whole record.
+
+\paragraph{With kicks.}
+Write $h_{\mathcal P}(K)=\lim_n H_n/n$. If $\av(K)>0$, some finite rectangular grid has $h_{\mathcal P}(K)>0$. Indeed, successively refined dyadic grids generate the Borel sets. For any finite partition $\mathcal A$, the chain rule gives
+$h_{\mathcal A}\leq h_{\mathcal P}+H_\mu(\mathcal A\mid\mathcal P)$, and the conditional entropy on the right tends to zero under these refinements. For such a detecting grid,
+\[
+ N_{\rm eff}(n,K;\mathcal P)=\exp\!\big(nh_{\mathcal P}(K)+o(n)\big).
+\]
+\textbf{If the conjecture holds, an arbitrarily weak kick can change the growth of distinguishable histories from at most polynomial to exponential.} For each small $K>0$ we compare the same grid with and without kicks. The required resolution may depend on $K$. The conjecture predicts a change in long-run behavior even when a short record looks regular.
+
+\paragraph{What would an observer notice?}
+Count information in bits by dividing $H_n$ by $\log 2$. Without kicks the average bits per reading tend to zero. For a grid with positive rate, every additional bit takes about $(\log 2)/h_{\mathcal P}(K)$ kicks on average in the long run. Each such bit doubles the effective number of histories. Even when that interval is enormous, it remains finite for fixed positive rate.
+\newpage
+\section{How much can local instability tell us?}
+With $K=0$ the momentum is constant, but nearby momenta generate a growing angular separation. Direct multiplication gives
+\begin{equation}\label{shear}
+ DF_0^n=\begin{pmatrix}1&n\\0&1\end{pmatrix},\qquad
+ L_n(0)=\frac{\arsinh(n/2)}{n}\sim\frac{\log n}{n}.
+\end{equation}
+Indeed the largest singular value is $(\sqrt{n^2+4}+n)/2$. Every finite $L_n(0)$ is positive, yet the entire one-step rate $L_1(0)=\arsinh(1/2)$ disappears in \eqref{tail}.
+
+\paragraph{Frequent visits to an expanding region.}
+For $K>0$ write
+\[
+ J_K(\theta)=DF_K(\theta,p)=
+ \begin{pmatrix}1+K\cos\theta&1\\K\cos\theta&1\end{pmatrix}.
+\]
+On $A=\{\cos\theta\geq1/2\}$, the trace is at least $2+K/2$. Since the determinant is one, the larger eigenvalue has logarithm at least $\arcosh(1+K/4)$. How often does an orbit see such a matrix? By Birkhoff's theorem the frequency $f_A(x)=\lim_{n\to\infty}n^{-1}\sum_{j<n}{\bf1}_A(F^jx)$ exists almost everywhere and integrates to $\mu(A)=1/3$. For $B=\{f_A\geq1/6\}$,
+\[
+ \tfrac13\leq\mu(B)+\tfrac16(1-\mu(B)),\qquad \mu(B)\geq\tfrac15.
+\]
+Thus frequent visits occur on appreciable area, without assuming ergodicity. But the matrices $\operatorname{diag}(2,1/2)$ and $\operatorname{diag}(1/2,2)$ both expand a direction and multiply to the identity. Visit counts alone cannot control a product.
+
+\begin{prop}[Uniform upper bound]\label{elementary}
+For $K>0$, $\av(K)\leq\arcosh(1+K/2)\leq\sqrt K$.
+\end{prop}
+\begin{proof}
+Set $S=\operatorname{diag}(\sqrt K,1)$. Entrywise absolute values satisfy
+\[
+ |SJ_K(\theta)S^{-1}|\leq
+ B_K=\begin{pmatrix}1+K&\sqrt K\\\sqrt K&1\end{pmatrix}.
+\]
+The conjugated product is bounded entrywise in modulus by $B_K^n$, hence in norm by $\rho(B_K)^n$ since $B_K$ is symmetric and nonnegative. The fixed change of basis contributes $o(1)$ after taking logarithms and dividing by $n$. Now $\log\rho(B_K)=\arcosh(1+K/2)$ and $\cosh t\geq1+t^2/2$. Apply \eqref{pesin}.
+\end{proof}
+
+The fixed point $(0,0)$ attains the first bound on its exponent, but has zero area. More generally, put $C_K=\{x:\lambda_+(x)>0\}$. For $\mu(C_K)>0$,
+\[
+ \av(K)=\mu(C_K)\,\overline\lambda_+(K),\qquad
+ \overline\lambda_+(K)=\frac{1}{\mu(C_K)}\int_{C_K}\lambda_+\,d\mu .
+\]
+A rotor can have low entropy because few initial states exhibit sustained expansion, because expansion is weak where it occurs, or both. The uniform bound controls only the intensity. The next argument constructs one long block whose \emph{average} rate is small.
+\newpage
+\section{A proposed stretched exponential upper bound}
+\begin{claim}
+There are $C,c,K_0>0$ such that for $0<K<K_0$,
+\begin{equation}\label{main}
+ 0\leq\av(K)\leq C\exp(-cK^{-1/3}).
+\end{equation}
+\end{claim}
+We give the argument in detail for scrutiny. The key input is a theorem of Gelfreich and Vieiro \cite{gv} on approximating an analytic map close to the identity by an autonomous Hamiltonian flow. We derive the entropy estimate here. It is distinct from the interpolation theorem itself.
+
+The proof uses two clocks. The first counts $q$ kicks until a nearby rational rotation returns. The second counts a much larger number $N$ of kicks, common to all initial states. The first lets us build a local approximation. The second lets us apply the infimum in \eqref{pesin}.
+
+\subsection{Finding a short approximate return}
+Fix a sufficiently small constant $a>0$ and put $Q=\lfloor aK^{-1/3}\rfloor$. Constants denoted by $C,c$ may change between estimates but are independent of the chart and $K$. By Dirichlet approximation, for each $p$ there is a reduced rational rotation $r=2\pi m/q$ with
+\[
+ 1\leq q\leq Q,\qquad |p-r|\leq\frac{2\pi}{qQ},\qquad u=qQ(p-r).
+\]
+Distances use a local lift. The bound follows by placing the $Q+1$ residues $jp$ in $Q$ equal arcs and subtracting two in one arc. There are $O(Q^2)$ charts modulo $2\pi$. Their inner strips $|u|\leq2\pi$ cover the torus.
+
+Let $G$ denote $F_K^q$ in one such chart with $2\pi m$ removed from the lifted angle. We work on fixed strips larger than the inner strip, say $|u|<20$, and with a fixed small complex neighborhood in each variable. We allow fixed reductions of these domains when taking derivatives. In the order $(\theta,u)$ we claim
+\begin{equation}\label{return}
+ G(\theta,u)=(\theta,u)+Q^{-1}(u,0)+O(a^3/Q).
+\end{equation}
+Indeed, the recursions are
+\[
+ u_{j+1}=u_j+KqQ\sin\theta_j,\qquad
+ \theta_{j+1}=\theta_j+r+u_{j+1}/(qQ).
+\]
+For $j\leq q$, $|u_j-u|\leq CKq^2Q\leq Ca^3$ and $|\theta_j-\theta-jr|\leq C/Q$. These estimates close by induction since the change in imaginary angle stays below one for large $Q$, keeping sine and cosine uniformly bounded. The angular remainder after $q$ steps is at most $Ca^3/Q$. For $q>1$ the sum of $\sin(\theta+jr)$ over $0\leq j<q$ vanishes by the geometric series. Hence
+\[
+ |u_q-u|\leq CKqQ\sum_{j<q}|\theta_j-\theta-jr|
+ \leq CKq^2\leq Ca^3/Q.
+\]
+For $q=1$ the kick is $O(KQ)=O(a^3/Q^2)$. This proves \eqref{return}. Over a complete cycle the leading kicks balance, leaving only the error from the rotor drifting off its rational schedule. The exponent $1/3$ arises because $KQ^3$ must stay small in this construction. It need not describe the true asymptotic rate.
+\newpage
+\subsection{An approximately conserved energy in each chart}
+The coordinate change multiplies the area form by a constant. The scaled kick and drift are exact symplectic on the cylinder. In fact, writing $U=u+KqQ\sin\theta$ and $\Theta=\theta+r+U/(qQ)$ gives
+\[
+ U\,d\Theta-u\,d\theta=d\big[-KqQ\cos\theta+U^2/(2qQ)\big].
+\]
+Composition and the lifted angle translation preserve exactness. Write $(\Theta,U)=G(\theta,u)$ from now on. By \eqref{return} and Cauchy's estimates, $\partial_u U=1+O(a^3/Q)$. Solving for $u$ at fixed $(\theta,U)$ is analytic on a uniformly smaller strip by contraction. Exactness gives a periodic generating function $S(\theta,U)$ with
+\[
+ u=U+S_\theta,\qquad\Theta=\theta+S_U,\qquad
+ (S_U,-S_\theta)=(U/Q,0)+O(a^3/Q).
+\]
+Indeed the differential of $S$ is $d[U(\Theta-\theta)]-(U\,d\Theta-u\,d\theta)$, with zero period. This checks the mixed-coordinate hypothesis in \cite[Thm.~5.1]{gv}.
+
+For clarity, that theorem on a fixed complex neighborhood with $\norm{\nabla S}\leq b$ small gives a Hamiltonian field $X_H=(H_u,-H_\theta)$ whose time-one flow $\Phi$ satisfies
+\[
+ \norm{G-\Phi}\leq Cb e^{-c/b},\qquad
+ \norm{X_H-(S_u,-S_\theta)}\leq Cb^2.
+\]
+Here $S$ is evaluated at $(\theta,u)$, and norms are supremum norms on smaller domains. The Hamiltonian is periodic in the angle by exactness \cite[App.~C]{gv}. Apply the estimates with $b=C/Q$, leaving a fixed complex margin around $|u|\leq 14$. Cauchy's estimates on the interior give, for $h=QH$ and $Y=(h_u,-h_\theta)$,
+\begin{equation}\label{interp}
+ \norm{G-\Phi}_{C^1}\leq Ce^{-cQ},\qquad
+ \norm{h-u^2/2}_{C^2}\leq C(a^3+Q^{-1}).
+\end{equation}
+We fixed the additive constant by $h(0,0)=0$. Take $a$ small and then $Q$ large so the second bound is at most $1/2$. In particular $h_{uu}\geq1/2$.
+
+\paragraph{Why the chart remains valid.}
+Since $h\circ\Phi=h$ and $D\Phi\,Y=Y\circ\Phi$, \eqref{interp} implies on $|u|\leq12$
+\begin{equation}\label{defect}
+ |h\circ G-h|+\norm{DG\,Y-Y\circ G}\leq E,\qquad E=e^{-\gamma Q}
+\end{equation}
+for some fixed $\gamma>0$, decreased to absorb constants. An orbit starting in the inner strip has $h\leq2\pi^2+1/2$. A first exit from $|u|<12$ would have $h\geq72-1/2$ and lie within $|u|<14$ by \eqref{return}. Thus no exit is possible for $M$ returns with $ME<1$. Only the return points need to stay in this strip.
+
+\paragraph{Why approximate a direction?}
+The estimate for $Y$ comes from differentiating the flow identity $\Phi\circ\Phi_H^t=\Phi_H^t\circ\Phi$ at $t=0$ and multiplying by $Q$. It compares tangent vectors along the actual return orbit one step at a time. Directly comparing two long orbits would allow early errors to grow at every subsequent return. Here the vector field supplies a fresh reference direction at the current point. This is useful except where the field nearly vanishes.
+\newpage
+\subsection{Controlling the derivative over many returns}
+Set $\delta=E^{1/5}$ and $N=\lfloor\delta^{-1/2}\rfloor$. This is a single observation length in \emph{kicks} for all charts. By \eqref{defect}, $NE<1$. In each chart set
+\[
+ Z=\{(\theta,u): |u|\leq12,\ \norm{Y(\theta,u)}<\delta\}.
+\]
+For fixed $\theta$, $|h_u|<\delta$ occupies an interval of length at most $4\delta$ since $h_{uu}\geq1/2$. Thus $\mu(Z)\leq C\delta/(qQ)$ in original coordinates. Discard the union, over all charts, of the sets $F^{-jq}Z$ for $0\leq j\leq\lfloor N/q\rfloor$. Invariance and the union bound give discarded area at most $CQ^2(N+1)\delta$. This estimate needs no independence of visits.
+
+\paragraph{A basis adapted to the flow.}
+At a retained return point $z$, let $R$ rotate by $\pi/2$, put $s=\delta^3$, and take the matrix of column vectors
+\[
+ P(z)=\big[Y(z),\ sRY(z)/\norm{Y(z)}^2\big],\qquad
+ M=P(Gz)^{-1}DG(z)P(z).
+\]
+The columns are orthogonal and $\det P=s$. Thus $\det M=1$. We show why the change of basis does not accumulate an uncontrolled error. Write $z'=Gz$. The two rows of $P(z')^{-1}$ have norms $1/\norm{Y(z')}$ and $\norm{Y(z')}/s$. Projecting the defect in \eqref{defect} onto them and using $\norm{DG}\leq C$ gives
+\[
+ |M_{11}-1|\leq E/\delta,\qquad |M_{21}|\leq CE/s,\qquad
+ |M_{12}|\leq Cs/\delta^2.
+\]
+The identity $M_{22}=(1+M_{12}M_{21})/M_{11}$ now gives $\norm{M-I}\leq C\delta$. Consecutive bases cancel in products. Only the endpoints cost a factor $C/s$, since $\norm P\leq C$ and $\norm{P^{-1}}\leq C/s$. For $\ell=\lfloor N/q\rfloor$,
+\[
+ \log\norm{DG^\ell}\leq C+3|\log\delta|+C\ell\delta .
+\]
+
+\paragraph{Returning to the original coordinates.}
+The linear rescaling costs at most $Q^2$ in norm. The fewer than $q$ remaining kicks cost at most $Q\log B$ in log norm, where $B>1$ bounds $\norm{DF_K}$ uniformly for $0<K<1$. On the discarded set simply use $N\log B$. Integrating and using \eqref{pesin} gives
+\begin{equation}\label{final}
+ \av(K)\leq L_N\leq C\left[\delta+
+ \frac{Q+|\log\delta|}{N}+Q^2(N+1)\delta\right]\leq C'e^{-c'Q}.
+\end{equation}
+Here $|\log\delta|=\gamma Q/5$, so each polynomial factor is absorbed by decreasing $c'$. Since $Q\asymp K^{-1/3}$, this concludes the proposed argument for \eqref{main}.
+
+\paragraph{Why stop at this length?}
+Increasing $N$ dilutes the cost of the endpoint bases and the incomplete return. It also increases the area of initial states we have to discard. Ignoring polynomial factors, these costs are $1/N$ and $N\delta$. Our choice balances the two. We need only one such length because every $L_N$ bounds the limiting entropy from above. No passage to infinite time within a chart is required. A million simulated trajectories can yield at most a million observed histories. Averaging tangent growth lets us bound the entropy without listing all those records.
+\newpage
+\section{What would establish a transition to chaos?}
+Write $\eta(K)=\sum_{j\geq0}D_{2^j}/L_1$. By \eqref{shear} and continuity, $L_1(K)\to\arsinh(1/2)>0$. Thus the proposed estimate \eqref{main} would imply
+\[
+ 0\leq 1-\eta(K)=\frac{\av(K)}{L_1(K)}\leq C e^{-cK^{-1/3}},
+ \qquad \lim_{K\downarrow0} K^{-b}\av(K)=0\quad(b>0).
+\]
+In particular, any power law with a nonzero leading coefficient would be too large. With $T=1/\av$ and $1/0=\infty$, the same estimate gives $T\geq C^{-1}e^{cK^{-1/3}}$. This measures kicks per nat at the asymptotic rate. The shear example explains why it cannot be used as a guaranteed time to detect chaos.
+
+\paragraph{Why consider a different exponent?}
+Near $p=0$ set $\epsilon=\sqrt K$ and $p=\epsilon y$. Then $y'=y+\epsilon\sin\theta$ and $\theta'=\theta+\epsilon y'$. On the time scale $t=n\epsilon$ this scheme approaches the pendulum with Hamiltonian $y^2/2+\cos\theta$. Its separatrix divides rotation from oscillation. For the map the stable and unstable branches split, with exponentially small transversality on the $\epsilon^{-1}$ scale \cite{split}. This local geometry suggests the following stronger question about area averages.
+
+\begin{conj}
+There are constants $0<c_1<c_2$ such that, for all sufficiently small $K>0$,
+\[
+ \exp(-c_2/\sqrt K)\leq\av(K)\leq\exp(-c_1/\sqrt K).
+\]
+\end{conj}
+
+Both inequalities remain open in this argument. To see what a lower bound requires, define $A_t=\{x:\lambda_+(x)\geq t\}$. By Proposition~\ref{elementary} and integration of level sets,
+\[
+ \av(K)=\int_0^{\sqrt K}\mu(A_t)\,dt\ \geq\ t\,\mu(A_t)
+ \quad(0<t\leq\sqrt K).
+\]
+A positive lower bound needs sustained expansion on positive area. A single transverse intersection cannot supply that area. Conversely, the strong expansion at large kicks studied in \cite{large} leaves the small-kick question unresolved. The upper bound limits how fast the detector can gain information. The lower bound would show that some detector keeps gaining it at a positive rate, however weak the kick.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1.5pt}
+\bibitem{gap} J. Bausch, T. Cubitt, A. Lucia and D. P\'erez-Garc\'ia.
+\href{https://doi.org/10.1103/PhysRevX.10.031038}{Undecidability of the spectral gap in one dimension}. \emph{Phys. Rev. X} \textbf{10} (2020), 031038.
+\bibitem{pesin} Ya. B. Pesin. \href{https://doi.org/10.1070/RM1977v032n04ABEH001639}{Characteristic Lyapunov exponents and smooth ergodic theory}. \emph{Russian Math. Surveys} \textbf{32} (1977), no.~4, 55--114.
+\bibitem{gv} V. Gelfreich and A. Vieiro. \href{https://doi.org/10.3934/dcds.2026004}{Nekhoroshev theory and discrete averaging}. \emph{Discrete Contin. Dyn. Syst.} \textbf{50} (2026), 132--160. Numbering follows \href{https://arxiv.org/abs/2411.02190v1}{arXiv:2411.02190v1}.
+\bibitem{split} V. G. Gelfreich. \href{https://doi.org/10.1007/s002200050553}{A proof of the exponentially small transversality of the separatrices for the standard map}. \emph{Comm. Math. Phys.} \textbf{201} (1999), 155--216.
+\bibitem{large} S. Slijep\v cevi\'c. Positivity of metric entropy of the standard map at large parameters. Preprint (2026), \href{https://arxiv.org/abs/2611.09361}{arXiv:2611.09361}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

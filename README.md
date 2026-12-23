@@ -1,0 +1,38 @@
+# Black Hole Dynamics
+
+Research manuscripts, supporting figures, and notes on black hole interiors,
+collapse, cosmology, and dynamical systems.
+
+## Layout
+
+- `papers/`: one directory per paper, containing its LaTeX source and supplied
+  compiled PDF. Supporting scripts and figures stay with the paper that uses them.
+  - `bkl-collapse/`: *Order and Chaos in Free Fall Inside a Black Hole*.
+  - `black-hole-interiors/`: black hole interiors manuscript, Python figure
+    generators, and `figures/`; see its `README.txt` for build details.
+  - `interior-exterior-reconstruction/`: reconstruction manuscript and its
+    supporting figure, `reconstruction.pdf`.
+  - `rotor-entropy/`: weakly kicked rotor manuscript.
+  - `white-holes-and-the-big-bang/`: white holes and cosmology note.
+- `assets/images/`: standalone PNG illustrations.
+- `notes/`: narrative outline and planning notes.
+
+## Building
+
+Run LaTeX from the relevant paper directory so relative figure paths resolve.
+Use a LaTeX installation with the packages listed in each source. For example:
+
+```sh
+cd papers/rotor-entropy
+pdflatex rotor-entropy.tex
+pdflatex rotor-entropy.tex
+```
+
+The black hole interiors figure scripts require Python 3, NumPy, and Matplotlib.
+Run `python make_figures.py` from `papers/black-hole-interiors/` to regenerate
+its three publication figures.
+
+The supplied paper PDFs and figure PDFs are intentionally included for version
+control. Temporary LaTeX output, Python caches, and local environments are ignored.
+Sources and supplied PDFs have been preserved; the PDFs have not been rebuilt
+or checked for correspondence with the sources.
