@@ -39,7 +39,6 @@ its three publication figures.
 The lognormal figure script requires Python 3, NumPy 2.0 or newer, SciPy,
 and Matplotlib. Run `python make_lognormal_figure.py` from
 `papers/lognormal-interior-exterior/` to regenerate its PDF and PNG figure.
-No compiled manuscript PDF was supplied for the lognormal paper.
 
 The supplied paper PDFs and figure PDFs are intentionally included for version
 control. Temporary LaTeX output, Python caches, and local environments are ignored.
