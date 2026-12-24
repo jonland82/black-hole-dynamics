@@ -9,19 +9,19 @@ An addendum to *A Lognormal Interior and Its Exterior Gravity*, recording the qu
 
 The example compares spherical lognormal profiles with different spreads and the same integrated gravitational mass. Their enclosed masses differ inside the cloud, so their internal collapse histories differ. Their spherical vacuum exteriors are identical.
 
-For physical total mass \(M\), the exterior radial and transverse tidal coefficients are
+For physical total mass $M$, the exterior radial and transverse tidal coefficients are
 
-\[
+$$
 \mathcal T_R(R)=\frac{2GM}{R^3},
 \qquad
 \mathcal T_\perp(R)=-\frac{GM}{R^3}.
-\]
+$$
 
 Changing the profile's concentration or spread at fixed total mass does not change these coefficients. If the total masses differ, the exterior radial tidal difference is
 
-\[
+$$
 \Delta\mathcal T_R(R)=\frac{2G(M_1-M_2)}{R^3}.
-\]
+$$
 
 That difference identifies a change in total mass. It does not identify the radial shape of the distribution.
 
@@ -31,64 +31,64 @@ This applies to the entire spherical vacuum exterior geometry, including orbital
 
 Consider a truncated gamma shell profile
 
-\[
+$$
 \frac{dm_\gamma}{dr}=C r^{k-1}e^{-r/\theta},
 \qquad 0<r<b,
-\]
+$$
 
-where \(\theta>0\), and \(C\) normalizes the integrated mass to \(M\). Choosing \(k>3\) makes the corresponding initial dust density tend to zero at the center. Let \(\gamma(k,x)\) denote the lower incomplete gamma function. Then
+where $\theta>0$, and $C$ normalizes the integrated mass to $M$. Choosing $k>3$ makes the corresponding initial dust density tend to zero at the center. Let $\gamma(k,x)$ denote the lower incomplete gamma function. Then
 
-\[
+$$
 C=\frac{M}{\theta^k\gamma(k,b/\theta)},
 \qquad
 m_\gamma(r)=M\frac{\gamma(k,r/\theta)}{\gamma(k,b/\theta)}.
-\]
+$$
 
-The gamma and lognormal enclosed masses generally differ for \(0<r<b\), while
+The gamma and lognormal enclosed masses generally differ for $0<r<b$, while
 
-\[
+$$
 m_\gamma(b)=m_{\rm LN}(b)=M.
-\]
+$$
 
 For the collapsing dust model used in the note, the shell acceleration in physical units is
 
-\[
+$$
 \ddot{\mathcal R}(\tau,a)
 =-\frac{Gm(a)}{\mathcal R(\tau,a)^2}.
-\]
+$$
 
 Consequently, changing the profile changes the internal motion. Both profiles still match to the same Schwarzschild vacuum exterior at equal total gravitational mass.
 
 ## 3. A proof covering all admissible spherical profiles
 
-Set \(G=c=1\). In a general spherically symmetric spacetime, write
+Set $G=c=1$. In a general spherically symmetric spacetime, write
 
-\[
+$$
 ds^2=h_{AB}(y)dy^A dy^B+r(y)^2d\Omega^2.
-\]
+$$
 
 The geometric Misner–Sharp mass is
 
-\[
+$$
 m=\frac r2\left(1-h^{AB}\partial_A r\,\partial_B r\right).
-\]
+$$
 
 Einstein's equations imply that this mass is constant on a connected spherical vacuum region. Birkhoff's theorem identifies that region locally with Schwarzschild. With the asymptotically flat exterior and time normalization assumed in our note,
 
-\[
+$$
 ds^2=-\left(1-\frac{2M}{R}\right)dT^2
 +\left(1-\frac{2M}{R}\right)^{-1}dR^2+R^2d\Omega^2.
-\]
+$$
 
-Thus two admissible spherical interiors matched to vacuum exteriors with the same \(M\) have isometric exterior geometries.
+Thus two admissible spherical interiors matched to vacuum exteriors with the same $M$ have isometric exterior geometries.
 
 In the particular initial comoving dust slice of our construction, where areal radius equals the shell coordinate,
 
-\[
+$$
 m(r)=4\pi\int_0^r s^2\rho_0(s)\,ds.
-\]
+$$
 
-Equal boundary values \(m(b)=M\) therefore imply equal exterior metrics for lognormal, gamma, uniform, exponential, or other admissible spherical profiles.
+Equal boundary values $m(b)=M$ therefore imply equal exterior metrics for lognormal, gamma, uniform, exponential, or other admissible spherical profiles.
 
 **Scope of the proof.** The geometric argument establishes spherical vacuum exterior uniqueness. The density integral above uses the dust slice specified in the note. In general relativity, an arbitrary density function alone does not specify a spacetime. Initial spatial geometry, extrinsic curvature, matter motion, and the Einstein constraints must also be supplied. Equal proper rest mass alone is not a substitute for equal exterior gravitational mass.
 
@@ -96,39 +96,39 @@ Equal boundary values \(m(b)=M\) therefore imply equal exterior metrics for logn
 
 Allow an angular distortion of a spherical lognormal density,
 
-\[
+$$
 \rho(r,\theta)=\rho_{\rm LN}(r)
 \left[1+\epsilon P_2(\cos\theta)\right],
 \qquad
 P_2(x)=\frac{3x^2-1}{2}.
-\]
+$$
 
-For \(|\epsilon|<1\), the density remains nonnegative. In the Newtonian or weak-field approximation, the angular integral of \(P_2\) vanishes, so this deformation preserves the mass integral. Its axisymmetric quadrupole moment is
+For $|\epsilon|<1$, the density remains nonnegative. In the Newtonian or weak-field approximation, the angular integral of $P_2$ vanishes, so this deformation preserves the mass integral. Its axisymmetric quadrupole moment is
 
-\[
+$$
 Q_2=\int \rho(r,\theta)r^2P_2(\cos\theta)\,dV
 =\frac{4\pi\epsilon}{5}\int_0^b r^4\rho_{\rm LN}(r)\,dr.
-\]
+$$
 
-For \(R>b\), the potential is
+For $R>b$, the potential is
 
-\[
+$$
 \Phi(R,\theta)=-\frac{GM}{R}
 -\frac{GQ_2}{R^3}P_2(\cos\theta),
-\]
+$$
 
 and the radial acceleration is
 
-\[
+$$
 g_R=-\frac{GM}{R^2}
 -\frac{3GQ_2}{R^4}P_2(\cos\theta).
-\]
+$$
 
 There is also an angular component,
 
-\[
+$$
 g_\theta=-\frac{3GQ_2}{R^4}\sin\theta\cos\theta.
-\]
+$$
 
 This gives a concrete same-mass example with distinct exterior gravity in the weak-field regime. A time-dependent quadrupole can also generate gravitational radiation.
 
@@ -146,11 +146,11 @@ The radiating example already contains exterior gravitational perturbations in i
 
 Our classical example gives a many-to-one map,
 
-\[
+$$
 \text{interior mass profile}
 \longmapsto
 \text{exterior classical metric}.
-\]
+$$
 
 This creates no contradiction. Exterior measurements provide incomplete information while distinctions can remain in the interior.
 
@@ -158,11 +158,11 @@ The quantum information paradox concerns the complete evolution through black ho
 
 For example,
 
-\[
+$$
 \langle\psi_1|\psi_2\rangle=0
 \quad\Longrightarrow\quad
 \langle U\psi_1|U\psi_2\rangle=0.
-\]
+$$
 
 Unitarity preserves all inner products, a stronger requirement than injectivity. Hawking's semiclassical evaporation calculation produces tension with that requirement when the final radiation is treated as the entire remaining system.
 
