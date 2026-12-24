@@ -12,10 +12,14 @@ collapse, cosmology, and dynamical systems.
     generators, and `figures/`; see its `README.txt` for build details.
   - `interior-exterior-reconstruction/`: reconstruction manuscript and its
     supporting figure, `reconstruction.pdf`.
+  - `lognormal-interior-exterior/`: *A Lognormal Interior and Its Exterior
+    Gravity*, supporting PDF and PNG figure, and Python figure generator.
   - `rotor-entropy/`: weakly kicked rotor manuscript.
   - `white-holes-and-the-big-bang/`: white holes and cosmology note.
 - `assets/images/`: standalone PNG illustrations.
 - `notes/`: narrative outline and planning notes.
+  - `interior-exterior-additional-context.md`: addendum to the lognormal
+    manuscript on exterior gravity and information.
 
 ## Building
 
@@ -31,6 +35,11 @@ pdflatex rotor-entropy.tex
 The black hole interiors figure scripts require Python 3, NumPy, and Matplotlib.
 Run `python make_figures.py` from `papers/black-hole-interiors/` to regenerate
 its three publication figures.
+
+The lognormal figure script requires Python 3, NumPy 2.0 or newer, SciPy,
+and Matplotlib. Run `python make_lognormal_figure.py` from
+`papers/lognormal-interior-exterior/` to regenerate its PDF and PNG figure.
+No compiled manuscript PDF was supplied for the lognormal paper.
 
 The supplied paper PDFs and figure PDFs are intentionally included for version
 control. Temporary LaTeX output, Python caches, and local environments are ignored.

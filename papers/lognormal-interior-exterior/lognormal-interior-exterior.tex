@@ -1,0 +1,90 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[colorlinks=false,hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{.5em}{}
+\begin{document}
+\begin{center}
+{\Large\bfseries A Lognormal Interior and Its Exterior Gravity}\\[5pt]
+J. R. Landers\\[3pt]
+December 24, 2026
+\end{center}
+\vspace{-6pt}
+\textbf{Abstract.} We prescribe a spherical lognormal distribution of mass in a collapsing cloud and derive its exterior geometry. The profile changes the enclosed mass and interior shell dynamics, but its vacuum exterior depends only on the integrated mass. This supplies an explicit forward example for a program relating black hole interior deformation to exterior gravity: distinct internal profiles can produce exactly the same outside tides. The construction is a spherical dust benchmark, rather than a realization of generic BKL chaos.
+
+\section{The forward question}
+Our broader program studies local stretching, volume collapse, and the possible relationship between interior geometry and exterior observables \cite{interior,reconstruction}. Here we reverse the reconstruction question: \emph{given a specific mass profile inside, what gravitational field follows outside?} We use general relativity with zero cosmological constant, spherical symmetry, pressureless matter, and a vacuum exterior. Set $G=c=1$; gravitational mass then has units of length. The profile below is a snapshot on a spacelike comoving slice, not a static configuration behind a horizon.
+
+\section{Prescribing a lognormal interior}
+Let $r$ denote areal radius on the chosen initial slice, and put all matter within $0<r<b$. Specify the \emph{gravitational mass per radial shell}, rather than the density itself, by
+\begin{equation}
+ \frac{dm}{dr}=\frac{M}{Z\sigma\sqrt{2\pi}\,r}
+ \exp\!\left[-\frac{\ln^2(r/r_0)}{2\sigma^2}\right],
+ \qquad Z=\Phi\!\left(\frac{\ln(b/r_0)}{\sigma}\right).
+ \label{profile}
+\end{equation}
+Here $M>0$ is total mass, $r_0>0$ sets the radial scale, $\sigma>0$ sets the logarithmic spread, and $\Phi$ is the standard normal cumulative distribution function. Integration gives
+\begin{equation}
+ \boxed{m(r)=\frac{M}{Z}\Phi\!\left(\frac{\ln(r/r_0)}{\sigma}\right),
+ \qquad m(b)=M.}\label{mass}
+\end{equation}
+In the dust construction below, the initial density is $\rho_0(r)=m'(r)/(4\pi r^2)$. It tends to zero at the center despite the explicit powers of $r$ in the denominator. The truncation makes the exterior exactly vacuum.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{lognormal-interior-figure.pdf}
+\vspace{-9pt}
+\caption{Two interiors with $b=M$, $r_0=M/4$, and $\sigma=0.35$ (solid) or $0.70$ (dashed). Their shell profiles and enclosed masses differ. Their exterior radial tidal coefficient $\mathcal T_R=2M/R^3$ is identical, so the right panel contains one common curve. The matter boundary is inside the Schwarzschild horizon $R=2M$.}
+\end{figure}
+
+\newpage
+\section{Interior dynamics and matching to vacuum}
+An exact local realization is collapsing Lema\^itre--Tolman--Bondi dust \cite{ltb}. Let $a$ label shells, $\tau$ be comoving proper time, and $\mathcal R(\tau,a)$ be their areal radius. Choose the marginally bound case:
+\begin{equation}
+ ds^2=-d\tau^2+\mathcal R_{,a}^{\,2}da^2+\mathcal R^2d\Omega^2,
+ \quad \dot{\mathcal R}=-\sqrt{\frac{2m(a)}{\mathcal R}},
+ \quad 4\pi\rho=\frac{m_{,a}}{\mathcal R^2\mathcal R_{,a}}.
+ \label{ltb}
+\end{equation}
+Set $\mathcal R(0,a)=a$ and use Eq.~\eqref{mass} with $r=a$. Since $\dot m(a)=0$, Einstein's equations give
+\begin{equation}
+ \ddot{\mathcal R}=-\frac{m(a)}{\mathcal R^2},\qquad
+ \mathcal R(\tau,a)=\left[a^{3/2}-\frac32\sqrt{2m(a)}\,\tau\right]^{2/3}.
+\end{equation}
+Different lognormal profiles therefore produce different shell velocities, accelerations, and collapse histories. These expressions describe the regular evolution before shell crossing or shell focusing; the profile need not remain lognormal. At $a=b$, dust matches to a Schwarzschild vacuum with mass $m(b)=M$. For $b<2M$, the collapsing boundary is already inside the vacuum horizon. This is a dynamical construction and does not interpret Schwarzschild radius as a static interior spatial coordinate.
+
+\section{The resulting local gravity outside}
+By spherical vacuum uniqueness (Birkhoff's theorem) \cite{birkhoff}, the exterior at $R>\max(\mathcal R(\tau,b),2M)$ has metric
+\begin{equation}
+ \boxed{ds^2=-f(R)dT^2+f(R)^{-1}dR^2+R^2d\Omega^2,
+ \qquad f(R)=1-\frac{2m(b)}{R}=1-\frac{2M}{R}.}
+\end{equation}
+Time $T$ is normalized at infinity. In the local orthonormal frame of a static exterior observer, the instantaneous tidal relative accelerations of neighboring freely falling particles are
+\begin{equation}
+ \boxed{\ddot\xi_{\hat R}=\frac{2M}{R^3}\xi_{\hat R},\qquad
+ \ddot\xi_{\hat\theta,\hat\phi}=-\frac{M}{R^3}\xi_{\hat\theta,\hat\phi}.}
+ \label{tides}
+\end{equation}
+These express radial stretching and transverse compression. The proper acceleration needed to hover is $a_{\rm stat}=M/[R^2\sqrt{1-2M/R}]$. For physical mass $M_{\rm phys}$, substitute $M=GM_{\rm phys}/c^2$ and multiply geometric acceleration coefficients by $c^2$; Eq.~\eqref{tides} then contains $GM_{\rm phys}/R^3$.
+
+\section{Role in the interior--exterior program}
+The complete forward chain here is $m'(r)\longrightarrow m(r)\longrightarrow m(b)=M\longrightarrow g_{\rm ext}\longrightarrow$ local tides. At fixed $M$ and $b$, changing $r_0$ or $\sigma$ changes the interior while leaving every exterior quantity above unchanged. Spherical collapse also emits no gravitational waves. Consequently, exterior measurements cannot recover this lognormal shape within the model.
+
+The earlier BKL work concerns sequences of local Kasner deformations near a singularity; this dust example does not derive those sequences. Its purpose is to establish a controlled baseline: richer interior evolution need not imply richer exterior structure. Any proposed BKL exterior signature must identify additional information that survives the symmetry and matching constraints, and derive it in a consistent joint solution. This note establishes a forward calculation and its degeneracy, not a new exterior signature or an outward signal from behind the horizon.
+
+\vspace{-4pt}
+\begin{thebibliography}{4}\footnotesize
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{interior} J. R. Landers, \emph{Black Hole Interiors: From Exterior Simplicity to Chaotic Deformation}, companion manuscript (2026).
+\bibitem{reconstruction} J. R. Landers, \emph{Reconstructing a Black Hole Exterior from Interior Geometry}, companion manuscript (2026).
+\bibitem{ltb} I. Bochicchio and V. Faraoni, \emph{Cosmological expansion and local systems: a Lema\^itre--Tolman--Bondi model}, Gen. Relativ. Gravit. \textbf{44}, 1479--1487 (2012), arXiv:1111.5266.
+\bibitem{birkhoff} K. Schleich and D. M. Witt, \emph{What does Birkhoff's theorem really tell us?}, arXiv:0910.5194 (2009).
+\end{thebibliography}
+\end{document}
