@@ -1,0 +1,220 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=black,citecolor=teal,
+pdftitle={Global Boundary Constraints on Interior Deformation and Exterior Black Hole Multipoles},
+pdfauthor={J. R. Landers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Interior deformation and exterior multipoles}
+\fancyhead[R]{\small J. R. Landers}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\newcommand{\dd}{\mathrm d}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dk}{\delta\kappa}
+\newcommand{\ms}{M_\odot}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Global Boundary Constraints on Interior\\[4pt]
+Deformation and Exterior Black Hole Multipoles\par}
+\vspace{8pt}
+{\large J. R. Landers\par}
+{\small Research draft \quad December 26, 2026}
+\end{center}
+
+\begin{quotation}\small
+\textbf{Abstract.} Can the shape of a gravitational field reveal whether two black holes share a future boundary? We reconstruct the Kerr mass and spin magnitude from local curvature and relate the exterior mass quadrupole to the intrinsic geometry of a horizon section. Stationary vacuum uniqueness leaves no independent quadrupole at fixed mass and spin. A scaling argument also rules out selecting a fixed nonzero area from connectedness alone in a scale-free family. We then introduce a conditional matching law on a boundary component. It predicts a specific mass dependence of the quadrupole and a cancellation in the leading inspiral phase. A worked example using published GW241011 parameters illustrates why the two component coefficients must generally be allowed to differ. Equality of the inferred areas would remain compatible with a universal local coupling.
+\end{quotation}
+
+\section{Which part of the geometry could be measured?}
+Consider two black holes that never meet. Give an observer outside each hole the mass $m$, angular momentum magnitude $|J|$ and mass quadrupole $Q$ of the settled object. Could these measurements tell the observers that their respective infall histories end on the same component of the future boundary?
+
+We use the future chronological boundary, whose points are the pasts $I^-(\gamma)$ of future-inextendible timelike paths, equipped with the chronological topology \cite{harris}. In the companion collapse papers \cite{companion}, distinct such pasts can belong to a connected set. Connectivity permits paths to have different lifetimes, different curvature histories and different endpoint labels. The question here is what would force a \emph{number} to be shared across that set.
+
+In units $G=c=1$ use $a=J/m$ with a chosen axial orientation, $\chi=a/m$, and write
+\begin{equation}
+ Q=-\kappa m^3\chi^2,\qquad \dk=\kappa-1 .
+\end{equation}
+The sign convention gives $Q<0$ for an oblate Kerr source. At $\chi=0$ the spin-induced moment vanishes and its coefficient cannot be inferred from that moment. We use stationary, asymptotically flat moments for the isolated reference object and the corresponding spin-induced coefficients in a binary inspiral model. A cosmological spacetime has no automatic identification of each local coefficient with a multipole at spatial infinity. Such an identification would need a matching calculation in a region small compared with the cosmological curvature radius.
+
+\newpage
+\section{Recovering rotation from the interior}
+The earlier Schwarzschild calculation \cite{companion} used a specified freely falling cloud with stretching per logarithmic volume loss $S=m/(3m-2r)$. That scalar alone cannot supply a general rotation measurement. In a parallel transported frame let $\Xi$ map initial separations to Jacobi fields along the central geodesic. Before a caustic,
+\begin{equation}
+ \ddot\Xi=-E\Xi,\qquad B=\dot\Xi\Xi^{-1},\qquad
+ E=-\dot B-B^2,\qquad E_{ij}=C_{\hat i\hat0\hat j\hat0}
+\end{equation}
+in vacuum. The dots are proper-time derivatives. A full deformation record recovers the electric tidal tensor relative to this observer. To use the following construction also requires the magnetic Weyl tensor, obtainable in principle with additional frames, and spatial as well as temporal derivatives. Watching a single cloud change its axis lengths does not provide these data.
+
+\textbf{An inversion in exact Kerr.} Adopt the dual orientation of Abdelqader and Lake \cite[App.~A]{lake}. Contract the Weyl tensor $C$ with itself and its dual and write
+\begin{equation}
+ W=C_{abcd}C^{abcd}+i\,{}^\star C_{abcd}C^{abcd}
+ =\frac{48m^2}{(r+i a\cos\theta)^6},\qquad
+ x+iy=\left(\frac{48}{W}\right)^{1/6}.
+\end{equation}
+Choose the root by continuous continuation from large positive $r$ with $x>0$ and $y/x\to0$. The branch is part of the input to this local formula. At an isolated point the phase of $W$ alone leaves a discrete ambiguity. On this branch $x=r/m^{1/3}$ and $y=a\cos\theta/m^{1/3}$. Put
+\[
+ D=x^2+y^2,\qquad p=D\,\nabla_b x\nabla^b x,\qquad
+ q=D\,\nabla_b y\nabla^b y .
+\]
+With $\Sigma=r^2+a^2\cos^2\theta$, $\Delta=r^2-2mr+a^2$, the inverse Kerr metric gives $g^{rr}=\Delta/\Sigma$ and $g^{\theta\theta}=1/\Sigma$. Hence
+\begin{equation}
+ p=\frac{\Delta}{m^{4/3}},\qquad
+ q=\frac{a^2\sin^2\theta}{m^{4/3}},\qquad
+ p-q+2x=\frac{D}{m^{2/3}} .
+\end{equation}
+Defining $h=D/(p-q+2x)$ now gives
+\begin{equation}
+ \boxed{\quad m=h^{3/2},\qquad r=x\sqrt h,\qquad
+ a^2=h^2q+h y^2,\qquad |J|=m\sqrt{a^2}.\quad}
+ \label{inv}
+\end{equation}
+The signed norm $p$ becomes negative between the Kerr horizons. Replacing it by its absolute value destroys the reconstruction. The formula uses regular points with $r>0$ and extends across regular horizons by continuity. At $a=0$ both $y$ and $q$ vanish. These identities illustrate the established invariant reconstruction method. They do not infer Kerr membership from a single set of local data.
+
+\textbf{An interior example.} In a fixed length unit take $x=1$, $y=0.40$, $p=-0.36$ and $q=0.48$. Then $D=1.16$ and $p-q+2x=1.16$, so $h=1$. Equation (\ref{inv}) gives $m=r=1$ and $a^2=0.48+0.16=0.64$. The point lies between $r_-=0.4$ and $r_+=1.6$. Taking $a>0$ gives $\cos\theta=1/2$. The exterior mass quadrupole predicted by the next section is $-0.64$ in cubic length units.
+
+\newpage
+\section{The shape of a Kerr horizon and its exterior field}
+For $|a|<m$ let $r_+=m+\sqrt{m^2-a^2}$ and $R_A^2=r_+^2+a^2=2mr_+$. A spatial cut of the stationary outer horizon has area $4\pi R_A^2$. With $\mu=\cos\theta$ its intrinsic metric is
+\begin{equation}
+ \dd\sigma^2=\frac{R_A^4}{F(\mu)}\,\dd\mu^2+F(\mu)\,\dd\phi^2,
+ \qquad F(\mu)=\frac{R_A^4(1-\mu^2)}{r_+^2+a^2\mu^2}.
+\end{equation}
+This follows by restricting the Kerr metric to a regular horizon cut. The area element is $R_A^2\,\dd\mu\,\dd\phi$. Differentiating the circumference radius $\sqrt F$ twice in meridional proper distance yields the Gaussian curvature
+\begin{equation}
+ \K=-\frac{F''}{2R_A^4}
+ =\frac{R_A^2(r_+^2-3a^2\mu^2)}{(r_+^2+a^2\mu^2)^3}.
+\end{equation}
+In particular, the poles acquire negative curvature for $|\chi|>\sqrt3/2$. An intrinsic curvature profile avoids the need to embed this surface in Euclidean three-space.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{horizon.pdf}
+\end{center}
+{\small\textbf{Figure 1.} Exact Kerr horizon sections. Faster rotation concentrates positive curvature near the equator. Each curve has area-weighted mean one in the displayed units. The curves represent theoretical spin choices.}
+
+The equatorial circumference is $C_e=2\pi R_A^2/r_+=4\pi m$. Thus the horizon area and circumference give a second route to the exterior parameters. Using the Kerr mass quadrupole \cite{krish},
+\begin{equation}
+ \boxed{m=\frac{C_e}{4\pi},\qquad
+ a^2=R_A^2-\frac{R_A^4}{4m^2},\qquad Q_{\rm Kerr}=-ma^2.}
+ \label{horizon}
+\end{equation}
+For a round Schwarzschild horizon $R_A=2m$ and $Q=0$. The curvature reconstruction in (\ref{inv}) and the intrinsic one in (\ref{horizon}) yield the same predicted exterior moment. The equality uses the field solution throughout. Horizon shape and distant multipoles are different geometric quantities, and neither formula carries a signal from inside the hole to an external detector.
+
+\newpage
+\section{What connectedness can constrain}
+\textbf{A restriction at fixed mass and spin.} Consider the class covered by stationary vacuum uniqueness, for example a four-dimensional, asymptotically flat, analytic, stationary vacuum black hole with an appropriately regular exterior ($I^+$-regular in \cite{uniqueness}) and a connected, nondegenerate event horizon. The domain of outer communications is Kerr. Here connectedness of an event horizon is a separate assumption from connectedness of a future chronological boundary.
+
+Selecting a subclass by any additional condition on the future boundary can remove solutions or constrain which masses and spins occur. Every surviving exterior still has $Q=-J^2/m$. At fixed $(m,J)$ this leaves no independent quadrupole shift. This argument applies to an isolated reference solution. A binary in motion or an entire universe containing many holes lies outside those uniqueness hypotheses.
+
+\textbf{A scale obstruction.} Suppose a proposed class is closed under constant rescalings of all lengths by $\lambda>0$, as for scale-free vacuum equations with suitably rescaled data. The rescaling $g\mapsto\lambda^2g$ preserves timelike curves and chronological pasts. Hence it preserves the future boundary and its topology. In physical length units the moments transform as
+\[
+ (m,J,Q)\mapsto(\lambda m,\lambda^2J,\lambda^3Q),\qquad
+ \kappa\mapsto\kappa,\qquad m^2\dk\mapsto\lambda^2m^2\dk .
+\]
+Thus connectivity alone cannot select the same specified nonzero value of $m^2\dk$ across this class. Equality of several such quantities \emph{within} one solution is scale covariant, so this argument leaves that possibility open. A fixed cosmological constant introduces its own scale and changes the rescaling premise.
+
+\textbf{A minimal extra condition.} Let $\B$ be a connected component of the proposed boundary. Associate to each spinning object a nonempty set of endpoints $E_i\subset\B$. This association itself requires an interior model. Introduce a real, locally constant scalar $b$ on $\B$ with dimensions of area, and impose the matching rule
+\begin{equation}
+ b(e)=m_i^2\dk_i=-\frac{Q_i-Q_{{\rm Kerr},i}}{m_i\chi_i^2},
+ \qquad e\in E_i,\qquad \chi_i\ne0 .
+ \label{match}
+\end{equation}
+Local constancy means that every point has a neighborhood on which $b$ is constant. Any nonempty level set is open and its complement is open, so connectedness forces a single value. Consequently
+\begin{equation}
+ \boxed{\dk_i=\frac{b}{m_i^2},\qquad
+ Q_i=-m_i^3\chi_i^2-b\,m_i\chi_i^2.}
+ \label{law}
+\end{equation}
+Continuity alone would allow $b$ to vary. Equation (\ref{match}) and local constancy are additional physical postulates. We have no evolution or boundary field equation deriving them. In the Kerr class above they force $b=0$. A nonzero value requires relaxing some of those hypotheses, and the Kerr inversion cannot then be assumed exact for the modified object.
+
+\newpage
+\section{A change in the tidal field and the inspiral phase}
+To see what the proposed residual looks like outside, take the leading Newtonian multipole potential $\Phi=-m/r-Q P_2(\cos\theta)/r^3+\cdots$ in mass-centered coordinates, with $P_2(z)=(3z^2-1)/2$. At fixed mass and spin the shift from (\ref{law}) gives
+\[
+ \delta\Phi=\frac{b\,m\chi^2}{r^3}P_2(\cos\theta),\qquad
+ \delta(\partial_r^2\Phi)=\frac{12b\,m\chi^2}{r^5}P_2(\cos\theta).
+\]
+The radial tidal correction has opposite signs at the poles and equator, and zero angular mean. This is a far-field expansion. Extrapolating it to the horizon would not produce a consistent interior metric.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{contrast.pdf}
+\end{center}
+{\small\textbf{Figure 2.} Two nonzero laws calibrated to agree at $10\,\ms$. At $20\,\ms$ a shared area gives a quarter of the excess predicted by a common fractional shift. The dot is a chosen calibration point. No detector data enter this figure.}
+
+\textbf{Binary prediction.} Let $M=m_1+m_2$ be the source total mass, $\eta=m_1m_2/M^2$ and $v=[\pi(1+z)Mf]^{1/3}$ at detector frequency $f$ and redshift $z$. For quasi-circular, aligned or antialigned spins, keep only the leading change in the TaylorF2 quadrupole term. With the phase convention of \cite[Eq.~6]{vaglio}, its second post-Newtonian contribution relative to Kerr is
+\begin{align}
+ \delta\Psi(f)&=\frac{3}{128\eta v^5}\left[-50 v^4
+ \sum_{i=1}^2 \left(\frac{m_i}{M}\right)^2\chi_i^2\dk_i\right] \nonumber\\
+ &=-\frac{75b}{64\,m_1m_2\,v}\left(\chi_1^2+\chi_2^2\right).
+ \label{phase}
+\end{align}
+The second line follows because each factor $m_i^2$ cancels its own denominator in (\ref{law}). At equal spin magnitudes the lighter and heavier components contribute equally to this correction. A common fractional shift instead weights the components by $m_i^2$. The phase correction vanishes for two zero spins. Other possible changes to conservative dynamics and gravitational radiation have been set to zero in this illustrative waveform model.
+
+\newpage
+\section{Which observation could distinguish the laws?}
+\textbf{A single leading coefficient is degenerate.} For one binary at fixed intrinsic parameters, let $d$ denote the common value of $\dk_1=\dk_2$ in a competing model. The first line of (\ref{phase}) is identical for the two prescriptions if
+\begin{equation}
+ d_{\rm eff}=\frac{b}{m_{\rm eff}^2},\qquad
+ m_{\rm eff}^2=\frac{m_1^2\chi_1^2+m_2^2\chi_2^2}{\chi_1^2+\chi_2^2}.
+ \label{eff}
+\end{equation}
+This identity requires at least one nonzero spin. At this order one event alone cannot distinguish the two free amplitudes. For two binaries $A,B$ with unequal effective masses, the shared area predicts $m_{{\rm eff},A}^2d_A-m_{{\rm eff},B}^2d_B=0$. A common fractional correction predicts $d_A-d_B=0$. Both hold at the Kerr null. If the measured effective masses occupy a narrow range, the two tests have little power to separate the laws.
+
+\textbf{A component test.} If higher-order structure or spin precession provides independent information on both moments, define $\kappa_s=(\kappa_1+\kappa_2)/2$, $\kappa_a=(\kappa_1-\kappa_2)/2$, $q_m=m_2/m_1\le1$. Equation (\ref{law}) requires
+\begin{equation}
+ \boxed{(1+q_m^2)\kappa_a+(1-q_m^2)(\kappa_s-1)=0 .}
+ \label{null}
+\end{equation}
+The expression stays finite at the Kerr null. Unequal masses increase the potential contrast, but a nearly spinless secondary makes its coefficient difficult to measure.
+
+\textbf{A scale check with GW241011.} The LIGO--Virgo--KAGRA analysis \cite{event} reports a primary source mass near $19.6\,\ms$, mass ratio near $0.30$, primary spin magnitude near $0.78$ and primary tilt near $31^\circ$. Using these marginal summaries as nominal inputs and the illustrative $b=\ms^2$ of Figure 2 gives
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Component & Nominal mass & Assumed $\dk_i=b/m_i^2$ & Kerr $\dk_i$\\
+\midrule
+Primary & $19.60\,\ms$ & $0.00260$ & 0\\
+Secondary & $5.88\,\ms$ & $0.02892$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The illustrative secondary excess is about eleven times larger. Its spin is poorly constrained, so this ratio alone says little about detectability. The secondary mass here is a product of two reported central values. Neither row is a measured departure. The appreciable tilt also rules out treating (\ref{phase}) as an adequate event waveform.
+
+At this nominal mass ratio the component relation is $\kappa_a\simeq-0.835(\kappa_s-1)$ for every $b$. A common fractional shift instead traces the line $\kappa_a=0$. These lines intersect at the Kerr point. A joint measurement could distinguish the directions even if the magnitude of $b$ were unknown.
+
+The symmetric test in GWTC-4.0 \cite{catalog} fixes $\kappa_a=0$. At unequal masses (\ref{null}) then permits only the Kerr value. Published marginalized intervals from that test cannot be read directly as bounds on $b$. A fit should impose the mass dependence before marginalization and use the source masses, allowing for uncertainty in redshift.
+
+\newpage
+\section{A test with a population of mergers}
+A direct analysis would fit the same strain data under three prescriptions. Use Kerr with $\dk_i=0$, a common fractional shift $\dk_i=d$, and a common signed area $\dk_i=b/m_i^2$. A fourth model can allow intrinsic scatter around the shared area. Apply each prescription to both bodies in the waveform, including all modeled spin-quadrupole terms. The other waveform physics, event selection and source population assumptions should be held consistent.
+
+For data $d_j$ from independent events and a fixed number $N$ of detections, a schematic likelihood conditional on detection is
+\begin{equation}
+ {\cal L}(b,\lambda)\propto
+ \xi(b,\lambda)^{-N}
+ \prod_{j=1}^N\int p(d_j\mid\vartheta_j,b)\,
+ p(\vartheta_j\mid\lambda)\,\dd\vartheta_j .
+\end{equation}
+Here $\vartheta_j$ includes source masses, spin vectors, redshift and extrinsic parameters, $\lambda$ describes the source population, and $\xi$ is the population-averaged detection probability \cite{selection}. Estimate selection effects with simulated signals. Calibrate the comparison on Kerr injections and injections with known shifts over a range of mass ratios and spins. A recovery study should test whether waveform errors produce an apparent trend with mass. Reserve a separate event sample for prediction using the fitted area and propagate uncertainty in $b$.
+
+\textbf{Interpretation.} If independent measurements require incompatible $m_i^2\dk_i$, the joint hypothesis of shared membership, local constancy and the matching law fails under the observational model. A result consistent with zero leaves connectivity undecided. A reproducible nonzero shared value would challenge the Kerr reference assumptions and favor the mass law over alternatives that fit worse. A universal local coupling of the same size predicts precisely the same signal even in disconnected regions. The number of boundary components is therefore unidentifiable from this law alone.
+
+The missing physical calculation is a solution with a specified matter or gravity theory in which the boundary condition fixes the observed coefficient. It must also predict some feature that distinguishes common boundary membership from a local universal constant. The present calculation supplies a way to reject a proposed matching law while keeping that distinction explicit.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{harris} S. G. Harris, \href{https://arxiv.org/abs/gr-qc/9907062}{Topology of the future chronological boundary} (2000).
+\bibitem{companion} J. R. Landers, \emph{Reconstructing a Black Hole Exterior from Interior Geometry} and companion drafts on localized collapse and future boundaries, \href{https://github.com/jonland82/black-hole-dynamics/tree/master/papers}{Black Hole Dynamics}.
+\bibitem{lake} M. Abdelqader and K. Lake, \href{https://arxiv.org/abs/1412.8757}{Invariant characterization of the Kerr spacetime} (2015).
+\bibitem{krish} N. V. Krishnendu et al., \href{https://arxiv.org/abs/1908.02247}{Spin-induced quadrupole constraints from GW151226 and GW170608}.
+\bibitem{uniqueness} P. T. Chru\'sciel, J. L. Costa and M. Heusler, \href{https://arxiv.org/abs/1205.6112}{Stationary Black Holes: Uniqueness and Beyond}.
+\bibitem{vaglio} M. Vaglio et al., \href{https://arxiv.org/abs/2302.13954}{Inspiral templates with spin-dependent quadrupolar corrections} (2023).
+\bibitem{event} LVK Collaboration, \href{https://doi.org/10.3847/2041-8213/ae0d54}{GW241011 and GW241110}, especially Sec.~5.1 (2025).
+\bibitem{catalog} LVK Collaboration, \href{https://arxiv.org/abs/2603.19020}{GWTC-4.0: Tests of General Relativity. II. Parameterized Tests}.
+\bibitem{selection} I. Mandel, W. M. Farr and J. R. Gair, \href{https://arxiv.org/abs/1809.02063}{Extracting distribution parameters from multiple uncertain observations with selection biases}.
+\end{thebibliography}
+\endgroup
+\end{document}

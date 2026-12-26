@@ -10,6 +10,10 @@ collapse, cosmology, and dynamical systems.
   - `bkl-collapse/`: *Order and Chaos in Free Fall Inside a Black Hole*.
   - `black-hole-interiors/`: black hole interiors manuscript, Python figure
     generators, and `figures/`; see its `README.txt` for build details.
+  - [boundary-multipoles](papers/boundary-multipoles/boundary-multipoles.pdf):
+    *Global Boundary Constraints on Interior Deformation and Exterior Black
+    Hole Multipoles*. Kerr reconstruction and a conditional inspiral test.
+    See the [build notes](papers/boundary-multipoles/README.md).
   - `collapse-phase/`: *A Common Temporal Phase for Localized Gravitational
     Collapse*, supporting figures, and Python figure generator; see its
     `README.txt` for build details.
