@@ -1,0 +1,40 @@
+{
+  "release": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/82af1443540fa9e046c317545c9b93cbbad573f8/Pantheon+_Data/4_DISTANCES_AND_COVAR/",
+  "sha256": {
+    "Pantheon+SH0ES.dat": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+    "Pantheon+SH0ES_STAT+SYS.cov": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc"
+  },
+  "rows": 1590,
+  "z_range": [
+    0.01016,
+    2.26137
+  ],
+  "flat": {
+    "Omega_k": -0.0,
+    "Omega_m": 0.33157585449463706,
+    "chi2": 1402.9191282619004,
+    "dof": 1588,
+    "profile_interval": [
+      0.3136080171074833,
+      0.34999851881433003
+    ]
+  },
+  "closed": {
+    "Omega_k": -0.001,
+    "Omega_m": 0.3319723608156504,
+    "chi2": 1402.9303355983475,
+    "dof": 1588,
+    "profile_interval": [
+      0.31400426467990894,
+      0.35039541372248234
+    ]
+  },
+  "dust": {
+    "grid_size": 4001,
+    "best_y": 1.0,
+    "chi2": 2101.1455414295037,
+    "delta_vs_flat": 698.2264131676034,
+    "fixed_EdS_dof": 1589,
+    "fixed_EdS_tail": 6.657290566122665e-17
+  }
+}

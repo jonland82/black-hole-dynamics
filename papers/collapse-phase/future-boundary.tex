@@ -1,0 +1,187 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,fancyhdr,graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=black]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape A connected future boundary for localized collapse}
+\fancyhead[R]{\small Research note}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\newcommand{\dd}{\mathrm d}
+\newcommand{\SSS}{S^3}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\LI}{\mathrm{LI}}
+\newcommand{\LS}{\mathrm{LS}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries One connected future boundary\\[3pt] for localized dust collapse\par}
+\vspace{6pt}
+{\large A supplement to J. Landers, \emph{A Common Temporal Phase\\ for Localized Gravitational Collapse}\par}
+\end{center}
+
+\textbf{Result.} In the admissible closed dust solutions of the collapse-phase paper, the future chronological boundary is homeomorphic to the three-sphere. The local cores and the exterior end on different parts of a single connected, curvature-singular boundary. Its points can be distinguished by which events could have signalled them. The proof below uses the causal cones, independently of the choice to draw the entire boundary as one gold point.
+
+\textbf{Observational scope.} A fit to 1,590 Pantheon+ light curves strongly disfavors the homogeneous dust background. We construct a different general relativistic model with the same late collapse geometry and a good relative supernova fit. An eternally expanding model gives identical supernova predictions. The observations therefore leave the fate of the fitted geometry undetermined.
+
+\section{The exact family and the statement}
+Use $G=c=1$ and $\Lambda=0$. On a unit round $\SSS$, replace finitely many disjoint balls of radii $\chi_b<\pi/2$ by spherical Lema\^{i}tre--Tolman--Bondi regions. In each ball use its own polar distance $\chi$ and put
+\[
+ b=1-\cos\eta,\quad u=\eta-\sin\eta,\quad t=A(\chi)u,\quad
+ R=A b\sin\chi,\quad M=A\sin^3\chi,\qquad 0<\eta<2\pi .
+\]
+Here $A>0$ is smooth, constant near each center, nondecreasing outward and equal to the background constant $A_0$ on an open collar. The metric is
+\[
+ g=-\dd t^2+(R'/\cos\chi)^2\dd\chi^2+R^2\dd\Omega^2,
+ \qquad \dot R^2=2M/R-\sin^2\chi ,
+\]
+where the prime holds $t$ fixed. The collars agree with the closed Friedmann metric of scale $A_0 b$. Assume the paper's strict temporal condition on $\eta$, for instance $0\le A'/A<\sin^2\chi/\pi$ for $\chi>0$. Smooth nonzero bumps of sufficiently small amplitude in an annulus satisfy it. Core lifetimes $2\pi A_c$ can then differ from each other and from $2\pi A_0$.
+
+\textbf{Theorem.} With the future chronological topology specified in Section 3,
+\[
+ \boxed{\quad \SSS\longrightarrow\widehat\partial M_{\rm spacetime},\qquad
+ x\longmapsto P_x=I^-(\text{comoving path at }x)
+ \quad\text{is a homeomorphism.}\quad}
+\]
+Every future-inextendible causal path has the past $P_x$ of its limiting spatial label. Distinct such pasts are incomparable under inclusion. This is a result for this family of Einstein solutions. It does not identify the Big Bang with the future boundary or establish separate black hole event horizons.
+
+\newpage
+\section{Control of the light cones near the singularity}
+Write $k=A'/A$, $q=u/b$, $D=\partial_\eta q=1-q\cot(\eta/2)$, and set
+\[
+ F=1+k\tan\chi\,D,\qquad V=kq .
+\]
+Differentiation at fixed $t$ gives $R'=Ab\cos\chi\,F$. In phase coordinates
+\[
+ (Ab)^{-2}g=-(\dd\eta+V\dd\chi)^2+
+ F^2\dd\chi^2+\sin^2\chi\,\dd\Omega^2 .
+\]
+In the exterior use $F=1,V=0$ in round coordinates. We have $F\ge1$ since $b^2D=2b-\eta\sin\eta>0$. Temporality is $F>V$. For spatial velocity $v$, put $w=v^\chi$, $l=\sin\chi\,|v^\Omega|$ and $N=(F^2w^2+l^2)^{1/2}$. A future causal tangent obeys
+\[
+ \dot\eta\ \ge\ \LL_\eta(v):=N-Vw .
+\]
+The dot here denotes any increasing curve parameter. In a homogeneous region $\LL$ is the round norm. On each compact phase slab the positive minimum of $\LL$ on round unit vectors bounds the round speed in $\eta$. Thus a future-inextendible curve cannot stop at an interior phase, since it would have a regular limit and could continue.
+
+\textbf{A shrinking range of communication.} Put $s=2\pi-\eta$. As $s\downarrow0$,
+\[
+ q\sim4\pi s^{-2},\qquad D\sim8\pi s^{-3},\qquad
+ D_\eta\sim24\pi s^{-4}.
+\]
+Where $k>0$, $\tan\chi$ is bounded below by a positive constant because there are finitely many flat cores. Hence $V/F\le q/(\tan\chi\,D)=O(s)$ uniformly. On a sufficiently late slab $\LL\ge N/2\ge |v|_{\rm round}/2$. Every future path has a unique limit $x\in\SSS$ and can move at most $2s$ in round distance from phase $\eta$ onward. It follows that late events on the path at $x$ cannot signal a path at $y\ne x$, and conversely.
+
+\textbf{A uniform estimate for earlier signals.} A speed bound alone need not identify the pasts of paths converging to the same $x$. For $v\ne0$ and $k>0$ on the late slab, completing the square in $w$ gives
+\[
+ \partial_\eta\LL=\frac{F F_\eta}{N}w^2-V_\eta w
+ \ \ge\ -\frac{V_\eta^2}{4F F_\eta}N,\qquad
+ \frac{V_\eta^2}{F F_\eta}
+ =\frac{kD^2}{F\tan\chi\,D_\eta}
+ \le\frac{D}{\tan^2\chi\,D_\eta}=O(s).
+\]
+The derivative vanishes where $k=0$. Since $N\le2\LL$ late, and by smoothness and compactness earlier, for each fixed $\eta_0>0$ there is a finite $K\ge0$ such that $\partial_\eta\LL\ge-K\LL$ on $[\eta_0,2\pi)$. This bound remains uniform as $k$ tends to zero at a collar.
+
+\textbf{Curvature at the limit.} The density is an invariant in the comoving dust frame. Substitution gives
+\[
+ 4\pi\rho=\frac{M'}{R^2R'}=\frac{3+k\tan\chi}{A^2 b^3 F}.
+\]
+Use the continuous central value and the homogeneous expression outside the balls. Since $b=O(s^2)$ and $F=O(s^{-3})$ uniformly, the Ricci scalar $8\pi\rho$ diverges along every future approach. Each causal path has finite remaining proper time when timelike, bounded by the remaining range of synchronous $t$ since $\dd\tau\le\dd t$ and $t<2\pi A_0$. No infinite clock is needed. The sphere of endpoints describes a topology, without assigning a regular metric to the singularity.
+
+\newpage
+\section{Why the causal boundary has exactly these points}
+Write $p\ll r$ when a future timelike curve leads from $p$ to $r$. The past $I^-(\gamma)$ contains the events chronologically before some point of $\gamma$. Use the future completion by indecomposable past sets (IPs), open past sets that cannot be written as the union of two proper past subsets. In a strongly causal spacetime the terminal IPs (TIPs) are the pasts of future-inextendible timelike paths. They form the future boundary \cite{harris,sanchez}. Here a temporal function ensures strong causality.
+
+\textbf{Signal lemma.} Suppose $p\ll r$, and $r$ can send causal signals to events $(\eta_j,x_j)$ with $\eta_j\to2\pi$ and $x_j\to x$. Then $p\in P_x$.
+
+\emph{Proof.} Parameterize each signal by its phase $\eta$, starting at $\eta_r$. Keep its spatial track and move its phase to
+\[
+ f(\eta)=\eta-\delta(\eta),\qquad
+ \delta(\eta)=d\exp[-C(\eta-\eta_r)] .
+\]
+Take $\eta_0<\eta_r$, $C>2K+1$, and $d>0$ small enough that $f(\eta_r)>\eta_0$, $Kd<1$ and $p\ll(f(\eta_r),x_r)$ by openness. At fixed spatial point and velocity, Section 2 gives
+\[
+ \LL_{f(\eta)}(v)\le e^{K\delta}\LL_\eta(v)
+ \le e^{K\delta}\le1+2K\delta<f'(\eta).
+\]
+Thus the shifted signals are timelike. Their endpoints tend to the regular event $(2\pi-d e^{-C(2\pi-\eta_r)},x)$. Choose a still later regular event at $x$. Its open chronological past contains the shifted endpoints for all large $j$. Concatenating gives the claim. \hfill$\square$
+
+\textbf{Classification.} If a future path $\gamma$ tends to $x$ and $p\in I^-(\gamma)$, apply the lemma with $r$ on $\gamma$ after $p$. Conversely, if $p\ll(\eta_*,x)$ then $p\ll(\eta_*,y)$ for all nearby $y$. A late point of $\gamma$ has such a spatial label and can be reached by waiting on that comoving line. Hence $I^-(\gamma)=P_x$. Each $P_x$ reaches arbitrarily late phases and cannot be the past of a regular point. The $2s$ bound proves incomparability, giving a bijection.
+
+\textbf{Topology.} Use the future chronological limit operator \cite{sanchez}. An IP $P$ is a limit of $P_j$ if $P\subseteq\LI P_j$ and $P$ is maximal among IPs in $\LS P_j$. Here $\LI$ means eventual membership and $\LS$ membership infinitely often. Closed sets contain all such limits of their sequences. If $x_j\to x$, openness gives $P_x\subseteq\LI P_{x_j}$. For any IP $Q\subseteq\LS P_{x_j}$ and $p\in Q$, take $r\in Q$ with $p\ll r$. Infinitely often $r\in P_{x_j}$, so it can signal arbitrarily late events at those labels. The lemma gives $p\in P_x$, proving maximality. Conversely any IP limit for a sequence of TIPs is $P_x$ for every cluster label $x$, since $P\subseteq\LI P_j\subseteq P_x$ along that subsequence and $P_x\subseteq\LS P_j$ for the full sequence. Compactness and injectivity force convergence of labels. Thus images of closed label sets are closed even in the completion, and preimages of closed sets are closed. This proves the theorem.
+
+\newpage
+\section{A distance test with Pantheon+}
+
+\textbf{What supernovae measure.} We test homogeneous lines of sight. Use the Pantheon+ release \cite{brout,data}, its corrected magnitudes $m_i$, and the statistical plus systematic covariance $C$ restricted to $z_i=z_{\rm HD}>0.01$. This leaves 1,590 light curves with $0.01016\le z_i\le2.26137$. Repeated observations remain correlated. No Cepheid calibration is imposed. With $K_c=-\Omega_k\ge0$ and $\Omega_X=1+K_c-\Omega_m$, use
+\[
+ E^2(z)=\Omega_m(1+z)^3-K_c(1+z)^2+\Omega_X,\qquad
+ D_M(z)=\frac{\sin(\sqrt{K_c}\int_0^z\dd z'/E(z'))}{\sqrt{K_c}}
+\]
+in units $c/H_0$, with the continuous flat limit. For dust $\Omega_X=0$. Define $r_i=m_i-5\log_{10}[(1+z_{{\rm HEL},i})D_M(z_i)]$. Profiling the magnitude zero point and distance scale together gives
+\[
+ \chi^2=r^TC^{-1}r-
+ \frac{(\mathbf1^TC^{-1}r)^2}{\mathbf1^TC^{-1}\mathbf1}.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Observed expansion law & $\Omega_m$ & $\chi^2$ & $\Delta\chi^2$\\
+\midrule
+Flat matter plus constant density & 0.33158 & 1402.919 & 0\\
+Closed, fixed $K_c=0.001$ plus constant density & 0.33197 & 1402.930 & 0.011\\
+Dust grid, best at flat limit & 1.00000 & 2101.146 & 698.226\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two fits with a free matter fraction have 1,588 nominal degrees of freedom. The flat $\Delta\chi^2=1$ interval $[0.3136,0.3500]$ agrees with the published $0.334\pm0.018$ \cite{brout}. For closed dust we scanned 4,001 equally spaced values of $y=1/\sqrt{\Omega_m}$ including both limits $0,1$, using the analytic Mattig distance with an overall scale absorbed by the intercept. The best grid point is the flat limit, which itself never recollapses. The scan strongly disfavors the homogeneous dust prediction. It does not test rays crossing arbitrary inhomogeneous regions. The small positive curvature was an illustrative choice, with no claim of a curvature detection.
+\begin{center}
+\includegraphics[width=.92\linewidth]{../../experiments/boundary-distances/residuals.pdf}
+\end{center}
+{\small Magnitude residuals relative to the closed fit. Points average the data in logarithmic redshift bins. Bars show marginal standard errors from $C$ after fitting the intercept at fixed matter fraction. Bins are correlated. Both futures in Section 5 predict the same zero line.}
+
+\newpage
+\section{A compatible example and an observational degeneracy}
+Use the fitted closed row, with dimensionless scale $a=1$ today and physical radius $S=a/(H_0\sqrt{K_c})$. The following choices specify extra matter physics. They are independent of the data fit.
+
+\textbf{Two futures.} First keep the constant density forever. Then $H^2/H_0^2\ge\Omega_X-K_c>0$ for $a\ge1$, giving eternal expansion. Alternatively, during expansion prescribe a smooth function $f(a)$ increasing from zero for $a\le1$ to one for $a\ge2$. For example take $f=h(a-1)/[h(a-1)+h(2-a)]$ with $h(v)=e^{-1/v}$ for $v>0$ and zero otherwise. In units of today's critical density define
+\[
+ X(a)=\Omega_X\exp\!\left[-3\int_1^a f(v)\frac{\dd v}{v}\right],
+ \qquad p_X=(f-1)X,\qquad
+ \frac{H^2}{H_0^2}=\frac{\Omega_m}{a^3}+X(a)-\frac{K_c}{a^2}.
+\]
+This obeys energy conservation. Expansion reaches $a=2$ since $X\ge\Omega_X/a^3$ on $[1,2]$. Keep the fluid pressureless thereafter, including during contraction. With $B=\Omega_m+8X(2)$, $\dot a^2=H_0^2(B/a-K_c)$. The simple root $a_{\max}=B/K_c$ is reached in finite time and $\ddot a=-H_0^2B/(2a^2)<0$. The ensuing crunch takes finite time since the time integral near zero scales as $\int\sqrt a\,\dd a$. This is exact closed dust with $2A_0=S_{\max}$ and a constant shift of the origin of $t$.
+
+\textbf{Including unequal local lifetimes.} At the expanding $a=2$ slice choose the dust data of Section 1 with this same time shift and arbitrarily small smooth nonzero core depressions in $A$. Smallness keeps all shells on the expanding branch there and enforces the strict slope bound. Use the exact dust solution forward. To extend backward through the observed era use the spatially uniform physical pressure $p(t)=\rho_{\rm crit,0}p_X(a(t))$ of the exterior. Inside each ball write $R=Y(t,\chi)\sin\chi$. The uniform-pressure LTB equations \cite{pressure} reduce to
+\[
+ 2Y\ddot Y+\dot Y^2+1=-8\pi p(t)Y^2,\qquad
+ m=\tfrac12 R(\dot R^2+\sin^2\chi),\qquad 4\pi\rho=\frac{m'}{R^2R'} .
+\]
+Indeed $\dot m=-4\pi p R^2\dot R$, and spatially constant pressure gives geodesic flow. The collars remain exactly homogeneous by ODE uniqueness. On the compact background interval $1/4\le a\le2$, $Y=S>0$, $R'=S\cos\chi>0$ in each closed ball and $\rho>|p|$ with positive margins. Smooth dependence on the shell data, including their first spatial derivatives, preserves these inequalities for sufficiently small perturbations. The central core is homogeneous so the density ratio has a regular limit there. This constructs the past only as far as $z=3$, sufficient for the fit. The future proof applies unchanged on a late full dust slab. For a signal starting earlier, follow it to the slab and use openness and compactness as detailed below.
+
+\newpage
+\section{Scope of the construction and reproducibility}
+\textbf{Why adding the earlier history preserves the proof.} Synchronous time increases along causal curves. Up to a common dust slice shortly after the transition, spatial sections are compact and regular with bounded causal speed on every compact time interval. Every future-inextendible path reaches that slice. From there the dust evolution is the future portion of Section 1, with the same cone estimates, and every such path crosses any sufficiently late full phase slice.
+
+In the signal lemma, if $r$ is earlier than a fixed late phase slice, take the first intersections of its signals with that slice. A subsequence converges to a regular event $r_*$ on the slice. The intervening causal segments lie in a compact regular slab, and a limit causal segment connects $r$ to $r_*$ (use bounded spatial speed in synchronous time and the limit curve theorem). Hence $p\ll r_*$. Move slightly down the comoving line at $r_*$ to a point $r'$ with $p\ll r'\ll r_*$. Openness gives $r'\ll r_j$ for all sufficiently late intersections in the subsequence. Apply the dust lemma starting at $r'$. This justifies using the same classification and topology in the extended model.
+
+\textbf{Where the observations are made.} Place the observer and sources in the exterior. The background angular distance traversed to $z=3$ obeys
+\[
+ \sqrt{K_c}\int_0^3\frac{\dd z}{E(z)}\le 3\sqrt{K_c}<0.095
+\]
+because $E(0)=1$ and $E$ increases there. Put the closed patch balls outside the round ball of radius $0.1$ about the observer. A past light ray cannot reach a patch by this redshift since its path up to first contact is homogeneous. Thus the two futures have exactly the same distance prediction for every fitted ray. The likelihood ratio between those futures is one at equal observed parameters. The $0.011$ difference in the table compares the closed and flat geometries.
+
+This example establishes compatibility with one distance dataset. The pressure prescription is phenomenological. The placement deliberately leaves the patches unobserved. Their amplitudes, the transition, and the collapse are unconstrained by this test. An eternally expanding universe can itself have a connected future boundary at infinity. Neither the topology nor the singular nature of the proposed boundary is measured here.
+
+\textbf{Reproduction.} Run \texttt{python experiments/boundary-distances/fit.py} at the repository root. The script verifies pinned inputs, symmetrizes roundoff in the released covariance, uses a Cholesky solve, and checks the distance quadrature and dust formula. See \texttt{results.json} for full precision. This is a draft mathematical argument with a reproducible numerical comparison.
+
+\begingroup\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{1pt}
+\bibitem{harris} S. G. Harris, \href{https://arxiv.org/abs/gr-qc/9907062}{Topology of the future chronological boundary} (2000).
+\bibitem{sanchez} M. S\'anchez, \href{https://arxiv.org/abs/0812.0243}{Causal boundaries and holography on wave type spacetimes}, Sec.~3.
+\bibitem{brout} D. Brout et al., \href{https://arxiv.org/abs/2202.04077}{The Pantheon+ Analysis: Cosmological Constraints} (2022).
+\bibitem{data} Pantheon+ collaboration, \href{https://github.com/PantheonPlusSH0ES/DataRelease/tree/82af1443540fa9e046c317545c9b93cbbad573f8/Pantheon\%2B_Data/4_DISTANCES_AND_COVAR}{distance table and covariance}, revision \texttt{82af1443}.
+\bibitem{pressure} D. Lynden-Bell and J. Bi\v c\'ak, \href{https://arxiv.org/abs/1603.01479}{Pressure in Lema\^{i}tre--Tolman--Bondi solutions and cosmologies} (2016).
+\end{thebibliography}
+\endgroup
+\end{document}
