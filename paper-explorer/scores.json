@@ -1,0 +1,218 @@
+{
+  "method": "Cosine of L2-normalized TF–IDF vectors; tf=1+ln(count), idf=1+ln((1+N)/(1+df)). Lowercase alphabetic tokens of at least three letters; fixed stop list. LaTeX formatting, equations and bibliographies removed heuristically. No stemming or embeddings.",
+  "limitations": "Shared vocabulary is not mathematical dependence, semantic equivalence, or evidence of causation. Extraction is heuristic. Bibliography links and pair explanations are curated separately.",
+  "hash_normalization": "SHA-256 of UTF-8 source after normalizing line endings to LF.",
+  "inputs": [
+    {
+      "id": "1",
+      "source": "papers/black-hole-interiors/black-hole-interiors.tex",
+      "sha256": "60fd505eddbffc7d442cccf968e60d771cad20c1110d8a798e41bd39776ab72d",
+      "tokens": 1850
+    },
+    {
+      "id": "2",
+      "source": "papers/bkl-collapse/bkl-collapse.tex",
+      "sha256": "ca1ef9deca62701aa77a9bf7c5a4b80d067ee165da1a28d5ed187ab3a642a79b",
+      "tokens": 565
+    },
+    {
+      "id": "3",
+      "source": "papers/interior-exterior-reconstruction/interior-exterior-reconstruction.tex",
+      "sha256": "143088bb342d43156c75672bbd2c8533996d1d14bfc6adabd15ec712f11a8d6d",
+      "tokens": 1186
+    },
+    {
+      "id": "4",
+      "source": "papers/lognormal-interior-exterior/lognormal-interior-exterior.tex",
+      "sha256": "ee777fec7690199250a5240a22271a5a9a459585b223615dfada860a33a583a7",
+      "tokens": 371
+    },
+    {
+      "id": "5",
+      "source": "papers/common-temporal-boundary/common-temporal-boundary.tex",
+      "sha256": "b73436f30ed39dd8f6c9944ba7f5eae48838f1558a08da3fe5d30f6e42b8e756",
+      "tokens": 800
+    },
+    {
+      "id": "6",
+      "source": "papers/collapse-phase/collapse-phase.tex",
+      "sha256": "83caa56eecd73f3e6e3330594bd88edcfcff97a174011f5f76963f4836acc460",
+      "tokens": 687
+    },
+    {
+      "id": "7",
+      "source": "papers/collapse-phase/future-boundary.tex",
+      "sha256": "e510940ee0f2834ef7c717fbba473bbe995bd5fa15afddef670ca0f11473df15",
+      "tokens": 927
+    },
+    {
+      "id": "8",
+      "source": "papers/collapse-phase/rotating-boundary.tex",
+      "sha256": "5ee5a9707e3f239ccb364985568b40c80f85d4065ca46da43687157bde214c06",
+      "tokens": 1504
+    },
+    {
+      "id": "9",
+      "source": "papers/boundary-multipoles/boundary-multipoles.tex",
+      "sha256": "c05db5ac5e6b464b222f7bfc4aa0d95ec40037e22f6220a9111f306ac1d0822e",
+      "tokens": 878
+    },
+    {
+      "id": "10",
+      "source": "papers/white-holes-and-the-big-bang/white-holes-and-the-big-bang.tex",
+      "sha256": "8b8a16fa1d1d734d7852b957d9c1e1fe63d7d142c07c2e7a151ebcc383d1fc19",
+      "tokens": 858
+    },
+    {
+      "id": "11",
+      "source": "papers/rotor-entropy/rotor-entropy.tex",
+      "sha256": "55694bf8364a97dd10a7327cc1cf19989b4e9831d44b1a918ee9fc73715e46b1",
+      "tokens": 1020
+    }
+  ],
+  "scores": [
+    [
+      1.0,
+      0.3487,
+      0.357,
+      0.2374,
+      0.2468,
+      0.1729,
+      0.1862,
+      0.1845,
+      0.2018,
+      0.2171,
+      0.2062
+    ],
+    [
+      0.3487,
+      1.0,
+      0.2367,
+      0.1243,
+      0.167,
+      0.1225,
+      0.1394,
+      0.1378,
+      0.1272,
+      0.1,
+      0.1964
+    ],
+    [
+      0.357,
+      0.2367,
+      1.0,
+      0.3124,
+      0.2603,
+      0.191,
+      0.1956,
+      0.2206,
+      0.2826,
+      0.2378,
+      0.1676
+    ],
+    [
+      0.2374,
+      0.1243,
+      0.3124,
+      1.0,
+      0.192,
+      0.2184,
+      0.1515,
+      0.1579,
+      0.1535,
+      0.1915,
+      0.0939
+    ],
+    [
+      0.2468,
+      0.167,
+      0.2603,
+      0.192,
+      1.0,
+      0.2849,
+      0.2587,
+      0.2386,
+      0.2191,
+      0.2543,
+      0.181
+    ],
+    [
+      0.1729,
+      0.1225,
+      0.191,
+      0.2184,
+      0.2849,
+      1.0,
+      0.3494,
+      0.3021,
+      0.1635,
+      0.2061,
+      0.1526
+    ],
+    [
+      0.1862,
+      0.1394,
+      0.1956,
+      0.1515,
+      0.2587,
+      0.3494,
+      1.0,
+      0.3958,
+      0.2233,
+      0.2008,
+      0.1691
+    ],
+    [
+      0.1845,
+      0.1378,
+      0.2206,
+      0.1579,
+      0.2386,
+      0.3021,
+      0.3958,
+      1.0,
+      0.211,
+      0.1798,
+      0.2118
+    ],
+    [
+      0.2018,
+      0.1272,
+      0.2826,
+      0.1535,
+      0.2191,
+      0.1635,
+      0.2233,
+      0.211,
+      1.0,
+      0.1649,
+      0.1537
+    ],
+    [
+      0.2171,
+      0.1,
+      0.2378,
+      0.1915,
+      0.2543,
+      0.2061,
+      0.2008,
+      0.1798,
+      0.1649,
+      1.0,
+      0.0996
+    ],
+    [
+      0.2062,
+      0.1964,
+      0.1676,
+      0.0939,
+      0.181,
+      0.1526,
+      0.1691,
+      0.2118,
+      0.1537,
+      0.0996,
+      1.0
+    ]
+  ]
+}
