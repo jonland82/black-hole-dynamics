@@ -1,0 +1,109 @@
+{
+  "event": "GW150914",
+  "event_gps": 1126259462.4,
+  "config": {
+    "event": "GW150914",
+    "event_api": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/",
+    "sample_rate_hz": 4096,
+    "duration_seconds": 32,
+    "band_hz": [
+      35,
+      350
+    ],
+    "window_start_relative_seconds": -0.2,
+    "window_duration_seconds": 0.25,
+    "maximum_lag_seconds": 0.01,
+    "event_exclusion_seconds": 2.0,
+    "edge_exclusion_seconds": 2.0,
+    "control_spacing_seconds": 0.5,
+    "minimum_mismatched_separation_seconds": 1.0,
+    "psd_segment_seconds": 2.0,
+    "psd_overlap_fraction": 0.5,
+    "filter_order": 4,
+    "fft_taper_fraction": 0.125
+  },
+  "config_sha256": "a40be80e3ef5be9dfa73a041a71272885070d34ef1d6861dfeb3c81da3d78438",
+  "event_metadata_sha256": "cabe8fadeebba3ace972792ba65b0f85aaa79ed782da439cdfeed84bca2d45f2",
+  "data": {
+    "H1": {
+      "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5",
+      "sha256": "c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9",
+      "start_gps": 1126259447.0,
+      "samples": 131072,
+      "sample_rate_hz": 4096.0,
+      "dqmask_values": [
+        127
+      ],
+      "injection_mask_values": [
+        31
+      ],
+      "required_dq_bits": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "required_no_injection_bits": [
+        0,
+        1,
+        2
+      ]
+    },
+    "L1": {
+      "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5",
+      "sha256": "9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4",
+      "start_gps": 1126259447.0,
+      "samples": 131072,
+      "sample_rate_hz": 4096.0,
+      "dqmask_values": [
+        127
+      ],
+      "injection_mask_values": [
+        23
+      ],
+      "required_dq_bits": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "required_no_injection_bits": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "software": {
+    "python": "3.13.5",
+    "numpy": "2.1.3",
+    "scipy": "1.15.3",
+    "h5py": "3.12.1",
+    "matplotlib": "3.10.0",
+    "requests": "2.32.3"
+  },
+  "event_result": {
+    "score": 1.8258580447300345,
+    "correlation_at_best_score": -0.6434541237987783,
+    "lag_samples": -30,
+    "sign": -1,
+    "h1_arrival_after_l1_ms": 7.32421875
+  },
+  "backgrounds": {
+    "same_time_noise": {
+      "comparisons": 48,
+      "at_least_event_score": 0,
+      "maximum_score": 0.3066015821426232,
+      "median_score": 0.1589938430969643,
+      "plus_one_exceedance_fraction": 0.02040816326530612
+    },
+    "mismatched_noise": {
+      "comparisons": 2164,
+      "at_least_event_score": 0,
+      "maximum_score": 0.38361682026791727,
+      "median_score": 0.16859313253656413,
+      "plus_one_exceedance_fraction": 0.00046189376443418013
+    }
+  },
+  "interpretation": "Descriptive known-event comparison. Reused noise windows are dependent; exceedance fractions are not discovery p-values or false-alarm rates. No black-hole interior parameters are inferred."
+}

@@ -1,0 +1,18 @@
+{
+  "event": "GW150914",
+  "event_api": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/",
+  "sample_rate_hz": 4096,
+  "duration_seconds": 32,
+  "band_hz": [35, 350],
+  "window_start_relative_seconds": -0.2,
+  "window_duration_seconds": 0.25,
+  "maximum_lag_seconds": 0.01,
+  "event_exclusion_seconds": 2.0,
+  "edge_exclusion_seconds": 2.0,
+  "control_spacing_seconds": 0.5,
+  "minimum_mismatched_separation_seconds": 1.0,
+  "psd_segment_seconds": 2.0,
+  "psd_overlap_fraction": 0.5,
+  "filter_order": 4,
+  "fft_taper_fraction": 0.125
+}

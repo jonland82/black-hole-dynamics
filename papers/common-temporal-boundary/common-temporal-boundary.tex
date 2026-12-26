@@ -1,0 +1,181 @@
+% Standalone source. Run pdflatex common-temporal-boundary.tex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,microtype}
+\usepackage[hidelinks,pdfauthor={J. Landers},pdftitle={A Common Temporal Boundary for Cosmological and Black Hole Singularities}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape A common temporal boundary}
+\fancyhead[R]{\small J. Landers}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A Common Temporal Boundary for\\[4pt] Cosmological and Black Hole Singularities\par}
+\vspace{8pt}
+{\large J. Landers}\par
+{\small December 25, 2026}
+\end{center}
+\begin{quotation}\small
+\textbf{Abstract.} Could the universe begin and end at the same moment, with each black hole providing another approach to it? We formulate this conjecture by identifying temporal boundary labels while retaining distinct spatial data. A calculation in the Schwarzschild interior motivates the distinction. A curvature scalar then gives a common limiting time scale, while a second invariant distinguishes the limiting geometries. We examine what further conditions would yield a thermodynamic arrow or a homogeneous early universe. An exactly solvable stochastic model illustrates why the choice of boundary state matters.
+\end{quotation}
+\section{What does an infalling clock measure?}
+If time ends for two observers, in what sense could they reach the same moment? Begin with two trajectories in one black hole. Classical general relativity describes the approach to a singularity through incomplete paths. The singularity itself carries no regular metric with which to compare clocks.
+
+For an uncharged, nonrotating black hole of mass $M$, write $r_s=2GM/c^2$, where $G$ is Newton's constant and $c$ is the speed of light. In the interior $0<r<r_s$, set $f=r_s/r-1>0$. With signature $(-,+,+,+)$ the Schwarzschild metric is \cite{wald}
+\begin{equation}
+ ds^2=-f^{-1}dr^2+fc^2dt^2+r^2d\Omega^2,\qquad
+ d\Omega^2=d\theta^2+\sin^2\theta\,d\varphi^2 .
+\end{equation}
+Decreasing areal radius $r$ now gives the future direction. The old exterior time label $t$ is spatial. Along the special interior geodesics of fixed $t,\theta,\varphi$, the remaining proper time follows from $ds^2=-c^2d\tau^2$. Substituting $u=r_s\sin^2\chi$ gives
+\begin{equation}
+ T(r)=\frac1c\int_0^r\sqrt{\frac{u}{r_s-u}}\,du
+ =\frac{r_s}{c}\left[\arcsin\sqrt{x}-\sqrt{x(1-x)}\right],\qquad x=r/r_s .
+\end{equation}
+These paths define a convenient clock within the interior. A generic infaller from the exterior follows a different trajectory. In the new coordinate the metric becomes
+\begin{equation}
+ ds^2=-c^2dT^2+f(r(T))c^2dt^2+r(T)^2d\Omega^2 .
+\end{equation}
+Every fixed spatial label approaches $T=0$. Yet at equal $T$ and fixed angles a segment of coordinate length $|\Delta t|>0$ has proper length
+\begin{equation}
+ L=c\sqrt{r_s/r-1}\,|\Delta t|\longrightarrow\infty .
+\end{equation}
+Thus one limiting time can coexist with unbounded spatial separation on these slices. This is the reason to identify only the temporal part of the boundary.
+\newpage
+\section{From one interior to a common moment}
+Repeating the construction in a second black hole gives another zero. Each clock can independently be shifted by a constant. To compare those zeros, we must add a global rule.
+
+\textbf{Common temporal boundary conjecture.} Suppose a completion of the regular spacetime admits boundary sets $\mathcal B$ for the Big Bang, $\mathcal E$ for a cosmic end, and $\mathcal S_i$ for each black hole singularity under consideration. There exists a temporal label $\Theta$ with a common limiting value $o$ along every admitted approach to these sets,
+\begin{equation}
+ \lim_{p\to b}\Theta(p)=o,\qquad
+ b\in\mathcal B\cup\mathcal E\cup\bigcup_i\mathcal S_i .
+\end{equation}
+Here $p$ is a regular event. The sets may retain different locations, curvatures and matter data. The existence and nature of a cosmic end are hypotheses of this model.
+
+\textbf{A finite lifetime.} Take a cosmic time parameter $s$ running from $0$ to $D$, with $0<D<\infty$. Identifying its two endpoints gives a simple realization on the cosmic history,
+\begin{equation}
+ [0,D]/(0\sim D)\cong S^1,\qquad \Theta(s)=e^{2\pi i s/D}.
+\end{equation}
+With the circle assigned circumference $D$, its shorter arc defines the distance
+\begin{equation}
+ d_D(s_1,s_2)=\min\{|s_1-s_2|,D-|s_1-s_2|\}.
+\end{equation}
+For $0<\epsilon<D/4$, two epochs separated by $D-2\epsilon$ along the history have $d_D(\epsilon,D-\epsilon)=2\epsilon$. Their separation in this chosen metric tends to zero even as the elapsed cosmic time approaches $D$. The construction supplies no trajectory through the singularity and entails no closed timelike curve.
+
+\textbf{A consistency condition for infall.} If $q$ is proper time along a path $\gamma$ from the Bang to a black hole singularity, write $\Theta(\gamma(q))=\exp(2\pi i u(q)/D)$ with a continuous real phase $u$. Equal endpoint labels imply
+\begin{equation}
+ u(q_f)-u(q_i)=nD,\qquad n\in\mathbb Z .
+\end{equation}
+For one forward circuit, $n=1$. Paths of different durations $\Delta q$ must then have different mean rates $\langle du/dq\rangle=D/\Delta q$. A single phase advancing at unit proper-time rate on every such path would forbid unequal durations for one circuit. This is a concrete constraint on any proposed global clock.
+
+A constant label would satisfy the boundary equation trivially. A physically useful version should have a locally increasing phase along future timelike curves and a rule fixing its relation to matter or geometry. Constructing one field that meets these requirements on intersecting histories remains open. A circular parameter on a single history proves only the topological construction above.
+\newpage
+\section{Can curvature supply the clock?}
+A common boundary would be more compelling if independent local measurements selected it. Let $R_{abcd}$ denote the Riemann tensor. Its quadratic contraction, the Kretschmann scalar, has dimensions of inverse length to the fourth power. Wherever it is positive, define
+\begin{equation}
+ K=R_{abcd}R^{abcd},\qquad \mathcal T=\frac{1}{cK^{1/4}} .
+\end{equation}
+This time scale is independent of the choice of coordinates. We can compare it with the proper times in two exact solutions.
+
+\textbf{Schwarzschild interior.} Contraction of the vacuum curvature gives
+\begin{equation}
+ K=\frac{12r_s^2}{r^6}=\frac{48G^2M^2}{c^4r^6},\qquad
+ \mathcal T=\frac{r^{3/2}}{48^{1/4}\sqrt{GM}} .
+\end{equation}
+Expanding the integrand in (2) for $r/r_s\ll1$ gives
+\begin{equation}
+ T(r)=\frac{2r^{3/2}}{3c\sqrt{r_s}}\,[1+O(r/r_s)],\qquad
+ \lim_{r\to0}\frac{\mathcal T}{T}=\frac{3}{2\,12^{1/4}} .
+\end{equation}
+The mass cancels in the limiting ratio. Near the boundary the curvature scale tracks the remaining time of the chosen geodesics with the same coefficient for every $M$.
+
+\textbf{Radiation era.} In a spatially flat Friedmann--Lema\^{i}tre--Robertson--Walker (FLRW) universe with line element $d\ell^2=-c^2ds^2+a(s)^2d\mathbf x^2$, $s$ denotes cosmic time and $a$ the scale factor. With dots denoting derivatives in $s$,
+\begin{equation}
+ K=\frac{12}{c^4}\left[\left(\frac{\ddot a}{a}\right)^2+
+ \left(\frac{\dot a}{a}\right)^4\right].
+\end{equation}
+For $a\propto s^{1/2}$ the two terms each equal $1/(16s^4)$. Hence
+\begin{equation}
+ K=\frac{3}{2c^4s^4},\qquad \mathcal T=(2/3)^{1/4}s .
+\end{equation}
+A contracting radiation solution with $s$ replaced by $D-s$ gives the same vanishing scale at a hypothetical crunch. The scale rises after the Bang and falls during infall. Its value alone cannot determine the direction of time.
+
+\textbf{A test of geometric identity.} With $C_{abcd}$ the Weyl tensor, form
+\begin{equation}
+ W=\frac{C_{abcd}C^{abcd}}{K}
+ =\begin{cases}0 & \text{in FLRW, by conformal flatness},\\
+ 1 & \text{in Schwarzschild vacuum, since }R_{ab}=0.\end{cases}
+\end{equation}
+A single continuous boundary value for $W$ is impossible in these examples. Their common $\mathcal T\to0$ follows whenever $K\to+\infty$. Extending the conjecture to incomplete paths with bounded curvature requires another criterion.
+\newpage
+\section{Does a common moment select an arrow of time?}
+Identifying endpoint labels leaves the probability distribution of states undetermined. To isolate the role of that distribution, impose a particular low-entropy state at both ends. Two-time boundary conditions have a history in statistical mechanics \cite{schulman}. Here a finite model permits an exact calculation.
+
+Let $N$ distinguishable particles independently switch between left and right compartments at constant rate $\lambda>0$. Condition on all particles being left at $s=0$ and $s=D$. For one initially left particle the unconditioned right probability $b$ satisfies
+\begin{equation}
+ b'=\lambda(1-2b),\qquad b(0)=0,\qquad b(s)=\tfrac12(1-e^{-2\lambda s}).
+\end{equation}
+By symmetry the return probability from right to left in time $D-s$ is $b(D-s)$. The Markov property and conditional probability therefore give
+\begin{equation}
+ p(s)=\Pr(X_s=R\mid X_0=X_D=L)
+ =\frac{b(s)b(D-s)}{1-b(D)}
+ =\frac12\left[1-\frac{\cosh(\lambda(D-2s))}{\cosh(\lambda D)}\right].
+\end{equation}
+The endpoint conditions factor over particles. The instantaneous Shannon entropy of the joint configuration, in units set by Boltzmann's constant $k_B$, is
+\begin{equation}
+ S=-Nk_B[p\ln p+(1-p)\ln(1-p)],\qquad 0\ln0:=0 .
+\end{equation}
+Differentiating on the open interval yields
+\begin{equation}
+ \frac{dS}{ds}=Nk_B\ln\!\left(\frac{1-p}{p}\right)
+ \frac{\lambda\sinh(\lambda(D-2s))}{\cosh(\lambda D)} .
+\end{equation}
+Since $0<p<1/2$, the logarithm is positive. The entropy increases up to $D/2$ and decreases thereafter. Its maximum approaches $Nk_B\ln2$ as $\lambda D\to\infty$. For a long lifetime, most of the history is close to equilibrium.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Boundary condition & $S(0)$ & $S(D/2)$ & $S(D)$\\
+\midrule
+All left at both ends & $0$ & $Nk_B\ln2$ in the long-time limit & $0$\\
+Equal endpoints, uniform prior & $Nk_B\ln2$ & $Nk_B\ln2$ & $Nk_B\ln2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Control calculation.} Start each particle uniformly and require only $X_D=X_0$. Left--right symmetry pairs every allowed trajectory with its equally probable complement. Each marginal stays uniform, and independence is preserved. The entropy is constant even though the entire final configuration equals the initial one.
+
+The first model reproduces a familiar feature of irreversible behavior. Measured away from either prescribed low-entropy endpoint, a localized distribution spreads. The control shows precisely what the shared moment leaves unexplained. A theory of gravity would have to select the special state and justify a physical entropy for it.
+\newpage
+\section{What would explain primordial uniformity?}
+The near uniformity of the cosmic microwave background raises a related question. How could distant regions acquire similar conditions if their past light cones had too little overlap for equilibration? A common boundary offers a place to impose correlated data. Its explanatory value depends on which data the dynamics select.
+
+Let $\phi(x,s)$ be a scalar on a comoving region with normalized volume measure $\mu$. Write $\bar\phi(s)=\int\phi\,d\mu$. Suppose the boundary selects one constant $\phi_*$ and assume convergence in mean square. Then
+\begin{equation}
+ 0\leq\operatorname{Var}_\mu(\phi)
+ =\int|\phi-\phi_*|^2\,d\mu-|\bar\phi-\phi_*|^2
+ \leq\|\phi-\phi_*\|_{L^2(\mu)}^2\longrightarrow0 .
+\end{equation}
+This gives uniformity without any exchange of signals between the regions. It assumes the spatially constant datum. To see the remaining freedom, choose a bounded, time-independent function $F$ of zero mean and unit variance. For any exponent $\alpha>0$, reference time $s_0>0$ and field amplitude $A$, set
+\begin{equation}
+ \phi(x,s)=\phi_*+A(s/s_0)^\alpha F(x),\qquad
+ \operatorname{Var}_\mu(\phi)=A^2(s/s_0)^{2\alpha}.
+\end{equation}
+Every such field has the same boundary value. Spatial correlations at positive time can differ through $F$. These are kinematic examples. A cosmological explanation requires evolution equations and a prediction for the observed fluctuations \cite{planck}.
+
+\section{Questions for further work}
+\textbf{Global compatibility.} In a specified collapse spacetime, construct a circle-valued phase whose local lifts increase along every future timelike curve. Test whether the prescribed limits can hold on all singular components with one normalization on a regular cosmological slice. Equation (8) supplies a necessary path constraint.
+
+\textbf{Boundary data.} Determine which observables could take a common value while retaining the distinct Weyl ratios in (14). A condition requiring every dimensionless curvature invariant to agree already fails for the two geometries examined here.
+
+\textbf{Physical predictions.} Derive a measure on allowed boundary states and compare its entropy evolution with the uniform control. For primordial perturbations, specify the field dynamics and compute the two-point function at a regular epoch. The central question is whether temporal identification restricts either prediction beyond the independently imposed state.
+
+\begingroup\small
+\begin{thebibliography}{3}\setlength{\itemsep}{2pt}
+\bibitem{wald} R. M. Wald, \emph{General Relativity}. University of Chicago Press (1984).
+\bibitem{schulman} L. S. Schulman, \emph{A compromised arrow of time} (2000).
+\href{https://arxiv.org/abs/cond-mat/0009139}{arXiv:cond-mat/0009139}.
+\bibitem{planck} Planck Collaboration, \emph{Planck 2018 results. X. Constraints on inflation}, Astronomy \& Astrophysics \textbf{641}, A10 (2020). \href{https://arxiv.org/abs/1807.06211}{arXiv:1807.06211}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -10,6 +10,11 @@ collapse, cosmology, and dynamical systems.
   - `bkl-collapse/`: *Order and Chaos in Free Fall Inside a Black Hole*.
   - `black-hole-interiors/`: black hole interiors manuscript, Python figure
     generators, and `figures/`; see its `README.txt` for build details.
+  - `collapse-phase/`: *A Common Temporal Phase for Localized Gravitational
+    Collapse*, supporting figures, and Python figure generator; see its
+    `README.txt` for build details.
+  - `common-temporal-boundary/`: *A Common Temporal Boundary for Cosmological
+    and Black Hole Singularities*.
   - `interior-exterior-reconstruction/`: reconstruction manuscript and its
     supporting figure, `reconstruction.pdf`.
   - `lognormal-interior-exterior/`: *A Lognormal Interior and Its Exterior
@@ -17,6 +22,8 @@ collapse, cosmology, and dynamical systems.
   - `rotor-entropy/`: weakly kicked rotor manuscript.
   - `white-holes-and-the-big-bang/`: white holes and cosmology note.
 - `assets/images/`: standalone PNG illustrations.
+- `experiments/`: runnable analyses of observations; start with the
+  [GW150914 coincidence experiment](experiments/gw150914-coincidence/README.md).
 - `notes/`: narrative outline and planning notes.
   - `interior-exterior-additional-context.md`: addendum to the lognormal
     manuscript on exterior gravity and information.

@@ -48,3 +48,6 @@ Desktop.ini
 *~
 *.swp
 *.swo
+
+# Downloaded observational data (provenance and checksums live in results)
+experiments/*/data/

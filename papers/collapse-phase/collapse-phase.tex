@@ -1,0 +1,155 @@
+% Run python funnels.py first, then pdflatex collapse-phase.tex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,fancyhdr,microtype}
+\usepackage[hidelinks,pdfauthor={J. Landers},pdftitle={A Common Temporal Phase for Localized Gravitational Collapse}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape A common temporal phase for localized collapse}
+\fancyhead[R]{\small J. Landers}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A Common Temporal Phase for\\[4pt]Localized Gravitational Collapse\par}
+\vspace{7pt} {\large J. Landers}\par
+{\small December 25, 2026}
+\end{center}
+\begin{quotation}\small
+\textbf{Abstract.} Can regions with different proper lifetimes approach one terminal phase without violating causal order? We insert disjoint elliptic Lema\^{i}tre--Tolman--Bondi dust regions into a closed recollapsing universe. For the development angle of the dust we derive a necessary and sufficient slope test for a timelike gradient, prove a simpler sufficient bound, and construct a regular counterexample to unrestricted temporal ordering. The phase synchronizes the limiting labels of collapse while preserving distinct causal pasts.
+\end{quotation}
+\section{What would it mean for the funnels to meet?}
+Imagine a spherical surface with deep inward funnels. The surface represents the universe at a given epoch. Each funnel represents a region that has advanced further toward collapse than its surroundings. At the center, all funnels appear to meet. Which part of this picture can be realized by a solution of Einstein's equations?
+
+\begin{center}
+\includegraphics[width=.74\linewidth]{funnels.png}\par
+\begin{minipage}{.94\linewidth}\small
+\textbf{Figure 1.} A geometric sketch of the conjecture. The dashed radius represents a local scale. The gold center records a shared endpoint label. The mesh and shallow dimples are illustrative. No Euclidean distance in this drawing is used in the field equations.
+\end{minipage}
+\end{center}
+An earlier note \cite{landers} proposed identifying the temporal labels of the Bang, local singularities and a final crunch. Assigning a phase separately to each dust particle is easy. The harder test is whether an observer moving between particles always sees that phase increase. We answer this question for a particular phase fixed by the dust dynamics.
+\newpage
+\section{A closed universe with unequal local lifetimes}
+Set $G=c=1$, take zero cosmological constant, and use signature $(-,+,+,+)$. In a spherical dust patch, $t$ measures proper time on comoving worldlines, $\chi$ labels shells, and $R$ is defined by the area $4\pi R^2$ of a shell. Dots and primes denote partial derivatives in $t$ and $\chi$, respectively. The standard dust equations are \cite{sussman}
+\begin{align}
+ ds^2&=-dt^2+\frac{R'^2}{1+2E}\,d\chi^2+R^2d\Omega^2,\\
+ \dot R^2&=\frac{2M}{R}+2E,\qquad 4\pi\rho=\frac{M'}{R^2R'} .
+\end{align}
+Here $M$ is the Misner--Sharp mass, $E$ the specific energy function, $\rho$ the dust density and $d\Omega^2$ the unit two-sphere metric. On a ball $0\leq\chi<\chi_b<\pi/2$, set
+\begin{equation}
+ E=-\tfrac12\sin^2\chi,\qquad M=A(\chi)\sin^3\chi.
+\end{equation}
+Take $A$ smooth, positive and nondecreasing, constant near the center and equal to $A_0$ in an outer collar. Choose a simultaneous Bang. With $0<\eta<2\pi$, put
+\begin{equation}
+ b=1-\cos\eta,\quad u=\eta-\sin\eta,\qquad
+ R=A\sin\chi\,b,\quad t=A u .
+\end{equation}
+Since $du/d\eta=b>0$, each regular event has a unique development angle. Direct differentiation gives $\dot R=\sin\chi\sin\eta/b$, whose square is $\sin^2\chi(2/b-1)$ as required. Maximum expansion and shell focusing occur at
+\begin{equation}
+ t_{\max}(\chi)=\pi A(\chi),\qquad T(\chi)=2\pi A(\chi).
+\end{equation}
+For a core with $A=A_c<A_0$, the proper lifetime falls short of the background lifetime by $2\pi(A_0-A_c)$. The density diverges at collapse in the constant core, where $4\pi\rho=3/(A_c^2 b^3)$. The regular origin $R(t,0)=0$ alone has no such implication.
+
+\textbf{Matching.} In the collar $R=a(t)\sin\chi$ with $a=A_0 b$, and the metric reduces to
+\begin{equation}
+ ds^2=-dt^2+a(t)^2(d\chi^2+\sin^2\chi\,d\Omega^2).
+\end{equation}
+This is the closed dust Friedmann--Lema\^{i}tre--Robertson--Walker solution. Cut out finitely many disjoint geodesic balls of the unit three-sphere and use the construction in each ball's own polar coordinates. The metrics and matter fields agree on open collars, so no surface layer is needed. The exterior uses the regular round metric, including at its equator. Each patch ends at its own $T(\chi)$.
+
+\textbf{Regularity.} Write $q=u/b$ and $B=b-q\sin\eta$. At fixed $t$,
+\begin{equation}
+ R'=A b\cos\chi+A' B\sin\chi .
+\end{equation}
+Indeed $bB=2b-\eta\sin\eta>0$. On expansion this follows from $\tan(\eta/2)>\eta/2$, and on contraction $\sin\eta\leq0$. Hence $R'>0$ and $M'>0$ off the center. No neighboring shells cross before focusing.
+\newpage
+\section{When is the development angle a clock?}
+The function $\eta$ increases on every comoving path. A temporal function must have timelike gradient so that it increases strictly along every future causal trajectory, including one moving radially. A steep spatial variation in lifetime can defeat this requirement.
+
+Implicit differentiation of $t=A u$ gives
+\begin{equation}
+ \partial_t\eta=\frac{1}{Ab},\qquad
+ \partial_\chi\eta=-\frac{A'u}{Ab},\qquad
+ g^{-1}(d\eta,d\eta)=\frac{1}{A^2 b^2}
+ \left[-1+\left(\frac{A'u\cos\chi}{R'}\right)^2\right].
+\end{equation}
+Since $R'>0$ and $A'\geq0$, temporality is equivalent to $R'>A'u\cos\chi$.
+
+\textbf{Proposition 1 (exact slope test).} Define the logarithmic slope $k=A'/A$ and
+\begin{equation}
+ H(\eta,\chi)=q-\tan\chi\left[1-q\cot(\eta/2)\right],\qquad
+ H_*(\chi)=\sup_{0<\eta<2\pi} H(\eta,\chi).
+\end{equation}
+At each $0<\chi<\chi_b$ the angle is temporal throughout the regular lifetime precisely when
+\begin{equation}
+ \boxed{\quad k(\chi)H_*(\chi)<1.\quad}
+\end{equation}
+When $H_*\leq0$ every nonnegative slope passes the test.
+
+\textit{Proof.} Divide $R'-A'u\cos\chi$ by $A b\cos\chi>0$ and use $\sin\eta/b=\cot(\eta/2)$. The result is $1-kH$. As $\eta\downarrow0$, $q\sim\eta/3$ and $H\to-\tan\chi/3$. As $\eta\uparrow2\pi$, $H\to-\infty$. Any positive supremum is therefore attained in the interior. Equality gives a null gradient there. The flat core and collar profiles have $k=0$ and are temporal directly by (8). \hfill$\square$
+
+\textbf{Proposition 2 (explicit sufficient bound).} In every patch it suffices to have
+\begin{equation}
+ \boxed{\qquad 0\leq k(\chi)<\frac{\sin^2\chi}{\pi}
+ \quad (0<\chi<\chi_b).\qquad}
+\end{equation}
+\textit{Proof.} Since $q'=dq/d\eta=B/b>0$ (here the derivative is in $\eta$), and $H=q-\tan\chi\,B/b\leq q$, for $\eta\leq2\pi-2\chi$ we obtain
+\begin{equation}
+ H\leq q(2\pi-2\chi)=
+ \frac{2\pi-2\chi+\sin2\chi}{2\sin^2\chi}\leq\frac{\pi}{\sin^2\chi}.
+\end{equation}
+For later phases $\cot(\eta/2)<-\cot\chi$. Thus
+$H=q[1+\tan\chi\cot(\eta/2)]-\tan\chi<0$. This proves the claim. \hfill$\square$
+
+The phase agrees on the collars and $\partial_t\eta>0$ fixes its orientation. In fact, in the coordinates $(\eta,x)$ the regular spacetime is $(0,2\pi)\times S^3$. A causal curve with a limiting phase strictly inside this interval would remain in a compact regular slab. On that slab the timelike gradient bounds its spatial speed in $\eta$, giving an endpoint and an extension. Hence every inextendible causal curve crosses each phase slice exactly once.
+\newpage
+\section{Examples and the onset of trapping}
+Choose a smooth bump $h$ supported in $(0.3,0.5)$ with $0\leq h\leq1$ and $h(0.4)=1$, for example $h=\exp[1-1/(1-z^2)]$ for $|z|<1$, zero elsewhere, with $z=10(\chi-0.4)$. Set $\chi_b=0.6$ and
+\begin{equation}
+ A(\chi)=A_0\exp\left[-\kappa\int_\chi^{\chi_b}h(y)\,dy\right].
+\end{equation}
+Then $k=\kappa h$. For $\kappa=0.02$ the entire profile satisfies (11), since $\sin^2(0.3)/\pi>0.027$. For $\kappa=1$ at $\chi=0.4$ and $\eta=\pi$,
+\begin{equation}
+ kH=\pi/2-\tan(0.4)\simeq1.148>1.
+\end{equation}
+The gradient is spacelike there even though (7) still excludes shell crossings. A sufficiently steep lifetime profile can reverse the ordering of nearby phases for a moving observer.
+\begin{center}
+\includegraphics[width=.92\linewidth]{slopes.pdf}\par
+\begin{minipage}{.96\linewidth}\small
+\textbf{Figure 2.} The slope $1/H_*$ estimated by sampling 4,001 phases per shell, with the sufficient bound (11) dashed. The shaded region is certified by (11). Dots illustrate local slopes $0.04$ and $1$ at $\chi=0.4$. The latter fails already at maximum expansion. The plot uses a logarithmic vertical scale.
+\end{minipage}
+\end{center}
+\textbf{Trapping.} Future radial null directions can be chosen as $\partial_t\pm(\cos\chi/R')\partial_\chi$. Their sphere expansions are $2(\dot R\pm\cos\chi)/R$. During contraction both are negative after the outgoing expansion vanishes at $R=2M$. Using (4),
+\begin{equation}
+ \eta_{\rm AH}=2\pi-2\chi,\qquad
+ T-t_{\rm AH}=A(2\chi-\sin2\chi)
+ =\tfrac43 M[1+O(\chi^2)] .
+\end{equation}
+The leading proper time is $4GM/(3c^3)$ in physical units. The late interval where the clock test becomes automatic thus coincides with future trapping. Trapped spheres also occur in homogeneous recollapse. This calculation alone cannot establish a separate black hole event horizon for each patch.
+\newpage
+\section{What the common phase identifies}
+In the admissible class, define a circle-valued label $\Theta=e^{i\eta}$. The real angle is the clock on the open interval. Its exponential has the same limit along both ends of every inextendible causal curve,
+\begin{equation}
+ \lim_{\eta\downarrow0}\Theta=1=\lim_{\eta\uparrow2\pi}\Theta .
+\end{equation}
+The phase advances through one circuit per dust history. Its mean rate is $2\pi/T=1/A$, exactly the variation needed to accommodate different proper lifetimes. At fixed phase, distinct homogeneous cores can still have different densities, in the ratio $(A_2/A_1)^2$ for $\rho_1/\rho_2$.
+
+The endpoint equality is a choice of how to label the limits. Indeed, a smooth Cauchy temporal function $\tau$ with range $\mathbb R$ exists on any globally hyperbolic spacetime \cite{bernal}. The reparametrization $\pi+2\arctan(\tau/\tau_0)$, for $\tau_0>0$, gives the same endpoint convention. The specific result here concerns the development angle selected by (4), including its failure for steep profiles.
+
+\textbf{Recovering the drawing.} For $x\in S^3$ let $\mathbf n(x)$ be its unit vector in $\mathbb R^4$. Extend $A$ by $A_0$ outside the patches. The auxiliary map
+\begin{equation}
+ \mathbf X(t,x)=A(x)\,[1-\cos\eta(t,x)]\,\mathbf n(x)
+\end{equation}
+sends every limiting shell to the origin. It also sends the expanding and contracting stages of equal scale at the same location to the same vector. This loss of information rules out interpreting the drawing as a faithful spacetime embedding.
+
+\textbf{A causal distinction.} Take two distinct comoving terminal paths in a constant core. There the metric is $A_c^2 b^2(-d\eta^2+d\Sigma_3^2)$, with $d\Sigma_3^2$ the unit round metric. Choose a small ball about the first path that stays inside the core and excludes the second. From a point on the first path with less conformal time remaining than the ball's angular radius, even light cannot leave the ball before collapse. That point lies in the chronological past of the first path and outside that of the second. Thus their ideal endpoints are distinguished by the causal-past criterion \cite{gkp}, even within one funnel.
+
+The construction realizes a common phase in an exact dust spacetime. A stronger identification would require a boundary rule explaining what becomes of these different causal histories. A further test is to seek a geometrically selected clock that survives perturbations away from spherical dust collapse.
+\begingroup\small
+\begin{thebibliography}{4}\setlength{\itemsep}{1pt}
+\bibitem{landers} J. Landers, \emph{A Common Temporal Boundary for Cosmological and Black Hole Singularities}, research note (2026).
+\bibitem{sussman} R. A. Sussman and J. Larena, \emph{Gravitational entropies in LTB dust models}, \href{https://arxiv.org/abs/1310.7632}{arXiv:1310.7632}.
+\bibitem{bernal} A. N. Bernal and M. S\'anchez, \emph{Smoothness of time functions and the metric splitting of globally hyperbolic spacetimes}, \href{https://arxiv.org/abs/gr-qc/0401112}{arXiv:gr-qc/0401112}.
+\bibitem{gkp} R. Geroch, E. H. Kronheimer and R. Penrose, \emph{Ideal points in space-time}, Proc. R. Soc. Lond. A \textbf{327}, 545--567 (1972).
+\end{thebibliography}
+\endgroup
+\end{document}
