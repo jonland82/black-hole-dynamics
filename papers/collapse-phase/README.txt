@@ -13,3 +13,8 @@ boundary argument and tests the homogeneous distance law with Pantheon+.
 Compile from this directory with pdflatex future-boundary.tex twice.
 The included residual plot and the data analysis are in
 ../../experiments/boundary-distances/ (see its README.md).
+
+The research draft rotating-boundary.pdf compares the future chronological
+boundaries of one-exterior Kerr-de Sitter and Schwarzschild-de Sitter domains.
+It includes a zero-spin comparison and a lemma on changing the past of a
+spacetime. Build with pdflatex rotating-boundary.tex twice (TikZ required).

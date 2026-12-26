@@ -1,0 +1,208 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,microtype,fancyhdr,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Rotation, expansion and the future boundary}
+\fancyhead[R]{\small Research draft}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\IP}{\mathrm{IP}}
+\newcommand{\LI}{\mathrm{LI}}
+\newcommand{\LS}{\mathrm{LS}}
+\newcommand{\scri}{\mathcal I^+}
+\newcommand{\bd}{\widehat\partial}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Does one future boundary survive\\[4pt]rotation and accelerated expansion?\par}
+\vspace{8pt}
+{\large A test in a three-block Kerr--de Sitter spacetime\par}
+\end{center}
+
+The closed dust construction in \emph{One connected future boundary for localized dust collapse} has three properties. Its future chronological boundary is connected, has topology $S^3$, and is approached with divergent curvature everywhere. These properties separate in a rotating vacuum solution with positive cosmological constant.
+
+\textbf{Proposed result.} For the precise one-exterior domain $M$ in Section 1, the argument below gives
+\[
+ \boxed{\displaystyle \bd M\cong \R^3\vee\R^3 .}
+\]
+Here the two copies of $\R^3$ share just their origins. Removing the shared point disconnects the boundary. One side comes from the inner horizon and the other from expanding infinity. The shared point is the past of an observer who remains between the outer horizons forever. No observer can travel through this boundary point.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\definecolor{deep}{HTML}{17456B}
+\definecolor{sea}{HTML}{007873}
+\foreach \dir/\shade in {-1/deep,1/sea}{
+ \fill[\shade!7] (0,0)--(\dir*5,.94)--(\dir*5,-.94)--cycle;
+ \draw[\shade,thick] (\dir*5,.94)--(0,0)--(\dir*5,-.94);
+ \foreach \d in {1.2,2.4,3.6,5}{
+  \draw[\shade] (\dir*\d,0) ellipse [x radius=.05*\d cm,y radius=.188*\d cm];
+ }
+}
+\fill[orange!85!black] (0,0) circle (2.6pt);
+\node[deep] at (-3.7,1.3) {Inner horizon};
+\node[sea] at (3.7,1.3) {Cosmological infinity};
+\node[above] at (0,.2) {$P_0=D$};
+\node[below,deep] at (-3.4,-1.0) {$V\to\infty\quad\longleftarrow\quad U\to\infty$};
+\node[below,sea] at (3.4,-1.0) {$t\to+\infty\quad\longrightarrow\quad t\to-\infty$};
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Endpoint topology.} Each ellipse stands for an entire two-sphere. The two outer ends extend indefinitely. The directions describe the order of labels along the drawing. Distances and causal cones cannot be read from the picture.}
+
+\textbf{Why this matters for the funnels.} A common point in the closure of two families of endpoints is a weaker relationship than a common terminal singularity. In this example the shared past $P_0$ contains no events inside the hole. Each inner-horizon past contains some interior events. Even their causal information differs.
+
+\textbf{Status and scope.} This is a proposed derivation for review, using known geometry and the future chronological topology. The topology calculation is our argument here, not a result attributed to the cited papers. The domain has a stationary exterior, a pre-existing black hole and noncompact spatial sections. It is neither a simulation of formation nor a perturbation on the same closed spatial manifold as the dust paper. The result gives no model-independent inference about the topology of our universe.
+
+\newpage
+\section{The domain and the exterior observer}
+Use the spacetime $M$ of Klein \cite[Sec.~II, Prop.~II.3]{klein}, including the restrictions there to sufficiently small positive rotation and cosmological constant, with mass one. Write
+\[
+ \begin{gathered}
+ \lambda=\Lambda/3,\qquad A=r^2+a^2,\qquad \Xi=1+\lambda a^2,\\
+ \Delta=A(1-\lambda r^2)-2r,\qquad
+ \rho^2=r^2+a^2\cos^2\theta,\qquad H=1+\lambda a^2\cos^2\theta .
+ \end{gathered}
+\]
+There are three simple positive roots $r_-<r_+<r_c$. In Boyer--Lindquist coordinates the metric is
+\[
+ g=\rho^2\left(\frac{\dd r^2}{\Delta}+\frac{\dd\theta^2}{H}\right)
+ -\frac{\Delta}{\Xi^2\rho^2}(\dd t-a\sin^2\theta\,\dd\phi)^2
+ +\frac{H\sin^2\theta}{\Xi^2\rho^2}(A\dd\phi-a\dd t)^2 .
+\]
+Take one exterior $D=\{r_+<r<r_c\}$, joined across its two \emph{future} horizons to the full black hole block $B=\{r_-<r<r_+\}$ and expanding block $C=\{r_c<r<\infty\}$. Include the crossing horizons, exclude $r_-$, and add no further blocks. Both $B$ and $C$ are future sets. In them $r$ is temporal, decreasing in $B$ and increasing in $C$. We use global hyperbolicity and Klein's Cauchy time $T=t+h(r)$, regular at the crossing horizons. In $D$, $T$ differs by a bounded amount from $v=t+s$ near $r_+$ and $u=t-s$ near $r_c$, where
+\[
+ \frac{\dd s}{\dd r}=\frac{\Xi A}{\Delta}.
+\]
+Choose compatible integration constants at each crossing. Thus $v$ and $u$, respectively, are regular there in ingoing and outgoing coordinates.
+
+\textbf{Reach from the exterior.} Fix $p\in D$ and a reference radius $r_0\in D$. All sufficiently late points of that radius, uniformly in angle, lie in $I^+(p)$. Indeed $W=\partial_t+(a/A)\partial_\phi$ is timelike throughout $D$. On a compact radial interval one can add small radial and polar velocities to $W$ uniformly. Travel to the axis at $r_0$, wait there, then move along a rotating meridian to the target latitude. Axial symmetry gives any final longitude, and the required travel time is bounded.
+
+From $r_0$ the ingoing principal null rays have constant $v,\theta$ and $\dd\phi=(a/A)\dd t$. The outgoing ones have constant $u,\theta$ and the same angular law. They cross the respective future horizons. Integrating backward from any target fixes the initial angle. By timelike followed by null propagation, $p$ can reach every inward target with sufficiently large $v$ and every outward target with sufficiently large $u$, including in the adjacent blocks.
+
+\textbf{One exterior past.} A future-inextendible timelike curve staying in $D$ has $T\to\infty$. On the inward half $v-T$ is bounded and on the outward half $u-T$ is bounded. The preceding argument gives its chronological past $P_0=D$, since neither crossing horizon can signal back into $D$. This past is realized, for example, by waiting on the axis.
+
+\newpage
+\section{All future endpoints in the two remaining blocks}
+Every other future-inextendible timelike curve enters $B$ or $C$. It cannot remain on a null horizon. On a compact radial subinterval inside either block the metric gives bounded spatial speed in $r$, uniformly in $t$ by stationarity. A curve stopping at an interior radius would extend. Thus the two remaining limits are $r_-$ and $+\infty$.
+
+\textbf{The inner end.} In $B$ put $L=-\Delta>0$, so $s$ increases to infinity. A dot denotes $\dd/\dd s$. With $w=\dot\phi-(a/A)\dot t$, dividing the causal inequality by the magnitude of the radial term gives
+\[
+ \left(\dot t-\frac{aA\sin^2\theta}{\rho^2}w\right)^2+
+ \frac{\Xi^2 A^2}{L H}\dot\theta^2+
+ \frac{H A^4\sin^2\theta}{L\rho^4} w^2\le1 .
+\]
+Cauchy--Schwarz on the first and third terms yields
+\[
+ |\dot t|\le\sqrt{1+\frac{a^2L\sin^2\theta}{H A^2}}\le 1+cL,\qquad
+ |\dot\omega|_{S^2}\le c\sqrt L,\qquad
+ \omega=(\theta,\phi-a t/A_-),\quad A_-=r_-^2+a^2 .
+\]
+For the angular estimate use $1/A-1/A_-=O(L)$ near the simple root. The round norm is regular at the axis. Constants $c$ may change between bounds. Set $\kappa=|\Delta'(r_-)|/(2\Xi A_-)$. Then $L\asymp e^{-2\kappa s}$, and in the interior quadrant the Kruskal variables can be taken positive,
+\[
+ U=e^{\kappa(t-s)},\qquad V=e^{-\kappa(t+s)},\qquad UV=e^{-2\kappa s}.
+\]
+These coordinates with $\omega$ are regular at the inner bifurcate horizon, up to smooth radial angle adjustments \cite[Sec.~4.4]{borthwick}. Both logarithmic derivatives are bounded above by $cL$. Hence $U,V$ have finite nonnegative limits (subtract the integrated upper bound from each logarithm), and $\omega$ converges. The endpoint belongs to
+\[
+ E_B=\{(U,V)\in[0,\infty)^2:UV=0\}\times S^2 .
+\]
+This includes the crossing sphere. From a compact set on a fixed interior radius the future variation of each of $U,V,\omega$ is uniformly bounded. Indeed the positive variations of $U,V$ are bounded by integrating $cL$ times their bounded values, and their negative variations by positivity. The angular bound is integrable.
+
+\textbf{The expanding end.} In $C$ put $x=1/r$. The metric $x^2g$ is smooth at $x=0$ with normal term $-\dd x^2/\lambda$ there and positive definite tangential metric, as follows directly from Section 1. Thus $|\dd t/\dd x|+|\dd(\theta,\phi)/\dd x|_{S^2}$ is uniformly bounded near zero. All endpoints there lie on $E_C=\R_t\times S^2$. Every point of either $E_B$ or $E_C$ admits a timelike approach from inside by regularity, also at the intersection of the two null faces.
+
+\newpage
+\section{Which pasts converge?}
+Use the same future chronological completion as the dust supplement \cite{harris,sanchez}. Its points are indecomposable past sets (IPs). Its boundary consists of the terminal IPs, the chronological pasts of future-inextendible timelike curves. An IP $P$ is a chronological limit of $P_j$ if $P\subseteq\LI P_j$ and $P$ is maximal among IPs contained in $\LS P_j$. Here $\LI$ means eventual membership and $\LS$ membership infinitely often. Closed sets contain all such limits of their sequences. We check this operator directly because the pictures of the analytic extensions alone do not determine it.
+
+For $e\in E_Y$, $Y=B,C$, define $P_e$ by timelike reach to $e$ with the curve in $M$ before its endpoint, using the regular local extension at the end (rescaled in $C$). Any timelike curve ending at $e$ has this past. Indeed a timelike approach extends causally to its limit in the regular chart. A timelike prefix gives timelike reach by push-up. Conversely the open future of any point reaching $e$ contains the tail of the approach. Locally the interior is the past side of the spacelike face or of both future null faces. A timelike segment to a face stays inside before its endpoint. These local statements also hold at the crossing sphere.
+
+\textbf{Finite endpoint lemma.} For $e_j\to e$ in $E_Y$, one has $P_e\subseteq\LI P_{e_j}$ by openness. Every IP $Q\subseteq\LS P_{e_j}$ lies in $P_e$.
+
+\emph{Proof.} Take $p\in Q$ and $q\in Q$ strictly to its timelike future, chosen off the crossing horizons by openness. Pass to a subsequence with signals from $q$ to $e_j$. If $q\in Y$, the variation bounds of Section 2 put these signals in a compact coordinate region of the completed end with uniformly bounded length in an auxiliary Riemannian metric. Away from the end use the compact radial interval estimate. After parametrization by length, a subsequence limits to a causal curve from $q$ to $e$, possibly running along a boundary generator at the end. Push-up from $p\ll q$ gives $p\in P_e$. For clarity, push-up can be performed in a small extension along the limiting curve. A terminal null segment along a face can be moved to the interior with the available timelike slack. A future timelike curve cannot exit through a future face and return to it locally. The other open block cannot send signals to $E_Y$.
+
+If $q\in D$, take intersections with a fixed radius inside $Y$. Their $t$ values are bounded below by monotonicity of $T=t+h(r)$. For $C$ they are bounded above by the finite $t$ limit and the uniform speed estimate. For $B$ with $V(e)>0$ use $\dot v\ge-cL$, which gives $v_{\rm cut}\le v(e_j)+O(1)$. In either case the intersections have a convergent subsequence. Closedness of $J^+(q)$ in the globally hyperbolic $M$ puts the limit in $J^+(q)$. Apply the preceding compact length argument from the converging intersections, then push up from $p$. In the remaining case $V(e)=0$, every approach has $v\to\infty$, so $D\subseteq P_e$ directly by Section 1. This proves the lemma. \hfill$\square$
+
+\newpage
+\section{The joining point and the topology}
+\textbf{Distinct labels.} $P_0$ has no point in either open future block, whereas $P_e$ has points arbitrarily far into its own block and none in the other. Within $C$, distinct endpoints have distinct pasts by the bounded speed near $x=0$. Within $B$, future angular variation from $s$ tends uniformly to zero as $s\to\infty$. Moreover along every signal from a late point $z$,
+\[
+ U_{\rm end}\le U(z)\exp\left(c\int_{s(z)}^\infty L\,\dd s\right),
+ \qquad V_{\rm end}\le V(z)\exp\left(c\int_{s(z)}^\infty L\,\dd s\right).
+\]
+If two pasts were equal, apply these inequalities to late points approaching each endpoint that can also signal the other. Both coordinate inequalities would hold in both directions in the limit, and the angles must agree. Thus the labels are injective.
+
+\textbf{The two positive ends.} Give $E_B$ longitudinal coordinate $\ell=U-V$ and $E_C$ coordinate $\ell=t$. Each is a copy of $\R\times S^2$. If $\ell_j\to+\infty$ then every $p\in D$ eventually lies in $P_{e_j}$. For $B$ this follows from $V=0$ and for $C$ from the outgoing reach estimate since $s(\infty)$ is finite. Each fixed point in $B$ has a finite upper bound on reachable $U$, and each fixed point in $C$ a finite upper bound on reachable final $t$. Therefore no IP in $\LS P_{e_j}$ can contain a point of either open block. Openness excludes their crossing horizons too. Thus $P_0=D$ is the unique chronological limit, even for a sequence alternating between these two ends or including $P_0$.
+
+\textbf{The two negative ends.} As $\ell_j\to-\infty$, $V\to\infty$ on the inner side or $t\to-\infty$ on the expanding side. No fixed point can reach infinitely many such endpoints. For a point already inside the corresponding block use Section 2. From outside it the crossing of a fixed interior radius has $t$ bounded below by the Cauchy time argument of Section 3, so $V$ there is bounded above in $B$, and the same estimates apply. These sequences have no IP limit.
+
+\textbf{The topology check.} Map each cylinder to punctured $\R^3$ by $(\ell,\omega)\mapsto e^{-\ell}\omega$ in fixed dimensionless units, and add one shared origin for $P_0$. Sections 3--4 prove that convergence in this metric wedge gives a chronological limit. Conversely suppose any IP $P$ is a chronological limit of a sequence of these pasts. No subsequence can escape down a negative end since $P\subseteq\LI P_j$ is nonempty. Every subsequence thus has a further subsequence converging in the wedge, say to $z$. Its upper limit contains no IP larger than or incomparable with $P_z$, by the lemma and the positive-end argument. Hence $P\subseteq P_z$. Also $P_z\subseteq\LS P_j$ for the original sequence, so maximality gives $P=P_z$. Injectivity forces convergence in the wedge. This proves that closed wedge sets map to closed sets even in the full future completion, and that preimages of closed sets are closed. The proposed homeomorphism follows.
+
+\newpage
+\section{Control calculation with zero spin}
+Keep one exterior and its two adjacent future blocks and set $a=0$ from the start. This selects a portion of the Kottler geometry without the discrete identifications used in compact cosmologies \cite{kottler}. For $0<\lambda<1/27$ and mass one, put
+\[
+ f=1-2/r-\lambda r^2,\qquad
+ g=-f\,\dd t^2+f^{-1}\dd r^2+r^2\dd\Omega^2,\qquad \dd s=\dd r/f.
+\]
+The black hole ends at $r=0$ instead of a positive inner root. The expanding side still ends at $r=\infty$. In either open future block $f<0$, and causality gives
+\[
+ \left|\frac{\dd t}{\dd r}\right|\le |f|^{-1},\qquad
+ \left|\frac{\dd\omega}{\dd r}\right|_{S^2}\le\frac{1}{r\sqrt{|f|}} .
+\]
+Near zero the bounds are $O(r)$ and $O(r^{-1/2})$, respectively, and at infinity both are $O(r^{-2})$. Thus each side has finite limiting labels $(t,\omega)\in\R\times S^2$. All are attained by constant-label timelike paths. The exterior reach argument still applies with radial light rays. In $D$, $u,v$ are nondecreasing on future curves. If either stays bounded on a future-inextendible path staying in $D$, then $t$ must still tend to infinity by the regular speed bound on compact radial intervals and $|\dd s/\dd t|\le1$. The path would approach a crossing horizon at finite regular null coordinate. This gives a regular endpoint, a contradiction. Indeed in ingoing coordinates causality implies $r^2|\dd\omega/\dd v|^2\le f-2\dd r/\dd v$ on timelike paths. Integration over finite $v$ bounds the angular energy and gives convergence. For outgoing coordinates reverse the sign of the radial term. Thus the exterior past is again $D$.
+
+\textbf{Why a singular face still has the cylinder topology.} For two timelike approaches with the same label, compare their points on equal late radii. A time translation and sphere rotation tending to the identity send the first point to the second. These are global isometries of the chosen domain. For $p\ll q$ with $q$ able to signal the first approach, translate that signal to the second. The translated $q$ remains in $I^+(p)$ eventually. This proves equality of pasts in both directions. The same small isometries sending convergent labels to their limit prove the finite endpoint lemma, and their inverses give eventual membership. The integrable bounds separate distinct labels.
+
+On both cylinders the $t\to+\infty$ ends converge to $D$ by exterior reach and the finite future variation of $t$ inside each block. The negative ends escape because any signal from $D$ must cross the corresponding horizon with $v$ or $u$ bounded below, and in the adjacent block $v$ is nondecreasing inward and $u$ nondecreasing outward. The tortoise coordinate is finite at either terminal radius. The argument of Section 4 gives the same wedge. Yet the scalar $R_{abcd}R^{abcd}=48/r^6+24\lambda^2$ diverges at the black hole end. Rotation replaces this singular face by a bifurcate horizon in the exact domains compared here, while preserving connectedness.
+
+\newpage
+\section{A conditional result for a different formation history}
+\textbf{Future restriction lemma.} Let $N$ be globally hyperbolic with a smooth Cauchy temporal function $\tau$ onto $\R$ whose level surfaces are Cauchy. Put $F=\{\tau>0\}$. The map
+\[
+ \bd N\longrightarrow\bd F,\qquad P\longmapsto P\cap F
+\]
+is a homeomorphism for the future chronological topology. In particular, an isometry or time-oriented conformal equivalence of two such entire futures suffices to transfer the boundary result. We give the argument to specify the strength of agreement needed.
+
+\textbf{Points.} A future-inextendible timelike curve eventually lies in $F$, where it has the same tail. Conversely a future-inextendible timelike curve in $F$ cannot acquire a future endpoint elsewhere in $N$. The open future set $F$ is causally convex. Consequently restriction on terminal pasts has inverse $Q\mapsto I^-_N(Q)$, preserving and reflecting inclusion.
+
+\textbf{Closedness of the terminal part.} In either spacetime a sequence of terminal pasts $P_j$ cannot have a proper point past $I^-(p)$ as a chronological limit. Otherwise choose $p_j\ll p$ tending to $p$ with $p_j\in P_j$ by eventual membership and a diagonal choice along a timelike curve. Choose a Cauchy slice strictly above $p$. Signals from $p_j$ to the generating curves can be continued to cross this slice at $x_j\in P_j$. After discarding a finite prefix all $x_j$ lie in the compact intersection of the slice with $J^+(q)$ for a fixed $q\ll p$. This compactness follows from the limit curve theorem. Escape to infinity on the slice would give a future-inextendible causal curve from $q$ never passing above a Cauchy slice. A subsequence therefore tends to $x$ with $p\le x$ by causal closedness. Openness gives
+\[
+ I^-(p)\subsetneq I^-(x)\subseteq\LS P_j .
+\]
+The first inclusion is strict by past distinction and the different slice times. This contradicts maximality. For $F$ one may reparametrize the levels by $\log\tau$.
+
+\textbf{Limits.} For a terminal past $P$, each of $P\subseteq\LI P_j$ and $P\subseteq\LS P_j$ is equivalent to the corresponding inclusion after restriction. To recover membership at an earlier point use a later point of $P$ in $F$ and the past-set property of $P_j$. Any IP strictly containing a terminal past must itself be terminal since a point past has bounded Cauchy time. Thus maximality also passes both ways. Since the terminal parts are closed by the preceding argument, this correspondence of limit operators gives the claimed subspace homeomorphism. \hfill$\square$
+
+\textbf{Limit of the application.} This lemma transports the calculation through arbitrary earlier changes consistent with the stated hypotheses. A late stationary approximation in a neighborhood of the outer horizon falls short of them. In particular, a collapse solution can have additional terminal curves in its interior that never enter that neighborhood. Agreement of exterior multipoles or decay of exterior radiation would leave those curves untested.
+
+\newpage
+\section{What can persist under changes of model?}
+\textbf{Acceleration alone.} Global de Sitter space has
+\[
+ g=(H_0\cos\eta)^{-2}(-\dd\eta^2+\dd\Omega_3^2),\qquad
+ -\pi/2<\eta<\pi/2,\qquad H_0^2=\Lambda/3 .
+\]
+The limiting past at $y$ consists exactly of $(\eta,x)$ with $d_{S^3}(x,y)<\pi/2-\eta$. Unit conformal speed gives all limits, and these open balls give the usual $S^3$ topology by the chronological limit test. Comoving proper time diverges and the Ricci scalar stays $4\Lambda$. Thus even the same boundary topology as in the dust paper allows a regular expanding infinity.
+
+\textbf{Rotation with positive $\Lambda$.} In the exact domain considered here the inner horizon admits a smooth extension, and the expanding region reaches a smooth conformal boundary. Neither produces the universal scalar curvature divergence of dust. In particular, the stationary axial observer in $D$ has infinite future proper time and bounded curvature by stationarity. The shared past $P_0$ is strictly contained in $P_e$ on the $V=0$ face, whereas the dust pasts are mutually incomparable. The two examples change both spatial topology and global evolution. They cannot isolate the effect of spin alone.
+
+\textbf{Dynamical evidence.} Fournodavlos and Schlue \cite{fs} prove future completeness for a class of perturbations of the expanding region. Hintz and Vasy \cite{hv} obtain conformal regularity there. Thus the expanding alternative survives beyond exact symmetry. On the interior side, in the different $\Lambda=0$ Kerr problem, Dafermos and Luk \cite{dl} establish a continuous extension across a piece of Cauchy horizon under their data hypotheses. Gurriaran \cite{gu} obtains a form of curvature blowup and Lipschitz inextendibility under an additional decay assumption. Continuous extendibility and curvature divergence can coexist. These results do not justify transferring the inner Kruskal estimates to a dynamical hole.
+
+\textbf{The remaining global test.} A spacetime with several holes needs a calculation of which exterior pasts occur in the closure of each interior family. A sufficient condition for connectedness is a connected exterior boundary subset and connected interior families whose closures each meet that subset, together exhausting the boundary up to closure. This follows by taking their union with the attaching points and then its closure. Hintz's gluing construction \cite{glue} gives expanding geometries with multiple holes near conformal infinity. Applying this criterion would additionally require control of the interiors and proof that no further pasts were missed. There is no inference here from a supernova distance fit to these global causal conditions.
+
+\begingroup\footnotesize
+\begin{thebibliography}{10}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{klein} C. Klein, \href{https://arxiv.org/abs/2206.05073}{Construction of the Unruh state for a real scalar field on the Kerr--de Sitter spacetime}.
+\bibitem{borthwick} J. Borthwick, \href{https://arxiv.org/abs/1805.00243}{Maximal Kerr de Sitter spacetimes}.
+\bibitem{harris} S. G. Harris, \href{https://arxiv.org/abs/gr-qc/9907062}{Topology of the future chronological boundary}.
+\bibitem{sanchez} M. S\'anchez, \href{https://arxiv.org/abs/0812.0243}{Causal boundaries and holography on wave type spacetimes}, Sec.~3.
+\bibitem{kottler} R. Beig and J. M. Heinzle, \href{https://arxiv.org/abs/gr-qc/0501020}{CMC-Slicings of Kottler-Schwarzschild-de Sitter Cosmologies}.
+\bibitem{fs} G. Fournodavlos and V. Schlue, \href{https://arxiv.org/abs/2408.02596}{Stability of the expanding region of Kerr de Sitter spacetimes}.
+\bibitem{hv} P. Hintz and A. Vasy, \href{https://arxiv.org/abs/2409.15460}{Stability of the expanding region and smoothness at the conformal boundary}.
+\bibitem{dl} M. Dafermos and J. Luk, \href{https://annals.math.princeton.edu/2025/202-2/p01}{The interior of dynamical vacuum black holes I}.
+\bibitem{gu} S. Gurriaran, \href{https://arxiv.org/abs/2603.17911}{Non-linear instability of the Kerr Cauchy horizon near $i_+$}, preprint.
+\bibitem{glue} P. Hintz, \href{https://arxiv.org/abs/2001.10401}{Black hole gluing in de Sitter space}.
+\end{thebibliography}
+\endgroup
+\end{document}
