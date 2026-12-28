@@ -1,0 +1,158 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,booktabs,fancyhdr,graphicx}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{worked-examples/}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Black Hole Dynamics}
+\fancyhead[R]{\small Worked examples \enspace / \enspace Kerr geometry}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Three Different Interiors, One Kerr Exterior\par}
+\smallskip
+{\large Jonathan R. Landers}
+\end{center}
+
+\textbf{How can different interior geometries give the same exterior mass
+and angular momentum?} The exterior field depends on which features of
+the geometry extend outside the hole. We build three spacetimes in which
+the curvature differs inside, yet every term in the exterior metric agrees.
+All three have mass $M=1$ and angular momentum $L=1/2$. The construction
+allows unusual matter inside the hole.
+
+\section*{What can we change inside?}
+Set Newton's constant and the speed of light to one. Measure lengths in
+units of the common mass. Take the spin parameter $a=L/M=1/2$.
+For a Kerr black hole the outer and inner horizon radii are
+\[
+ r_\pm=M\pm\sqrt{M^2-a^2}=1\pm\sqrt{3}/2,
+ \qquad r_-\simeq0.134,\quad r_+\simeq1.866 .
+\]
+Choose the interval $0.5<r<1.5$, entirely between these horizons.
+Following the metric family in [1], replace the constant mass in the Kerr
+formula by a function $m(r)$. This function controls the geometry.
+It need not represent the mass enclosed in a sphere. Define
+\begin{equation}\label{profile}
+ x=2(r-1),\qquad
+ m(r)=1+\epsilon f(x),\qquad
+ f(x)=\begin{cases}
+ (1-x^2)^4,& |x|<1,\\
+ 0,& |x|\geq1 .
+ \end{cases}
+\end{equation}
+The parameter $\epsilon$ sets the height of the change at $r=1$.
+Choose $0$, $1/16$ and $1/8$ for interiors A, B and C respectively.
+Figure~\ref{profiles} shows how all three profiles return to one.
+
+\section*{Why the exterior agrees exactly}
+The metric gives the spacetime interval $ds^2$ between nearby events.
+In Boyer--Lindquist coordinates, $t$ is the time coordinate at infinity,
+$r$ the radial coordinate, $\theta$ the polar angle and $\phi$ the azimuth.
+Write $\Sigma=r^2+a^2\cos^2\theta$ and $\Delta=r^2-2r m(r)+a^2$. Then [1]
+\begin{equation}\label{metric}
+\begin{aligned}
+ ds^2={}&-\frac{\Delta}{\Sigma}(dt-a\sin^2\theta\,d\phi)^2
+ +\frac{\Sigma}{\Delta}\,dr^2+\Sigma\,d\theta^2\\
+ &+\frac{\sin^2\theta}{\Sigma}\big[(r^2+a^2)d\phi-a\,dt\big]^2 .
+\end{aligned}
+\end{equation}
+Only $\Delta$ depends on the profile. For $r\geq1.5$, Eq.~\eqref{profile}
+gives $m=1$ exactly, so Eq.~\eqref{metric} is Kerr even before we reach
+the outer horizon. At each join the first three derivatives of the change
+vanish, so no thin shell is needed. Inside the interval, increasing $m$
+makes the already negative $\Delta$ more negative. Neither horizon moves.
+
+\newpage
+\section*{How do we know the interiors differ?}
+Compare the same equatorial location, $r=1$ and $\theta=\pi/2$, in
+each model. The Ricci scalar $R$ is a curvature invariant, a number that
+stays the same when we change coordinates at a given event. For
+Eq.~\eqref{metric}, with primes denoting derivatives with respect to $r$ [1],
+\begin{equation}\label{ricci}
+ R=\frac{2(2m'+rm'')}{\Sigma}.
+\end{equation}
+Near $r=1$, expanding Eq.~\eqref{profile} gives
+$m=1+\epsilon[1-16(r-1)^2+\cdots]$. Thus $m'=0$, $m''=-32\epsilon$
+and $\Sigma=1$ at the comparison point. Equation~\eqref{ricci} gives
+$R=-64\epsilon$. Table~\ref{results} compares the results.
+\begin{center}
+\refstepcounter{table}\label{results}
+\textbf{Table \thetable.} Interior values at the equator and exterior charges\\[4pt]
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Interior & $\epsilon$ & $m(1)$ & $m''(1)$ & $R(1,\pi/2)$ & $M$ & $L$\\
+\midrule
+A & $0$ & $1$ & $0$ & $0$ & $1$ & $1/2$\\
+B & $1/16$ & $17/16$ & $-2$ & $-4$ & $1$ & $1/2$\\
+C & $1/8$ & $9/8$ & $-4$ & $-8$ & $1$ & $1/2$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Could a change of coordinates explain the difference? In A, $R$ vanishes
+everywhere the metric is regular. In C the entire $R$ profile is twice
+that in B by Eq.~\eqref{ricci}. Its maximum absolute value is therefore twice
+as large (Figure~\ref{curvature}). Relabeling points cannot change that maximum.
+
+\section*{What would an outside observer infer?}
+On the equator, expand Eq.~\eqref{metric} in the exterior. The coefficients
+of $dt^2$ and $2\,dt\,d\phi$ are respectively
+$g_{tt}=-1+2M/r$ and $g_{t\phi}=-2L/r$. The second term encodes frame
+dragging. At $r=4$, all three models give $g_{tt}=-1/2$ and
+$g_{t\phi}=-1/4$ (Figure~\ref{exterior}). Solving for the two parameters gives
+\begin{equation}\label{charges}
+ \boxed{M=\frac{r}{2}(1+g_{tt})=2(1-1/2)=1},\qquad
+ \boxed{L=-\frac{r}{2}g_{t\phi}=-2(-1/4)=1/2}.
+\end{equation}
+
+\textbf{Physical limit.} We chose the geometry first. Einstein's equation
+then specifies the required matter through $8\pi T_{\mu\nu}=G_{\mu\nu}$,
+where $T$ describes stress and energy and $G$ is the Einstein tensor.
+In a local frame that diagonalizes $T$, the energy density is
+$\rho=r^2m'/(4\pi\Sigma^2)$ [1]. For B and C, $m'<0$ on $1<r<1.5$.
+This violates the weak energy condition. The example proves that the
+exterior alone cannot distinguish these geometries. It leaves open how
+ordinary collapsing matter could produce different interiors.
+
+\newpage
+\section*{Following the change from inside to outside}
+The first two plots use the same radial coordinate. Between the horizons
+$r$ acts as a time coordinate, so horizontal spacing does not measure
+physical distance. The third plot begins outside the outer horizon.
+
+\refstepcounter{figure}\label{profiles}%
+\includegraphics[width=\linewidth]{kerr-horizons.pdf}
+
+\textbf{Figure \thefigure. Where the profiles differ.}
+The vertical dotted lines mark the two Kerr horizons. The profiles
+separate only between $0.5$ and $1.5$. The gap from $1.5$ to the outer
+horizon is already vacuum Kerr in every model.
+
+\vfill
+\refstepcounter{figure}\label{curvature}%
+\includegraphics[width=\linewidth]{kerr-curvature.pdf}
+
+\textbf{Figure \thefigure. How the interior curvature responds.}
+The dots at $r=1$ mark the values in Table~\ref{results}. The peaks on either
+side arise because Eq.~\eqref{ricci} depends on the slope and bending of the
+profile. A zero Ricci scalar in A still allows tidal forces.
+
+\vfill
+\refstepcounter{figure}\label{exterior}%
+\includegraphics[width=\linewidth]{kerr-parameters.pdf}
+
+\textbf{Figure \thefigure. What remains visible outside.}
+Each curve represents all three models. The solid line shows the time
+coefficient's departure from its flat value, and the dashed line shows
+the magnitude of the time--azimuth coefficient in the chosen units.
+The dots give the inputs to Eq.~\eqref{charges}.
+
+\vfill
+{\small [1] R. Torres and F. Fayos,
+\href{https://arxiv.org/abs/1611.03654}{\emph{On regular rotating black holes}},
+Eq.~(2.1), Theorem 1 and Sec.~4. We restore the factor $8\pi$ in Einstein's equation.}
+\end{document}
