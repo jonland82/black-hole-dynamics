@@ -498,52 +498,5 @@ const papers = [
         "Reversing collapse gives an expanding geometry. Connecting the two across a singularity requires an extra rule. A smooth, flat cosmological bounce would violate the null energy condition under the stated assumptions."
       ]
     ]
-  },
-  {
-    "id": "11",
-    "title": "Stretching, Cancellation, and Entropy in the Weakly Kicked Rotor",
-    "label": "Kicked rotor",
-    "short": "Rotor",
-    "group": 3,
-    "pos": [
-      0.12,
-      0.91,
-      0.1
-    ],
-    "file": "papers/rotor-entropy/rotor-entropy",
-    "source": "papers/rotor-entropy/rotor-entropy.tex",
-    "kind": "Companion dynamics study",
-    "intro": "A periodically kicked rotor gives a separate setting for the question of how local stretching accumulates over long times.",
-    "scope": "This independent dynamical systems problem does not model black hole matter. The stronger two-sided entropy estimate is conjectural.",
-    "math": [
-      [
-        "Standard map",
-        "p'=p+K\\sin\\theta,\\quad\\theta'=\\theta+p'",
-        "Both coordinates are taken modulo 2π. K sets the strength of the kick."
-      ],
-      [
-        "Proposed upper bound",
-        "h\\le C\\exp(-cK^{-1/3})",
-        "For small positive K this upper estimate still allows zero metric entropy."
-      ]
-    ],
-    "tags": [
-      "Entropy",
-      "Chaos",
-      "Standard map"
-    ],
-    "citations": [
-      "pesin"
-    ],
-    "findings": [
-      [
-        "Question",
-        "Does stretching on a single kick imply persistent chaos?"
-      ],
-      [
-        "Takeaway",
-        "Successive kicks can cancel stretching. The draft proposes an upper bound on metric entropy for weak kicks. Whether the entropy is positive remains open in this argument."
-      ]
-    ]
   }
 ];

@@ -96,11 +96,9 @@ The numbering follows a suggested reading order and matches the explorer. Each t
 
 [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#10) · [LaTeX](papers/white-holes-and-the-big-bang/white-holes-and-the-big-bang.tex)
 
-**11 · [Stretching, Cancellation, and Entropy in the Weakly Kicked Rotor](papers/rotor-entropy/rotor-entropy.pdf)**
+## Separate research thread
 
-*Does stretching on a single kick imply persistent chaos?* Successive kicks can cancel stretching. The draft proposes an upper bound on metric entropy for weak kicks. Whether the entropy is positive remains open in this argument. This independent dynamical systems problem does not model black hole matter. The stronger two-sided entropy estimate is conjectural.
-
-[Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#11) · [LaTeX](papers/rotor-entropy/rotor-entropy.tex)
+[Stretching, Cancellation, and Entropy in the Weakly Kicked Rotor](papers/rotor-entropy/rotor-entropy.pdf) studies stretching cancellation and metric entropy in the standard map. It is an independent dynamical systems project, separate from the black-hole sequence. [LaTeX](papers/rotor-entropy/rotor-entropy.tex).
 
 ## Experiments
 

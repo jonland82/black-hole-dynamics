@@ -222,28 +222,11 @@ const literature = [
     "url": "https://arxiv.org/abs/1606.08880",
     "intro": "Examines alternatives to a singular transition under modified assumptions.",
     "citations": []
-  },
-  {
-    "id": "pesin",
-    "label": "Entropy",
-    "group": 4,
-    "pos": [
-      0.01,
-      1.07,
-      0
-    ],
-    "author": "Y. B. Pesin",
-    "year": 1977,
-    "title": "Characteristic Lyapunov Exponents and Smooth Ergodic Theory",
-    "url": "https://doi.org/10.1070/RM1977v032n04ABEH001639",
-    "intro": "Connects accumulated expansion rates to entropy for smooth dynamical systems.",
-    "citations": []
   }
 ];
 const bridges = {
   "1-2": "Start with the cloud’s shape in one epoch, then ask how often a strong stretch occurs across many epochs.",
   "1-3": "A cloud’s changing dimensions give a stretching statistic. The reconstruction asks when that statistic can determine a mass.",
-  "2-11": "Both papers ask what happens to local stretching over a long record. Epoch averaging and cancellation between rotor kicks are distinct mechanisms.",
   "3-4": "One calculation infers a common mass. The other holds that mass fixed and varies the density profile that remains hidden.",
   "3-9": "The Schwarzschild calculation uses one stretching statistic. Kerr reconstruction needs additional curvature information to recover spin.",
   "4-6": "Both use spherical dust. In one case a vacuum surrounds the cloud. In the other a closed universe surrounds the dust patches.",
