@@ -1,0 +1,22 @@
+# Which black hole interiors remain possible?
+
+[Four-page report](report.pdf) · [Plots](constraints.pdf) · [Results](summary.json)
+
+The experiment separates exact exterior matching, agreement within a published observation band, and compatibility with a matter model. The calculations use classical GR. The 294 catalog candidates do not give 294 independent tests of Kerr, and the shadow intervals do not determine the stress tensor behind a horizon.
+
+## Reproduce
+
+From this folder, run `python sweep.py` with Python 3, NumPy, pandas and Matplotlib. The analysis works offline. To rebuild the report run `pdflatex report.tex` twice here. The report tables are written by hand.
+
+- [remnants.csv](remnants.csv) contains source-frame remnant mass in solar units and dimensionless remnant spin. Minus and plus columns are positive offsets from the quoted medians. Keep the arXiv identifier as text. [extract.py](extract.py) optionally regenerates this file using PyMuPDF and the source PDFs linked in the report. It uses the printed remnant tables, excludes prose mentions, and checks the total and distinct names. Only the selected table pages are included. This preserves their original caveats and does not replace them with successive event revisions. The four PDF SHA-256 digests used in order are
+  - 2111.03606  8d7401dfae3ffe3d7abc1faa7252bc6423ec0e4784ed7a2e9118d9c18aefed68
+  - 2508.18082v1  9bef75a40f4a55b0436d79e052ba64bbbfb116c597fe465996a004004bcfd320
+  - 2605.27225  cc625fa9fd29c997db76095613438a33e88b02627021c290d638b65c3500badd
+  - 2612.23563  3fc2b24c0a90b275cc96aad196b27c4efceead539fe9b3ec69e4be27bbf9b83d
+- As a separate check, matching common names against the [GWOSC cumulative catalog](https://gwosc.org/eventapi/json/GWTC/) returned 291 non-null final masses. Of these, 259 matched exactly and the largest difference was 2.23% or less of the printed mass. GW200105_162426, GW230518_125908 and GW230529_181500 lacked a matched mass. We retained all original printed rows. The dimensionless support test uses the spin, which the cumulative endpoint does not supply. Do not substitute binary effective spin for remnant spin.
+- [support.csv](support.csv) gives the limiting half-width per event. [widths.csv](widths.csv) counts passes at the median and both marginal spin endpoints. The endpoint range is a sensitivity check. The code factors the sweep into the spin/width and amplitude/width tests using a negative-density witness at the midpoint of the descending flank. Zero amplitude is a control, counted once per width for bookkeeping. The combinations are parameter choices, not distinct observations. The summary's optional km values convert Kerr coordinates with 1 solar mass = 1.476625 km. A fixed radial cutoff shared across all objects has to be below the smallest outer radius to be hidden in all. The inner and outer coordinate ranges have no common between-horizons interval across this sample at the medians. These statements depend on the coordinate choice and candidate sample.
+- [shadows.csv](shadows.csv) gives extrema of the fractional shadow offset and counts of passing inclinations out of 18 at each spin/charge pair. The radius is area-equivalent. The Sgr A* inputs are alternative calibrations from [EHT VI](https://arxiv.org/abs/2311.09484). M87* uses the rounded stellar benchmark of [Kocherlakota et al.](https://arxiv.org/abs/2105.09343). This is a sensitivity experiment with a GR control family. It uses no joint posterior, orientation prior or raw image refit. The shadow screen is separate from the remnant analysis.
+- [dust.csv](dust.csv) uses exact marginally bound spherical dust collapse at fixed mass and zero spin. It extends the [repository dust calculation](../../papers/lognormal-interior-exterior/lognormal-interior-exterior.tex). The comparison stops before first focusing. These solutions cannot be assigned to the spinning candidates.
+- For the [rotating worked example](../../worked-examples/kerr-interior.pdf), the WEC proof uses the Ricci eigenvalues in [Torres and Fayos](https://arxiv.org/abs/1611.03654). It is a conditional exclusion in one metric family. For spin zero the small-radius divergence argument fails. For nonzero spin it requires a radial profile on the entire positive axis. It does not apply to an arbitrary time-dependent extension, a different metric family, or a domain ending before zero.
+
+The report and scripts are a research experiment. No fit to detector strain or interferometric visibility data is implied.

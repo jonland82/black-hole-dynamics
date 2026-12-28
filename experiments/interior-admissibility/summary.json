@@ -1,0 +1,92 @@
+{
+  "catalog": {
+    "N": 294,
+    "mass_range": [
+      4.39,
+      222.0
+    ],
+    "spin_range": [
+      0.14,
+      0.85
+    ],
+    "minimum_width_limit": 0.526782687642637,
+    "tightest_spin_event": "GW241113_163507",
+    "median_width_limit": 0.7238093671679029,
+    "widths": [
+      {
+        "half_width": 0.5,
+        "median": 294,
+        "low": 294,
+        "high": 269
+      },
+      {
+        "half_width": 0.6,
+        "median": 285,
+        "low": 292,
+        "high": 196
+      },
+      {
+        "half_width": 0.7,
+        "median": 209,
+        "low": 285,
+        "high": 33
+      },
+      {
+        "half_width": 0.75,
+        "median": 62,
+        "low": 251,
+        "high": 12
+      },
+      {
+        "half_width": 0.8,
+        "median": 18,
+        "low": 154,
+        "high": 8
+      }
+    ],
+    "common_scale_km_max_at_medians": 11.568473772310039,
+    "smallest_event": "GW250206_212530",
+    "largest_inner_km": 149.94509571873746
+  },
+  "shadow": {
+    "configurations": 143082,
+    "quadrature_error": 2.5490720645393594e-13,
+    "near_static_error": 2.476294724829131e-10,
+    "kerr_range": [
+      -0.06875599913626496,
+      -2.220446049250313e-16
+    ],
+    "VLTI": {
+      "in_band": 136387,
+      "max_q": 0.9,
+      "max_q_at_half_spin": 0.84,
+      "Kerr_all_in_band": true
+    },
+    "Keck": {
+      "in_band": 128946,
+      "max_q": 0.83,
+      "max_q_at_half_spin": 0.79,
+      "Kerr_all_in_band": true
+    },
+    "M87": {
+      "in_band": 136387,
+      "max_q": 0.9,
+      "max_q_at_half_spin": 0.84,
+      "Kerr_all_in_band": true
+    }
+  },
+  "compact": {
+    "trials": 1193346,
+    "matching": 860631,
+    "matching_nonzero": 839640,
+    "wec_matching_nonzero": 0
+  },
+  "dust": {
+    "profiles": 301,
+    "central_density_ratio": 2.4999999999999996,
+    "first_focus_range": [
+      0.5477225575051662,
+      0.8660254037844387
+    ]
+  }
+}

@@ -1,0 +1,229 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.93in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,graphicx,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Black Hole Dynamics\enspace / \enspace Observational study}
+\fancyhead[R]{\small Classical general relativity}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Which black hole interiors remain possible?}
+\end{center}
+\textbf{Main finding.} Exterior measurements constrain a class of possible
+exteriors. Each exterior can have many interior extensions. In the rotating
+model of our worked example, an additional condition on the energy of
+matter rules out every nonzero compact change to the mass profile.
+In spherical collapse, ordinary pressureless matter allows continuously
+many interiors at the same exterior mass. The difference depends on which
+geometries and matter we admit.
+
+\includegraphics[width=\linewidth]{constraints.pdf}
+
+\textbf{Reading the plots.} Left, a change centered at one mass radius fits
+between fewer Kerr horizons as it widens. Center, shadow size limits a
+charge parameter that affects the exterior. Right, three initial dust
+densities all give the same total mass. These are separate calculations,
+with no shared population likelihood.
+
+\section*{The general inverse problem}
+Work in units $G=c=1$. For one object let $D$ denote the observations.
+Let $\mathcal E_D$ contain exterior histories whose predicted signals pass
+a specified comparison with $D$ for some permitted viewing angle, emission
+model and other nuisance parameters. Let $\mathcal P$ specify assumptions
+about matter, regularity and causal structure. A general admissible set is
+\[
+ \mathcal A(D,\mathcal P)=
+ \bigcup_{e\in\mathcal E_D}
+ \left\{[g,T]_{\rm in}:\;
+ G_{\mu\nu}[g]=8\pi T_{\mu\nu},\
+ (g,T)\text{ extends }e\text{ and satisfies }\mathcal P\right\}.
+\]
+Here $g$ is the spacetime metric, $T$ the stress-energy tensor and $G_{\mu\nu}$
+the Einstein tensor. Brackets identify descriptions related by coordinate
+changes preserving the exterior. An extension must satisfy the field
+equations across the join, including the relevant junction conditions and
+any prescribed matter equations. We assume zero cosmological constant on
+the scales modeled. This defines the problem without classifying all its
+solutions.
+
+If two histories agree throughout the causal past of the measurements,
+including their sources and radiation, those measurements cannot separate
+them. Agreement in mass and angular momentum alone is weaker. Matter
+outside the hole, additional fields or a different merger history can
+change the signal. A direct cosmological expansion fit supplies no local
+interior constraint without an extra relation connecting the scales.
+
+\newpage
+\section*{1. How much room do the remnant parameters leave?}
+We extracted 294 distinct candidate rows with remnant masses and spins
+from four LVK tables. Source-frame mass medians span $4.39$ to $222$
+solar masses. Dimensionless spin medians span $0.14$ to $0.85$.
+These are estimates inferred with gravitational waveform models and
+remnant fits. We use them as conditional Kerr scales. Some candidates
+have low significance or waveform caveats. This selection is neither a
+complete census nor a sample of independent horizon measurements.
+
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Release & PDF pages & Rows & Linked source\\
+\midrule
+GWTC-3, O3b & 29 &36&\href{https://arxiv.org/pdf/2111.03606}{arXiv:2111.03606}\\
+GWTC-4.0, O4a &12--13&86&\href{https://arxiv.org/pdf/2508.18082v1}{arXiv:2508.18082v1}\\
+GWTC-5.0, O4b &12--14&104&\href{https://arxiv.org/pdf/2605.27225}{arXiv:2605.27225}\\
+GWTC-6.0, O4c &11--12&68&\href{https://arxiv.org/pdf/2612.23563}{arXiv:2612.23563}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For mass $M$ and angular momentum magnitude $L$, set $\chi=L/M^2$ and
+$x=r/M$, with $r$ the Boyer--Lindquist radial coordinate. Kerr's inner
+and outer horizons lie at $x_\pm=1\pm\sqrt{1-\chi^2}$. Use the dimensionless
+mass profile $\mu=m/M$ and vary it only where $|x-1|<w$,
+\[
+ \mu(x)=1+\epsilon\left[\max\{0,1-((x-1)/w)^2\}\right]^4 .
+\]
+The change fits between the original horizons precisely when
+\[
+ \boxed{w^2+\chi^2\leq1.}
+\]
+This tests the location of the change. Large negative amplitudes could
+introduce additional inner roots. Width is a coordinate interval, not
+a proper length. The coefficient and its first three derivatives match
+Kerr at either edge.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Half-width $w$ & Lower spin endpoint & Median spin & Upper spin endpoint\\
+\midrule
+0.50 &294&294&269\\
+0.60 &292&285&196\\
+0.70 &285&209&33\\
+0.75 &251&62&12\\
+0.80 &154&18&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+The endpoints use the published marginal 90\% intervals one event
+at a time. These counts show sensitivity, with no joint probability
+attached. The largest common half-width at the medians is $0.5268$,
+set by GW241113\_163507. A width that fails this test extends outside
+the chosen Kerr horizon. It could still evade detection at finite precision.
+
+The sweep uses 99 widths from 0.01 to 0.99 and 41 amplitudes from
+$-1/8$ to $1/8$. Of 1,193,346 combinations, 839,640 have nonzero amplitude
+and pass the support test. Page 4 explains why none of these pass a
+second, independent matter test.
+
+\newpage
+\section*{2. What the shadow can distinguish}
+A deformation confined behind a common horizon leaves the exterior
+light paths unchanged. As a control, vary a parameter that changes those
+paths. Use the classical Kerr--Newman solution of the Einstein--Maxwell
+equations. The dimensionless electric charge magnitude $q=|Q|/M$ gives
+$\mu=1-q^2/(2x)$. All charges at fixed $M,\chi$ have the same mass and
+angular momentum at infinity, but the horizon moves to
+$x_+=1+\sqrt{1-\chi^2-q^2}$. Charge is a test parameter here. Independent
+astrophysical arguments can constrain it much more tightly.
+
+Let $\delta=R_{\rm sh}/(\sqrt{27}M)-1$ measure the fractional offset
+from the Schwarzschild shadow radius. We use the radius of a circle
+with the same area as the calculated shadow. We compare to published
+68\% summaries, including the EHT's calibration from emission ring to
+shadow. We did not fit interferometric visibilities. A size comparison
+cannot account for all changes to the accretion flow.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Input & $\delta$ band & In band out of 143,082 & Largest $q$ at $\chi=0.5$\\
+\midrule
+Sgr A* (VLTI) & $[-0.17,0.01]$ &136,387&0.84\\
+Sgr A* (Keck) & $[-0.14,0.05]$ &128,946&0.79\\
+M87* (stellar, rounded) & $[-0.17,0.17]$ &136,387&0.84\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \href{https://arxiv.org/pdf/2311.09484}{EHT Sgr A* metric study}
+uses two alternative mass-to-distance priors on the same imaging data.
+We keep them separate. For M87* we use the rounded benchmark of
+\href{https://arxiv.org/pdf/2105.09343}{Kocherlakota et al., pp.~6--7}
+with the stellar mass prior. The two identical counts arise because the
+lower cut is identical and none of these models exceed either upper cut.
+A grid count is not a posterior probability or a general charge limit.
+
+We sample $\chi,q=0,0.01,\ldots,0.99$ with $\chi^2+q^2<1$ and 18 inclinations
+$i=5^\circ,10^\circ,\ldots,90^\circ$. The last column requires at least
+one passing angle. For example, $\chi=0.5$, $q=0.8$ gives
+$-0.152\lesssim\delta\lesssim-0.144$. It misses the Keck band at all
+18 angles and fits the other two throughout. Every uncharged Kerr point
+fits all three bands. None of these comparisons measure the interior.
+
+\textbf{Numerical method.} Set $d=1-\chi^2-q^2$, $b=\chi\sin i$.
+The unstable spherical photon orbits trace the observer's screen
+coordinates $(\alpha,\beta)$ in mass units,
+\[
+ \alpha=\frac{(x-1)^2-1-\chi^2-2xd/(x-1)}{b},\qquad
+ \beta^2=4x^2[1-d/(x-1)^2]-(\alpha+b)^2 .
+\]
+Between the exterior roots of $\beta^2=0$, integrate $2\beta\,d\alpha$
+on the positive branch for the area. Doubling quadrature from 48 to 96
+nodes changed radii by less than $3\times10^{-13}M$. At zero spin we
+use the analytic circular photon orbit $x_p=(3+\sqrt{9-8q^2})/2$.
+The numerical limit at $\chi=10^{-5}$ agrees within $3\times10^{-10}M$.
+
+\newpage
+\section*{3. Which interiors survive a matter constraint?}
+The weak energy condition (WEC) requires every timelike observer to
+measure nonnegative energy density. It is an additional physical
+assumption. In the worked example we replace the Kerr mass by $\mu(x)$,
+holding the spin parameter fixed. In mass units write
+$u=\chi^2\cos^2\theta$, $S=x^2+u$, with $\theta$ the polar angle.
+Using the Ricci eigenvalues of
+\href{https://arxiv.org/pdf/1611.03654}{Torres and Fayos, Eqs.~(2.4)--(2.6)},
+the energy density $\rho$ and transverse pressure $p_t$ satisfy
+\[
+ 8\pi\rho=\frac{2x^2\mu'}{S^2},\qquad
+ 8\pi(\rho+p_t)=\frac{2(x^2-u)\mu'-xS\mu''}{S^2}.
+\]
+Primes denote derivatives in $x$. The remaining principal pressure is
+$-\rho$. Both displayed expressions must be nonnegative.
+Thus $\mu'\geq0$. A profile that departs from one and returns to one
+must decrease somewhere. This excludes every nonzero compact bump
+on page 2, independently of measurement accuracy.
+
+\textbf{A stronger result for this rotating family.} Once $\mu'\geq0$,
+the tightest transverse inequality after division by $xS$ occurs at
+the pole $u=\chi^2$. Equivalently the exact WEC conditions are
+\[
+ \boxed{F(x)=\frac{x^2\mu'(x)}{(x^2+\chi^2)^2}\geq0,\qquad F'(x)\leq0.}
+\]
+If $F(x_0)>0$ anywhere and $\chi\ne0$, then
+$\mu'(x)\geq F(x_0)\chi^4/x^2$ for $0<x<x_0$. Integrating forces
+$\mu$ to diverge to minus infinity at zero. Hence a profile bounded
+below down to $x=0$, with WEC everywhere on $x>0$ and exact Kerr outside,
+must be $\mu=1$. Kerr itself retains its ring singularity.
+This restriction belongs to the radial metric family. Related results
+appear in \href{https://www.sciencedirect.com/science/article/pii/S0370269314003281}{the literature on rotating cores}.
+
+\textbf{A constructive counterpoint with ordinary dust.} Use spherical
+marginally bound collapse, zero spin, $M=1$ and initial areal radius
+$R(0,s)=bs$ for shell label $0\leq s\leq1$, $b=1.5$. Choose
+\[
+ m(s)=s^3[1+k(1-s^2)],\quad
+ \rho(0,s)=\frac{3(1+k)-5ks^2}{4\pi b^3},\quad 0\leq k\leq1.5 .
+\]
+Density is nonnegative and $m(1)=1$. Matching the pressureless surface
+to vacuum gives the same Schwarzschild exterior for every $k$.
+Integrating $\dot R=-\sqrt{2m/R}$ gives $R=bs(1-\tau/t_s)^{2/3}$
+with proper time $\tau$ and shell focusing time
+$t_s=\sqrt{2b^3/[1+k(1-s^2)]}/3$. Since $t_s$ is nondecreasing,
+shells remain ordered before first focusing. Across 301 sampled profiles,
+central density varies by a factor 2.5 and first focusing time ranges
+from $0.548$ to $0.866$. This gives distinct physical histories without
+isolating any one of them from the exterior data.
+\end{document}
