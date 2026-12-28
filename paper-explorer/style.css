@@ -30,13 +30,13 @@ main.wide aside,.matrix :is(#filter,#tools,#legend,#guide){display:none}
 #scene{cursor:grab;isolation:isolate}
 #markers{pointer-events:none}
 .node{position:absolute;pointer-events:auto;border-radius:50%;color:#f3f7ff}
-.node span{position:absolute;transform:translate(-50%,-50%);font-size:clamp(13px,1.04vw,16px);font-weight:600;white-space:nowrap;letter-spacing:-.015em;text-shadow:0 1px 4px #040910,0 0 6px #040910,0 0 10px #040910,1px 0 2px #040910;line-height:1.4}
+.node span{position:absolute;transform:translate(-50%,-50%);font-size:clamp(12px,.97vw,15px);font-weight:600;white-space:nowrap;letter-spacing:-.015em;text-shadow:0 1px 4px #040910,0 0 6px #040910,0 0 10px #040910,1px 0 2px #040910;line-height:1.4}
 .node b{font:600 .82em var(--mono);color:var(--color);margin-right:6px;letter-spacing:.01em}
 .node em{font-style:normal}
 .node:focus-visible{z-index:6!important}
 .node[aria-pressed=true] span,.node:hover span{color:var(--color)}
-.node[aria-pressed=true]:not(.reference) span{font-size:clamp(15px,1.18vw,19px)}
-.reference span{font-weight:400;font-size:clamp(11px,.88vw,13px);color:#96a9c0}
+.node[aria-pressed=true]:not(.reference) span{font-size:clamp(14px,1.1vw,18px)}
+.reference span{font-weight:400;font-size:clamp(11px,.82vw,12px);color:#96a9c0}
 .reference:hover span,.reference[aria-pressed=true] span{color:white}
 .dragging,.dragging button{cursor:grabbing}
 #hint,#toast{position:absolute;transform:translateX(-50%);z-index:8;pointer-events:none;padding:9px 13px;font-size:13px;border-radius:7px;background:#192738;box-shadow:0 6px 28px #0006;border:1px solid #35495e;max-width:min(300px,80vw);text-align:center}
@@ -83,14 +83,14 @@ aside{display:flex;flex-direction:column;min-height:0;min-width:0;background:var
 i{font-style:normal;color:#718398;margin:0 3px}
 .paperline .icon{height:31px;width:30px}
 .paperline div{margin-right:-7px}
-h2{font:400 clamp(27px,2.15vw,36px)/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.025em;margin:16px 0 12px;text-wrap:pretty}
+h2{font:400 clamp(25px,2vw,34px)/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.025em;margin:16px 0 12px;text-wrap:pretty}
 .author{color:var(--muted);font-size:13px}
 .tabs{gap:clamp(14px,1.5vw,28px);margin:19px 0 20px;border-bottom:1px solid #d8e1ef}
 .tabs button{font-size:14px;font-weight:550;color:var(--muted);padding:11px 0;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
 .tabs button:hover{color:white}
 p{font-size:14px;line-height:1.58;color:#4c5f7b}
-.intro{font-size:15px;color:#354e71;line-height:1.62}
+.intro{font-size:14px;color:#354e71;line-height:1.62}
 h3{color:#4c5f7b;margin:25px 0 13px}
 .finding{display:flex;align-items:baseline;gap:13px;margin-bottom:16px}
 .finding b{font:13px var(--mono);color:var(--accent)}
