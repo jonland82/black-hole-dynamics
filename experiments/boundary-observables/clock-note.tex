@@ -1,0 +1,301 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,fancyhdr,graphicx}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Black Hole Dynamics\enspace / \enspace Research note}
+\fancyhead[R]{\small A common clock and a connected future}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries How early can a local collapse end?}\\[6pt]
+{\large A test of the common dust clock}
+\end{center}
+\textbf{Question.} Does a connected future force local collapses to end
+nearly together? In the dust construction of Papers 06 and 07, we find
+a quantitative bound when the development angle must increase along
+every future causal path. At most four disjoint dust balls can then
+develop trapped spheres before exterior turnaround (pages 5--6).
+We argue that the same boundary topology survives even when this clock
+condition fails. These are proposed mathematical results for review.
+
+\section*{1. A necessary bound on local lifetimes}
+Take the simultaneous-bang, recollapsing spherical dust patches of Paper 06.
+Set Newton's constant $G$ and light speed $c$ to one, and the cosmological
+constant to zero. The comoving shell label $\chi$ runs from 0 to $\chi_b$.
+The positive function $A(\chi)$ is smooth, nondecreasing, constant at
+$A_c$ near the center and equal to the exterior value $A_0$ in a collar.
+For development angle $0<\eta<2\pi$, proper time $t$, areal radius $R$
+and enclosed Misner--Sharp mass $M$ are
+\[
+ t=A(\eta-\sin\eta),\qquad R=A(1-\cos\eta)\sin\chi,\qquad
+ M=A\sin^3\chi.
+\]
+Shell focusing occurs at $T(\chi)=2\pi A(\chi)$. Let $T_c=2\pi A_c$,
+$T_0=2\pi A_0$ and $M_b=A_0\sin^3\chi_b$. This last quantity is the mass
+of the whole matched ball, including its transition zone.
+
+\textbf{Proposition.} If $\tan\chi_b\leq 1/5$ and $\eta$ has timelike
+gradient throughout the regular dust solution, then
+\begin{equation}\label{bound}
+ \boxed{\quad 0\le T_0-T_c < \frac92 M_b .\quad}
+\end{equation}
+The constant is asymptotically sharp for small balls. The size cutoff is a
+convenient sufficient range for the proof.
+
+\textbf{Proof.} Put $z=\tan\chi$, $k=A'/A$, $q=(\eta-\sin\eta)/(1-\cos\eta)$,
+where the prime denotes the shell derivative. Paper 06 gives the clock
+test $kH<1$ at every regular phase, with
+\[
+ H=q[1+z\cot(\eta/2)]-z .
+\]
+For $z>0$ choose $y=\arctan(3z/2)$ and $\eta=2\pi-2y$. The bracket
+becomes $1/3$. Since $y\le\tan y$, we have
+$y-\sin y\cos y\le y\sin^2y$. Thus
+\[
+ q=\frac{\pi-y+\sin y\cos y}{\sin^2 y}
+ \ge\pi\left(1+\frac{4}{9z^2}\right)-y,\qquad
+ H\ge\frac{4\pi}{27z^2}+\frac{\pi}{3}-\frac{3z}{2}.
+\]
+
+\newpage
+\section*{2. Integrating the clock test}
+Let $C=4\pi/27$. For $0<z\le1/5$, the mean value theorem gives
+\[
+ C\frac{(1+z^2)^{3/2}-1}{z^2}
+ \le \tfrac32 C\sqrt{1.04}<0.713
+ <\frac{\pi}{3}-0.3 .
+\]
+The phase tested on page 1 therefore gives $H>C/(\sin^2\chi\cos\chi)$.
+Since $k\ge0$, integration of the necessary condition yields
+\[
+ 0\le\log\frac{A_0}{A_c}=\int_0^{\chi_b} k\,d\chi
+ <\frac{9}{4\pi}\sin^3\chi_b=:I_b .
+\]
+Now $T_0-T_c<T_0(1-e^{-I_b})<T_0 I_b=(9/2)M_b$, proving
+Eq.~\eqref{bound}. This uses a necessary test at a selected phase.
+A sufficient slope condition alone could not prove this upper bound.
+
+\textbf{Sharpness.} Write $H_*=\sup_\eta H$. On the expanding branch
+$H\le q\le\pi/2$. On the collapsing branch put $p=z\cot y$ with
+$y=(2\pi-\eta)/2$. For $p\ge1$, $H<0$. For $0\le p\le1$,
+\[
+ z^2H=(\pi-y+\sin y\cos y)(p^2+z^2)(1-p)-z^3
+ \le\pi(4/27+z^2).
+\]
+Here $\max p^2(1-p)=4/27$ at $p=2/3$. The lower bound on page 1
+then implies $z^2H_*\to C$. For sufficiently small balls choose
+$k=(1-\varepsilon)z^2/(C+\pi z^2)$ times a smooth cutoff between
+zero and one, equal to one except near the center and edge.
+Integrate inward from $A_0$. Taking the fractional cutoff widths and
+$\varepsilon>0$ to zero with the ball size approaches the coefficient $9/2$.
+
+\includegraphics[width=\linewidth]{clock.pdf}
+
+{\small The numerical curve uses $I=\int_0^{\chi_b}d\chi/H_*$ in
+$2\pi(1-e^{-I})/\sin^3\chi_b$. The dashed curve uses $I_b$. The curves
+describe a family of exact dust models, with no observational fit.}
+
+\newpage
+\section*{3. What an expanding universe tests}
+At the largest size in Eq.~\eqref{bound}, $T_c/T_0>0.99461$. More
+directly, in the exact dust solution a round shell becomes future
+marginally trapped at $\eta=2\pi-2\chi$, when $R=2M$ on contraction.
+Its time $t_{\rm AH}$ satisfies
+\[
+ \frac{t_{\rm AH}(\chi)}{T_0}
+ =\frac{A(\chi)}{A_0}
+ \left(1-\frac{2\chi-\sin 2\chi}{2\pi}\right)
+ > e^{-I_b}\left(1-\frac{2\chi_b-\sin 2\chi_b}{2\pi}\right)
+ >0.9930 .
+\]
+The bracket decreases with $\chi$. The homogeneous exterior reaches
+maximum expansion at $T_0/2$. Therefore \textbf{no round dust shell in
+such a patch becomes future trapped while its exterior is expanding}.
+This statement concerns the comoving symmetry spheres. It does not
+locate an event horizon or exclude arbitrary trapped surfaces on other
+slicings.
+
+\textbf{Physical scale.} Restoring units gives $T_0-T_c<4.5GM_b/c^3$,
+about $22.16$ microseconds per solar mass. A matched ball of 60 solar
+masses has a gap below 1.33 milliseconds. The 294 catalog medians in
+the repository would give bounds ranging from 0.097 to 4.92 milliseconds
+\emph{if} used as ball masses. A gravitational-wave remnant mass is not
+a measurement of the mass of a cosmological patch. None of those
+observations measures this gap.
+
+\textbf{What the observations establish.} The existence of astrophysical
+black hole candidates in an expanding era is a serious obstacle to using
+these particular small dust patches as their formation model. Black hole
+observations do not measure the sign of both null expansions on the
+model's interior spheres. Nor do they establish that each object is
+one of these patches. The result tests that identification and the
+global development-angle clock together.
+
+The repository's Pantheon+ fit uses 1,590 light curves. For the homogeneous
+dust grid the best $\chi^2$ exceeds the flat matter plus cosmological
+constant fit by 698.23. This measures a failure of the background expansion
+law. Paper 07 also constructs two future histories with identical distances
+over all fitted rays, one expanding forever and one recollapsing. Their
+distance likelihood ratio is exactly one at equal observed parameters.
+Both can have a connected future boundary. The fit cannot distinguish
+their fates or identify the topology.
+
+The lifetime derivation assumes a simultaneous bang and pure dust
+throughout. It cannot be applied to today's age in the pressure-modified
+model by silently treating its extrapolated dust bang as the actual bang.
+Paper 07 introduces its dust phase only in the future.
+
+\newpage
+\section*{4. Can connectedness survive a failed clock?}
+\textbf{Proposed extension of Paper 07.} Keep its finite collection of
+smooth nondecreasing dust profiles with constant cores and collars.
+Drop the global slope bound. The late part of the boundary argument
+still applies. Here is the additional step needed to connect it to
+earlier signals.
+
+On the support of all nonzero slopes, $\chi\ge\chi_*>0$ by finiteness
+and the flat cores. For $\eta>2\pi-2\chi_*$ we have $H<0$ there. Elsewhere
+$k=0$. Hence there is a final slab on which $\eta$ is temporal even for
+arbitrarily steep transitions. In the full regular spacetime, synchronous
+$t$ is temporal. The shell derivative at fixed $t$ is
+\[
+ R'=A(1-\cos\eta)\cos\chi\,[1+k\tan\chi\,D],
+ \qquad D=1-q\cot(\eta/2)>0.
+\]
+There is no shell crossing. The regular expanding and collapsing branches
+join smoothly at maximum expansion.
+
+Choose a constant phase slice $S$ strictly inside the final slab.
+Every future-inextendible causal path starting below $S$ reaches $S$.
+Otherwise it stays in the compact regular region with $t$ bounded below
+by its starting time and $\eta\le\eta_S$. There $t$ is bounded above,
+and the round spatial speed in $t$ is bounded. It would have an endpoint
+and could continue. A crossing cannot reverse since $\eta$ is temporal
+near and above $S$.
+
+For the signal lemma, suppose $p\ll r$ (timelike reach) and signals
+from $r$ reach a sequence approaching the final phase with labels tending
+to $x$. If $r$ precedes $S$, take a convergent subsequence of crossing
+points on $S$ with limit $r_*$. Compactness and the bounded $t$-speed
+give a limit causal segment from $r$ to $r_*$. Thus $p\ll r_*$. Choose
+$r'$ slightly earlier on the comoving line through $r_*$, still in the
+final slab, with $p\ll r'\ll r_*$. By openness, $r'$ reaches the crossing
+points eventually. Paper 07's phase-shift proof now applies entirely in
+the final slab. The classification and chronological limit arguments
+then give the same three-sphere of distinct terminal pasts.
+
+\textbf{Explicit separation.} Take $\chi_b=0.1$ and $A_c=A_0/4$ with
+a smooth monotone transition on $0.03<\chi<0.08$. A core shell focuses
+at $T_0/4$, during exterior expansion, and becomes trapped earlier.
+The bound on page 2 rules out the global angle clock. The late-slab
+argument still gives connectedness. This demonstrates why a failed
+clock does not by itself falsify the boundary conjecture.
+
+\newpage
+\section*{5. A critical size for trapping before turnaround}
+Consider any of the dust balls with $0<\chi_b<\pi/2$.
+Call a ball early if at least one of its comoving round spheres becomes
+future trapped while the exterior is expanding, at $t<T_0/2$.
+This counts balls, not individual trapped spheres or event horizons.
+
+\textbf{Claim.} With the global angle clock, an early ball is possible
+if and only if $\chi_b>\chi_{\rm crit}$. Define
+\[
+ H_*(\chi)=\sup_\eta H(\eta,\chi),\qquad
+ I(v)=\int_0^v\frac{d\chi}{H_*(\chi)},\qquad
+ \boxed{\ I(\chi_{\rm crit})=\log 2,\quad \chi_{\rm crit}\simeq0.92614\ } .
+\]
+Only $v\le0.93$ is needed. There $H_*\ge H(\pi,\chi)=\pi/2-\tan\chi>0$.
+The envelope is continuous away from zero since the divergent negative
+late tail can be discarded locally. At zero use the limit on page 2.
+Thus $I$ is continuous and strictly increasing. Page 6 brackets the root.
+
+\textbf{Why an outer shell cannot beat the limit.}
+Let $g(\chi)=1-(2\chi-\sin2\chi)/(2\pi)$ and
+$q_h=q(2\pi-2\chi)=\pi g/\sin^2\chi$. The slope test implies
+\[
+ \frac{t_{\rm AH}(\chi)}{T_0}
+ \ \ge\ g(\chi)\exp[I(\chi)-I(\chi_b)]
+ \quad(\chi\le\chi_b\le0.93).
+\]
+The logarithmic derivative of the right hand side is
+$1/H_*-2/q_h$. To see that it is nonnegative, we show $H_*\le q_h/2$.
+
+On expansion, $H\le\pi/2<q_h/2$ since $q_h$ decreases to a value
+above $\pi$ at $\chi=0.93$. On contraction take $p=z\cot y$ as on
+page 2. Only $0\le p\le1$ matters, so $y\ge\chi$. Since
+$\pi-y+\sin y\cos y$ decreases with $y$,
+\[
+ \frac H{q_h}\le\frac{(z^2+p^2)(1-p)}{1+z^2}-\frac z{q_h}.
+\]
+For $z\le1$ the first term increases with $z$ and is at most
+$(1+p^2)(1-p)/2\le1/2$. For $z\ge1$, use $p^2(1-p)\le z^2p$
+and $q_h\le\pi/\sin^2\chi$. The bound becomes
+$\sin^2\chi(1-z/\pi)\le\sin^2(0.93)(1-1/\pi)<1/2$.
+
+Hence every trapping time is at least $T_0\exp[-I(\chi_b)]$.
+Conversely, when $I(\chi_b)>\log2$, choose a smooth nonnegative slope
+strictly below $1/H_*$ with integral above $\log2$. This is possible by
+cutting off small end intervals and uniformly approximating from below
+on the remaining compact interval. Integrating $k$ inward gives
+$T_c<T_0/2$. Any positive-radius shell inside the constant core traps
+before $T_c$. For larger balls one can extend the constant outer collar.
+
+\newpage
+\section*{6. At most four disjoint early balls}
+On the original unit round $S^3$, the centers of disjoint balls are
+represented by unit vectors $v_i$ in four Euclidean dimensions.
+Their dot product is the cosine of their round separation.
+The lower bound $\chi_{\rm crit}>0.912$ implies that two early balls have
+\[
+ v_i\cdot v_j<\cos(2\times0.912)<-1/4 .
+\]
+Five such balls are impossible, since they would give
+\[
+ 0\leq\left\|\sum_{i=1}^5v_i\right\|^2
+ =5+2\sum_{i<j}v_i\cdot v_j<5-2(10)/4=0 .
+\]
+Four are attainable. Take the four vertices of a regular tetrahedron on
+an equatorial $S^2$ in $S^3$. Their pairwise dot products are $-1/3$,
+so their separations exceed $2(0.93)$. Choose four radii $0.93$ and
+apply page 5 independently in each ball. The collars ensure exact
+matching. This uses the original round coordinates for packing, without
+assuming a round physical metric inside the patches.
+
+\textbf{Numerical checks behind the integer bound.}
+The integer conclusion requires only
+$I(0.912)<\log2<I(0.93)$. The script \texttt{packing.py} checks the
+following deliberately conservative estimates with interval arithmetic
+and outward-rounded endpoint bounds.
+\begin{itemize}
+\item For the upper bound split $[0,0.912]$ into 128 cells. $H=q-zD$
+decreases with $\chi$ at fixed phase. At each right endpoint select a
+trial phase from $2\pi j/256$, $1\le j<256$, with positive $H$.
+Summing cell width divided by that trial value bounds $I$ above by
+$0.65180$. An optimal choice is unnecessary.
+\item For the lower bound drop $[0,0.1]$ and use 512 cells up to $0.93$.
+At each left endpoint bound $H_*$ above using 4,096 phase cells up
+to $2\pi-0.2$. Later $H$ is nonpositive. On $[a,b]$ use
+$H\le q(b)-zD(a)$ since $q,D$ increase. Indeed $q'=D>0$ in phase,
+and $D'$ has numerator $\eta(2+\cos\eta)-3\sin\eta$ over
+$(1-\cos\eta)^2$. The numerator starts at zero with positive derivative
+$2(1-\cos\eta)-\eta\sin\eta$. The resulting integral lower bound exceeds
+$0.70200$. The separate \texttt{threshold.py} refines the root estimate.
+\end{itemize}
+
+\textbf{Interpretation.} A model assigning each of five separate early
+collapse sites its own such ball cannot work. The observations alone
+do not establish this assignment. Dropping the global clock permits
+arbitrarily many small disjoint copies of the early example on page 4.
+Thus counting early regions could challenge the clock prescription
+without challenging a connected future.
+
+{\small Sources: repository Papers 06 and 07, especially the slope test
+and signal lemma. For the chronological topology see
+\href{https://arxiv.org/abs/gr-qc/9907062}{Harris}. For related dust
+collapse see \href{https://arxiv.org/abs/gr-qc/0309119}{Krasi\'nski and Hellaby}.
+The lifetime checks are in \texttt{clock.py}.}
+\end{document}

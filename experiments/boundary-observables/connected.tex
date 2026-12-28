@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Black Hole Dynamics\enspace / \enspace Research note}
+\fancyhead[R]{\small Future endpoints and observations}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When is a connected future automatic?}\\[5pt]
+{\large A conditional argument for review}
+\end{center}
+
+\textbf{Proposition.} Let $M$ be a smooth connected globally hyperbolic spacetime
+with compact Cauchy surfaces. Assume that its entire future completion
+$\widehat M$ in the chronological topology of Paper 07 is Hausdorff, meaning
+that any two distinct points have disjoint neighborhoods. Then its future
+boundary $\mathcal B$ is nonempty, compact and connected. This conclusion
+uses no field equation. It does not determine how many endpoints exist.
+
+\textbf{Set-up.} Write $p\ll r$ for future timelike reach from $p$ to $r$.
+The completion consists of indecomposable past sets (IPs), past sets which
+cannot be written as the union of two proper past subsets. Regular events
+embed as $I^-(p)$, their timelike pasts. The remaining IPs are the terminal
+pasts of future-inextendible timelike paths and form $\mathcal B$.
+By the \href{https://arxiv.org/abs/gr-qc/0401112}{Bernal--S\'anchez splitting}
+write $M=\mathbb R\times\Sigma$ with Cauchy time $t$, compact connected
+$\Sigma$ and timelike vertical lines. By
+\href{https://arxiv.org/pdf/2205.07148}{Ak\'e Hau, Burgos and Solis, Theorems 2--3},
+under the Hausdorff hypothesis the chronological topology agrees with the
+metrizable closed limit topology and $M$ embeds as an open subspace.
+
+\textbf{Step 1.} Any sequence $p_j=(t_j,x_j)$ with $t_j\to+\infty$
+has a subsequence converging to a terminal past.
+Extract $x_j\to x$. By diagonal extraction, for each member of a countable
+dense set of events, membership in $P_j=I^-(p_j)$ eventually stabilizes.
+Write $L$ for events in all sufficiently late $P_j$ and $U$ for those in
+infinitely many. The past $P$ of the vertical line through $x$ lies in $L$.
+Indeed, if $p\ll(s,x)$ then $p\ll(s,x_j)\ll p_j$ eventually.
+
+Choose an IP $Q$ maximal in $U$ containing $P$. Such an IP exists by
+Zorn's lemma since unions of nested IPs are IPs (any two members have a
+common timelike future inside the union). For $p\in Q$, choose a dense-set
+event $r\in Q$ with $p\ll r$. It belongs to infinitely many $P_j$ and
+therefore eventually to all of them. Thus $Q\subseteq L$.
+These are exactly the chronological limit conditions. They persist on
+every subsequence, so $P_j\to Q$. Since $P$ reaches unbounded Cauchy
+times, $Q$ cannot be a regular event's past.
+
+\textbf{Step 2.} Let $K_n$ be the closure in $\widehat M$ of $t\ge n$
+for each positive integer $n$. Each tail is connected. Every sequence
+in the tail has a convergent subsequence by compactness on bounded time
+intervals and Step 1 otherwise. The closure is compact in the metric
+topology (approximate its $j$th sequence member by a tail point within
+$1/j$). Each terminal past is approached along its generating path and
+no finite event belongs to all closures. Hence
+\[
+ \mathcal B=\bigcap_{n\ge1}K_n .
+\]
+A decreasing intersection of nonempty compact connected sets in a
+metric space is nonempty, compact and connected. \hfill$\square$
+
+\newpage
+\section*{Identical observations, different endpoint counts}
+A single connected component and a single endpoint have different physical
+meanings. We can change the second while keeping every fitted luminosity
+distance identical. Here is an explicit example using classical general
+relativity and the homogeneous distance model of Paper 07.
+
+Use units with light speed one, the present scale factor $a=1$, positive
+curvature parameter $K_c$, Hubble rate $H=\dot a/a$, and present rate
+$H_0$. Take pressureless matter and a separately conserved perfect fluid
+$X$ with pressure $p_X=w(a)\rho_X$. Write $X(a)$ for its density in units
+of today's critical density, $\Omega_m$ for the present matter fraction
+and $X_0=1+K_c-\Omega_m$. The equations are
+\[
+ \frac{\dot a^2}{H_0^2}=\frac{\Omega_m}{a}-K_c+a^2X(a),
+ \qquad \frac{d\log X}{d\log a}=-3(1+w).
+\]
+Choose parameters that expand up to $a=2$ and satisfy $4X_0>K_c$,
+for example $\Omega_m=0.32$, $K_c=0.01$. Both histories take $w=-1$
+through $a=2$. Their fluid prescriptions differ in the future.
+
+\textbf{History A.} Keep $w=-1$ forever. Then $\dot a$ grows proportionally
+to $a$ at late times. The remaining conformal time
+$\int_2^\infty da/(a\dot a)$ is finite. In conformal coordinates the
+spacetime is a finite future cylinder over a round three-sphere. A causal
+path has bounded spatial speed and ends at a spatial label. Different
+labels have different terminal pasts. The boundary is a three-sphere.
+
+\textbf{History B.} Increase $w$ smoothly from $-1$ to $-1/3$ on
+$2<a<3$ and keep it there. Both fluids respect the dominant energy
+condition at the homogeneous level. Since
+\[
+ \frac{d\log(a^2 X)}{d\log a}=-1-3w\ge0,
+\]
+the expansion continues. For $a\ge3$, $a^2X=C\ge4X_0>K_c$ is constant,
+so $\dot a\to H_0\sqrt{C-K_c}>0$. The conformal time now diverges.
+The spatial diameter in conformal coordinates is finite. Any event can
+therefore reach a sufficiently late point on \emph{every} future-inextendible
+timelike path. All terminal pasts equal $M$. The boundary is a single point.
+
+\textbf{Observable consequence.} All distance predictions on the observed
+past light cone agree term by term. The same covariance and nuisance
+parameters give exactly $\Delta\chi^2=0$ on the repository's 1,590
+Pantheon+ light curves, without refitting. This is a pointwise likelihood
+identity. It does not compare priors or establish perturbation stability.
+The fluid laws differ, so there is no violation of uniqueness for a fixed
+matter evolution law.
+
+Both futures are connected. The example isolates endpoint count, not a
+connected versus disconnected comparison. Page 1 assumes Hausdorffness
+of the \emph{full} completion. Neither this condition nor compact spatial
+topology follows from the distance data. The proposition alone does not
+classify endpoints as Paper 07 does, or imply a shared physical parameter.
+
+{\small Background on the topology and warped products is available in
+\href{https://arxiv.org/abs/1811.02670}{Costa e Silva, Flores and Herrera}
+and \href{https://arxiv.org/abs/2205.07148}{Ak\'e Hau, Burgos and Solis}.}
+\end{document}
