@@ -80,8 +80,8 @@ function researchMap(nodes, select, preview, compare) {
     const depth=z*.72, correct=1-depth/2.35;
     const width=Math.max(w-96,w*.86), height=Math.max(h-(tight?116:175),h*.58);
     const p=project((x-.5)*width/unit*correct,(y-.5)*height/unit*correct,depth);
-    const size=clamp(unit*.012,6,12);
-    p.r=n.file?size*clamp(p.scale,.76,1.6)*(n===selection?1.46:1):5*clamp(p.scale,.8,1.45);
+    const size=clamp(unit*.0102,5.1,10.2);
+    p.r=n.file?size*clamp(p.scale,.76,1.6)*(n===selection?1.46:1):4.25*clamp(p.scale,.8,1.45);
     return p;
   }
   function disk(x,y,r,color){

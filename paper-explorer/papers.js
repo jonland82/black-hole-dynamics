@@ -498,5 +498,207 @@ const papers = [
         "Reversing collapse gives an expanding geometry. Connecting the two across a singularity requires an extra rule. A smooth, flat cosmological bounce would violate the null energy condition under the stated assumptions."
       ]
     ]
+  },
+  {
+    "id": "11",
+    "title": "Three Different Interiors, One Kerr Exterior",
+    "label": "Kerr interiors",
+    "short": "Kerr interiors",
+    "group": 1,
+    "pos": [
+      0.67,
+      0.12,
+      0.18
+    ],
+    "file": "worked-examples/kerr-interior",
+    "source": "worked-examples/kerr-interior.tex",
+    "kind": "Worked example",
+    "intro": "How can three different interiors give the same exterior mass and spin?",
+    "scope": "The construction permits unusual matter inside the hole. It fixes the exterior geometry by keeping all changes inside the horizons.",
+    "math": [
+      [
+        "Key relation",
+        "r_\\pm=M\\pm\\sqrt{M^2-a^2}",
+        "The horizon radii bound the region in which this example changes the interior while preserving the Kerr exterior."
+      ]
+    ],
+    "tags": [
+      "Worked example"
+    ],
+    "citations": [],
+    "findings": [
+      [
+        "Question",
+        "How can three different interiors give the same exterior mass and spin?"
+      ],
+      [
+        "Takeaway",
+        "The horizon radii bound the region in which this example changes the interior while preserving the Kerr exterior."
+      ]
+    ],
+    "code": "worked-examples/plot_kerr.py"
+  },
+  {
+    "id": "12",
+    "title": "Two Collapses, One Future Boundary",
+    "label": "Two collapses",
+    "short": "Two collapses",
+    "group": 2,
+    "pos": [
+      0.31,
+      0.55,
+      -0.08
+    ],
+    "file": "worked-examples/two-collapses",
+    "source": "worked-examples/two-collapses.tex",
+    "kind": "Worked example",
+    "intro": "How can two dust cores end a billion years apart on one connected future boundary?",
+    "scope": "The model uses two dust cores in a closed universe. Separate black hole event horizons remain unestablished. Connectedness uses the boundary framework of Paper 07.",
+    "math": [
+      [
+        "Key relation",
+        "T_i=2\\pi A_i",
+        "Different local timescales give different lifetimes. Both cores approach the same terminal phase and retain distinct causal pasts."
+      ]
+    ],
+    "tags": [
+      "Worked example"
+    ],
+    "citations": [
+      "6",
+      "7"
+    ],
+    "findings": [
+      [
+        "Question",
+        "How can two dust cores end a billion years apart on one connected future boundary?"
+      ],
+      [
+        "Takeaway",
+        "Different local timescales give different lifetimes. Both cores approach the same terminal phase and retain distinct causal pasts."
+      ]
+    ],
+    "code": "worked-examples/plot_two_collapses.py"
+  },
+  {
+    "id": "13",
+    "title": "Which black hole interiors remain possible?",
+    "label": "Allowed interiors",
+    "short": "Allowed interiors",
+    "group": 1,
+    "pos": [
+      0.44,
+      0.13,
+      -0.15
+    ],
+    "file": "experiments/interior-admissibility/report",
+    "source": "experiments/interior-admissibility/report.tex",
+    "kind": "Research report",
+    "intro": "Which interior changes survive horizon, exterior and matter constraints?",
+    "scope": "The rotating and spherical models obey different matter assumptions. The separate calculations have no shared population likelihood.",
+    "math": [
+      [
+        "Key relation",
+        "m(s)=s^3[1+k(1-s^2)],\\quad m(1)=1",
+        "A continuous family of spherical dust profiles has the same total mass and Schwarzschild exterior. Matter constraints restrict changes in the rotating model."
+      ]
+    ],
+    "tags": [
+      "Research report"
+    ],
+    "citations": [],
+    "findings": [
+      [
+        "Question",
+        "Which interior changes survive horizon, exterior and matter constraints?"
+      ],
+      [
+        "Takeaway",
+        "A continuous family of spherical dust profiles has the same total mass and Schwarzschild exterior. Matter constraints restrict changes in the rotating model."
+      ]
+    ],
+    "code": "experiments/interior-admissibility/sweep.py"
+  },
+  {
+    "id": "14",
+    "title": "How early can a local collapse end?",
+    "label": "Collapse timing",
+    "short": "Collapse timing",
+    "group": 2,
+    "pos": [
+      0.23,
+      0.83,
+      0.03
+    ],
+    "file": "experiments/boundary-observables/clock-note",
+    "source": "experiments/boundary-observables/clock-note.tex",
+    "kind": "Research note",
+    "intro": "Does a connected future force local collapses to end nearly together?",
+    "scope": "The small-ball lifetime bound requires simultaneous-bang dust and an everywhere increasing development angle. The boundary extension and packing results are proposed arguments for review.",
+    "math": [
+      [
+        "Key relation",
+        "0\\leq\\log\\frac{A_0}{A_c}<\\frac{9}{4\\pi}\\sin^3\\chi_b\\quad(\\tan\\chi_b\\leq1/5)",
+        "For small patches the shared dust clock limits the lifetime gap. The note also argues that a connected future can survive failure of that clock condition."
+      ]
+    ],
+    "tags": [
+      "Research note"
+    ],
+    "citations": [
+      "6",
+      "7"
+    ],
+    "findings": [
+      [
+        "Question",
+        "Does a connected future force local collapses to end nearly together?"
+      ],
+      [
+        "Takeaway",
+        "For small patches the shared dust clock limits the lifetime gap. The note also argues that a connected future can survive failure of that clock condition."
+      ]
+    ],
+    "code": "experiments/boundary-observables/clock.py"
+  },
+  {
+    "id": "15",
+    "title": "When is a connected future automatic?",
+    "label": "Connected futures",
+    "short": "Connected futures",
+    "group": 2,
+    "pos": [
+      0.64,
+      0.64,
+      -0.2
+    ],
+    "file": "experiments/boundary-observables/connected",
+    "source": "experiments/boundary-observables/connected.tex",
+    "kind": "Research note",
+    "intro": "Which global assumptions force the future boundary to be connected?",
+    "scope": "The proposed result assumes a connected globally hyperbolic spacetime with compact Cauchy surfaces and a Hausdorff entire future chronological completion. These assumptions require checking in each model.",
+    "math": [
+      [
+        "Key relation",
+        "\\mathcal B=\\widehat{\\mathcal M}\\setminus\\mathcal M",
+        "Under the stated assumptions, the note argues that the future boundary is nonempty, compact and connected. It leaves the number of endpoints open."
+      ]
+    ],
+    "tags": [
+      "Research note"
+    ],
+    "citations": [
+      "7"
+    ],
+    "findings": [
+      [
+        "Question",
+        "Which global assumptions force the future boundary to be connected?"
+      ],
+      [
+        "Takeaway",
+        "Under the stated assumptions, the note argues that the future boundary is nonempty, compact and connected. It leaves the number of endpoints open."
+      ]
+    ]
   }
 ];

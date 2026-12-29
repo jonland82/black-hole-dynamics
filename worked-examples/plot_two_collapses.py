@@ -71,10 +71,17 @@ if __name__ == "__main__":
             ax.tick_params(length=0, pad=4)
         return fig, axs
 
-    fig, ax = figure(1, 3.15)
+    fig = plt.figure(figsize=(6.45, 3.25), layout="constrained")
+    grid_spec = fig.add_gridspec(2, 1, height_ratios=[4.5, 1])
+    ax = fig.add_subplot(grid_spec[0])
+    ax.grid(axis="y", color="#dfe7ec", lw=.6)
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0, pad=4)
+    boundary = fig.add_subplot(grid_spec[1])
+    boundary.set_axis_off()
     ax.axvspan(1.5, pi-1.5, color="#e8eff4")
     ax.vlines(pi/2, 2, T0, ls=":", color=INK)
-    ax.text(pi/2, 5.8, "Observer", rotation=90, ha="center", va="center",
+    ax.text(pi/2, 6.6, "Observer", rotation=90, ha="center", va="center",
             bbox=dict(fc="#e8eff4", ec="none", pad=1))
     for i, (T, c, color) in enumerate(zip(TIMES, C, COLORS)):
         def position(x):
@@ -96,6 +103,19 @@ if __name__ == "__main__":
         ax.text(pi/2+(.07 if i else -.07), t[-1]+.12, f"{t[-1]:.3f}",
                 color=color, ha="left" if i else "right", weight="bold")
     ax.text(pi/2, 11.83, "Local lifetime  T(x)", ha="center", weight="bold")
+    equation_box = dict(boxstyle="round,pad=.4", fc="white", ec="#dfe7ec", alpha=.96)
+    ax.text(.13, 8.4, "Collapse age\n" + r"$T(x)=2\pi A(x)$",
+            fontsize=10, va="top", bbox=equation_box)
+    ax.text(1.88, 9.9, "Endings on one boundary\n" +
+            r"$P_A\ne P_B,\quad P_A,P_B\in\mathcal{B}^{+}$",
+            fontsize=10, va="top", bbox=equation_box)
+    boundary.axhline(1, color="#dfe7ec", lw=.8)
+    boundary.text(.5, .86, "Each ending collects its past", fontsize=9,
+                  ha="center", va="top", transform=boundary.transAxes)
+    boundary.text(.5, .20,
+                  r"$S^3\longrightarrow\mathcal{B}^{+}\cong S^3,"
+                  r"\qquad z\longmapsto P_z=\bigcup_{0<\eta<2\pi} I^{-}(\eta,z)$",
+                  fontsize=12, ha="center", va="center", transform=boundary.transAxes)
     ax.set(xlim=(0, pi), ylim=(2,12.55), ylabel="Dust age  (Gyr)",
            xlabel="Angular distance from center A  (radians)",
            xticks=[0,pi/4,pi/2,3*pi/4,pi],
