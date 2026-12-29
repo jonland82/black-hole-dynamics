@@ -74,6 +74,10 @@ The numbering follows a suggested reading order and matches the explorer. Each t
 
 [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#7) · [LaTeX](papers/collapse-phase/future-boundary.tex) · [Fit code](experiments/boundary-distances/fit.py) · [Distance fit](experiments/boundary-distances/)
 
+**Worked example · [Two Collapses, One Future Boundary](worked-examples/two-collapses.pdf)**
+
+Two dust cores collapse a billion years apart. Trace two flashes to one observer and follow the connected family of endpoints between the cores. [LaTeX](worked-examples/two-collapses.tex) · [Plot code](worked-examples/plot_two_collapses.py)
+
 **08 · [Does One Future Boundary Survive Rotation and Accelerated Expansion?](papers/collapse-phase/rotating-boundary.pdf)**
 
 *Does a connected future require every observer to reach a singularity?* For a specified Kerr–de Sitter domain, the draft proposes that two families of endpoints join at one exterior past. The expanding side reaches a regular infinity. The zero-spin comparison has the same proposed topology. The calculation covers one stationary exterior with a pre-existing hole. It does not settle the case of several holes formed by collapse.

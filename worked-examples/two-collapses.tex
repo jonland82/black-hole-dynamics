@@ -1,0 +1,313 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,fancyhdr,graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks,pdftitle={Two Collapses, One Future Boundary}]{hyperref}
+\graphicspath{{worked-examples/}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Black Hole Dynamics}
+\fancyhead[R]{\small Worked examples \enspace / \enspace Papers 06 and 07}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\definecolor{navy}{HTML}{172E48}
+\definecolor{teal}{HTML}{006D77}
+\newcommand{\callout}[3]{\par\begingroup\setlength{\fboxsep}{7pt}%
+\noindent\colorbox{#1!8}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\raggedright\textcolor{#1}{\small\bfseries #2}\enspace #3}}\par\endgroup}
+\newcommand{\question}[2]{\callout{navy}{#1}{\textbf{#2}}}
+\newcommand{\takeaway}[1]{\callout{teal}{Takeaway}{#1}}
+\newcommand{\roadmap}[1]{\par\begingroup\small
+\textcolor{navy}{\textbf{#1}}\par\nobreak
+\begin{list}{\textcolor{teal}{\textbullet}}{\setlength{\leftmargin}{1.25em}%
+\setlength{\topsep}{0pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{1pt}}
+\item Compare the clocks. Core A collapses at age 10 billion years and core B at 11.
+\item Check the shared clock. It moves forward for every observer and ends at the same phase.
+\item Follow the flashes. B sends its flash later, but the observer receives it first.
+\item Trace the endings between A and B. They form one boundary with distinct points.
+\end{list}\endgroup}
+\newcommand{\fig}[2]{\par\smallskip\includegraphics[width=\linewidth]{#1.pdf}\par
+{\small #2\par}\smallskip}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two Collapses, One Future Boundary\par}
+\smallskip
+{\large Jonathan R. Landers}
+\end{center}
+
+\question{Main question}{How can two collapses end a billion years apart and still
+belong to one future boundary?}
+Imagine two distant cores of dust, A and B, that will collapse under their own
+gravity. A beacon in each core sends a flash at the same stage of expansion.
+One observer between the cores records both flashes.
+\roadmap{The argument in four steps}
+
+\fig{two-signals}{\textbf{Figure 1.} Read upward for increasing dust age. The colored curves
+trace radial light signals from two beacons to the dotted observer line.
+The dark curve gives the age at which each dust worldline ends along this
+meridian. The narrow shaded strip is the homogeneous exterior between the patches.}
+
+The observer receives B's flash at 8.562 billion years and A's at 9.176.
+The dust in A reaches infinite density at age 10 billion years, the dust in B
+at 11. The observer's own worldline lasts 11.5 billion years. No flash comes
+from any of those endpoints.
+
+\takeaway{The colored curves show what the observer can see. The dark curve
+shows when each region ends. To understand how those endings fit together,
+we need to follow the dust itself.}
+
+\textbf{Scope.} We model the two black holes of the thought experiment with
+two collapsing dust cores in a closed universe. We calculate when specific
+spheres become trapped. This construction leaves open whether two separate
+black hole event horizons form.
+
+\newpage
+\question{Step 1 of 4}{How much time passes on a clock moving with each core?}
+Set $G=c=1$ and $\Lambda=0$. In each spherical region let $\chi$ label dust
+shells, $t$ count proper time from a simultaneous Big Bang, and $4\pi R^2$
+give a shell's area. The elliptic Lema\^itre--Tolman--Bondi equations for our
+choice of energy and mass functions are
+\[
+ ds^2=-dt^2+\frac{R'^2}{\cos^2\chi}d\chi^2+R^2d\Omega^2,\qquad
+ \dot R^2=\frac{2M}{R}-\sin^2\chi,\qquad
+ 4\pi\rho=\frac{M'}{R^2R'},\qquad M=A(\chi)\sin^3\chi .
+\]
+Dots hold $\chi$ fixed and primes hold $t$ fixed. The positive function $A$
+sets the local timescale. Introduce the development angle $0<\eta<2\pi$ and put
+\[
+ b=1-\cos\eta,\qquad u=\eta-\sin\eta,\qquad
+ t=A u,\qquad R=A b\sin\chi .
+\]
+Indeed $dt/d\eta=Ab>0$ along the dust and
+$\dot R=\sin\chi\,\sin\eta/b$. Squaring gives
+$\sin^2\chi(2/b-1)=2M/R-\sin^2\chi$. A noncentral shell turns around at
+$\eta=\pi$ and focuses as $\eta\uparrow2\pi$. Thus
+\[
+ T=2\pi A,\qquad t_{\max}=T/2,\qquad
+ \frac{t}{T}=s-\frac{\sin(2\pi s)}{2\pi},\qquad
+ \frac{R}{R_{\max}}=\sin^2(\pi s),\qquad s=\frac{\eta}{2\pi}.
+\]
+\fig{two-radii}{\textbf{Figure 2.} The contracting halves of the two solutions.
+Each radius is divided by its own maximum. The right panel uses the same
+parametric data with phase on the horizontal axis. The dots at zero denote limits.}
+
+Choose $T_A=10$ and $T_B=11$ Gyr, so $A_B-A_A=1/(2\pi)$ Gyr.
+At $s=3/4$ both radii have halved, at ages $9.092$ and $10.001$ Gyr.
+At $s=1$ the ages differ by a full Gyr. In a constant core the density equation
+reduces to $4\pi\rho=3/(A^2b^3)$, which diverges at the limit.
+\takeaway{At half their maximum radius, the two shells already differ in
+age by about 910 million years. Phase tells us how far each has progressed.}
+\roadmap{Where the first calculation fits}
+
+\newpage
+\question{Step 2 of 4}{Does the phase keep increasing even for someone
+traveling between the two regions?}
+Place the centers at opposite poles of a unit round three-sphere $S^3$.
+In each ball of angular radius $1.54<\pi/2$ use the distance $\chi$ from
+its own pole. Outside, set $A=A_0=11.5/(2\pi)$ Gyr. We join each constant
+core to this background using a smooth step. Define
+\[
+ h(z)=\begin{cases}e^{-1/z}&z>0,\\0&z\le0,\end{cases}
+ \qquad S(z)=\frac{h(z)}{h(z)+h(1-z)},\qquad
+ w(x)=\frac{\sin^2x}{\pi}S\!\left(\frac{x-.35}{.1}\right)
+ S\!\left(\frac{1.50-x}{.1}\right).
+\]
+For $i=A,B$ let $J=\int_0^{\pi/2}w(x)\,dx$ and set
+\[
+ c_i=\frac{\log(11.5\,{\rm Gyr}/T_i)}{J},\qquad
+ A(\chi)=\frac{T_i}{2\pi}\exp\!\left[c_i\int_0^\chi w(x)\,dx\right],
+ \qquad k=\frac{A'}{A}=c_iw .
+\]
+For $\chi\le .35$ we recover the core. From $1.50$ onward $A=A_0$,
+so the metric agrees smoothly with the closed Friedmann exterior of scale
+$A_0b$. Numerically $J=0.205139$, $c_A=0.681304$ and $c_B=0.216691$.
+Even the plateau alone gives
+$J\ge[x/2-\sin(2x)/4]_{.45}^{1.40}/\pi>0.186>\log(1.15)$.
+Thus $0\le k<\sin^2\chi/\pi$ for $\chi>0$ in both balls.
+\fig{two-slopes}{\textbf{Figure 3.} Both profiles satisfy Paper 06's sufficient
+clock condition. At the center the homogeneous solution applies directly.}
+
+\textbf{Why the bound works.} Put $q=u/b$ and
+$D=dq/d\eta=1-q\cot(\eta/2)>0$ since $b^2D=2b-\eta\sin\eta$
+(use $\tan(\eta/2)>\eta/2$ before turnaround). At fixed $t$,
+$\eta'=-kq$, so $R'=Ab\cos\chi\,F$ with $F=1+k\tan\chi\,D\ge1$.
+There are no shell crossings. Write $V=kq$. Up to $\eta=2\pi-2\chi$,
+$q\le(2\pi-2\chi+\sin2\chi)/(2\sin^2\chi)\le\pi/\sin^2\chi$,
+so $V<1$. Later $\cot(\eta/2)<-\cot\chi$, giving $\tan\chi\,D>q$.
+Thus $F>V$ throughout. The metric on the next page shows why this matters.
+\takeaway{The lifetimes change gently enough between the cores for every
+observer to see the phase advance. We can now use it to follow light from
+both regions to one observer.}
+
+\newpage
+\question{Step 3 of 4}{Which flash reaches the outside observer first?}
+Since $dt=Ab(d\eta+V\,d\chi)$, the metric becomes
+\[
+ \frac{ds^2}{(Ab)^2}=-(d\eta+V\,d\chi)^2+F^2d\chi^2+\sin^2\chi\,d\Omega^2.
+\]
+For a future causal displacement $dt>0$, so
+$d\eta\ge\sqrt{F^2d\chi^2+\sin^2\chi\,d\Omega^2}-V\,d\chi$.
+Since $F>V\ge0$, every moving observer advances in phase. Comoving observers
+do too. For an outward radial light ray equality holds with $d\Omega=0$,
+giving the initial value problem for Figure 1,
+\[
+ \boxed{\frac{d\eta}{d\chi}=F-V=1+k(\tan\chi\,D-q),\qquad
+ \eta(.20)=2.50.}
+\]
+Both beacons lie inside constant cores. Integrate from each pole's side
+to the common equatorial observer at $\chi=\pi/2$, using $F=1,V=0$
+in the exterior. For B the plot coordinate is $\pi-\chi$.
+Convert the two ends of each ray to clock readings by
+\[
+ t_{\rm emit}=\frac{T_i}{2\pi}u(2.50),\qquad
+ t_{\rm rec}=\frac{11.5\,{\rm Gyr}}{2\pi}u(\eta_{\rm rec}).
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Source & Emission (Gyr) & $\eta_{\rm rec}$ & Reception (Gyr) & Transit (Gyr)\\
+\midrule
+A & 3.02638 & 4.16151 & 9.17626 & 6.14988\\
+B & 3.32901 & 3.95284 & 8.56205 & 5.23303\\
+\bottomrule
+\end{tabular}
+\end{center}
+B emits $0.303$ Gyr later. Its signal spends $0.917$ Gyr less in transit
+in dust time, so it arrives $0.614$ Gyr earlier. The paths cover equal
+angles through different geometries. Only reception times are direct
+readings on the one observer's clock. Repeating the integration with the
+maximum angular step reduced from $.005$ to $.0025$ changes each reception
+age by less than $10^{-8}$ Gyr.
+
+\subsection*{When do the beacon shells become trapped?}
+The two future radial null directions $\partial_t\pm(\cos\chi/R')\partial_\chi$
+give area expansions $\theta_\pm=2(\dot R\pm\cos\chi)/R$.
+In contraction $\theta_-<0$. The outgoing expansion vanishes when
+$\dot R=-\cos\chi$, hence $R=2M$ by the energy equation.
+Substitution gives $b=2\sin^2\chi$ and on the contracting branch
+\[
+ \eta_{\rm trap}=2\pi-2\chi,\qquad
+ t_{\rm trap}=T_i\left(1-\frac{2\chi-\sin2\chi}{2\pi}\right).
+\]
+At $\chi=.20$ the thresholds are $9.98316$ and $10.98147$ Gyr.
+Both expansions are negative thereafter. These local thresholds occur
+long after the flashes left.
+\takeaway{B's flash arrives first because its trip is shorter in dust time.
+The observer can time the arrivals. Neither flash reveals when a horizon
+forms or when the collapse ends.}
+
+\newpage
+\question{Step 4 of 4}{What connects the two endings if they happen at
+different times and have different pasts?}
+Near either endpoint put $\epsilon=2\pi-\eta$. Then
+\[
+ T-t=A(\epsilon-\sin\epsilon)\sim A\epsilon^3/6,\qquad
+ R=A\sin\chi(1-\cos\epsilon)\sim A\sin\chi\,\epsilon^2/2.
+\]
+Eliminating $\epsilon$ gives $R^3\sim(9M/2)(T-t)^2$.
+This local law would also hold in two disconnected copies of the model.
+To establish a connection we need information about the whole spacetime.
+
+\textbf{Distinguish the endpoints.} For each spatial label $x$ let $\gamma_x$
+be its comoving history. Represent its endpoint by the chronological past
+\[
+ P_x=I^-(\gamma_x)=\{p:\ p\ll(\eta,x)\text{ for some }\eta<2\pi\},
+\]
+where $\ll$ means that a future timelike trip is possible. Late in collapse
+$q\sim4\pi/\epsilon^2$ and $D\sim8\pi/\epsilon^3$. Wherever $k>0$,
+\[
+ \frac{V}{F}\le\frac{q}{\tan(.35)D}\longrightarrow0 .
+\]
+Elsewhere $V=0$. Thus eventually $V/F<1/2$ everywhere, and the causal
+inequality on page 4 gives $d\eta\ge\frac12\,d\ell_{\rm round}$, with
+$d\ell_{\rm round}^2=d\chi^2+\sin^2\chi\,d\Omega^2$.
+A signal can cover at most $2\epsilon$ more radians. For distinct $x,y$
+choose a late event at $x$ with $2\epsilon<d_{\rm round}(x,y)$.
+It belongs to $P_x$ and cannot belong to $P_y$. In particular $P_A\ne P_B$.
+
+\textbf{Connect the endpoints.} We use the proposed classification in
+Paper 07, Sections 2--3. For the smooth matched profiles and strict clock
+condition verified on page 3, it identifies the full future chronological
+boundary with $S^3$ by the homeomorphism $x\mapsto P_x$. This is the
+global input. It ensures every future endpoint is represented and that
+continuous changes of label give continuous changes of endpoint in the
+chronological topology. The appendix proves the continuity needed here.
+
+Take the meridian $x(\lambda)=(\cos\lambda,\sin\lambda,0,0)$ in the unit
+$S^3\subset\mathbb R^4$, choosing the two poles at $\lambda=0,\pi$.
+The beacons of Figure 1 then give the explicit continuous path
+\[
+ \boxed{[.20,\pi-.20]\longrightarrow\partial^+_{\rm chr}\mathcal M,\qquad
+ \lambda\longmapsto P_{x(\lambda)}.}
+\]
+Its ends are $P_A$ and $P_B$. This path lists neighboring histories.
+No traveler moves along it.
+\takeaway{The billion-year gap compares two lifetimes. The boundary is
+connected because we can trace a continuous sequence of endings from A
+to B. Each ending still has its own past.}
+
+\smallskip
+{\small\textbf{Sources and reproduction.} J. R. Landers, Paper 06,
+\emph{A Common Temporal Phase for Localized Gravitational Collapse}, and
+Paper 07, \emph{One Connected Future Boundary for Localized Dust Collapse}
+(research drafts). Run \texttt{python worked-examples/plot\_two\_collapses.py}
+from the repository root for the plots and numerical checks.\par}
+\newpage
+\question{Appendix}{How do we know there is no gap between neighboring endings?}
+Here we derive the part of Paper 07 needed to connect the two beacons.
+It suffices to prove continuity of $x\mapsto P_x$ without classifying every
+possible endpoint. A past set equals its own chronological past.
+An indecomposable past set (IP) cannot be split into two proper past sets.
+Each $P_x$ is an IP since any pair of its events precedes a common later
+event on $\gamma_x$. It is terminal since it contains events of arbitrarily
+late phase, impossible for the past of a regular event.
+
+\textbf{Control a small shift in departure time.} For a spatial tangent $v$
+write $w_r=v^\chi$, $l=\sin\chi\,|v^\Omega|$,
+$N=(F^2w_r^2+l^2)^{1/2}$ and $L_\eta(v)=N-Vw_r$.
+With phase as parameter a causal track satisfies $L_\eta(v)\le1$.
+At fixed position and nonzero velocity, completing the square gives, late
+in the transition region where $k>0$,
+\[
+ \partial_\eta L_\eta=
+ \frac{F F_\eta}{N}w_r^2-V_\eta w_r
+ \ge-\frac{V_\eta^2 N}{4F F_\eta},\qquad
+ \frac{V_\eta^2}{F F_\eta}=
+ \frac{kD^2}{F\tan\chi\,D_\eta}
+ \le\frac{D}{\tan^2(.35)D_\eta}=O(\epsilon).
+\]
+Here $D_\eta\sim24\pi/\epsilon^4$ and $N\le2L_\eta$ late. Where $k=0$
+the derivative vanishes. On earlier compact phase intervals $L_\eta$
+has a positive minimum on round unit vectors. Hence for any $\eta_0>0$
+one constant $K>0$ gives $\partial_\eta L_\eta\ge-KL_\eta$ for $\eta\ge\eta_0$.
+
+\textbf{Pass signals to a limiting label.} Suppose $p\ll r$ and $r$ can
+signal events $(\eta_j,x_j)$ tending to $(2\pi,x)$. Keep each spatial
+track and replace its phase by $f(\eta)=\eta-\delta$ where
+$\delta=d\exp[-C(\eta-\eta_r)]$. Take $C>2K$, $\eta_0<\eta_r$ and
+$d>0$ small enough that $Kd<1$, $f(\eta_r)>\eta_0$ and the shifted start
+still follows $p$ chronologically. Integration of the derivative bound gives
+\[
+ L_{f(\eta)}(v)\le e^{K\delta}L_\eta(v)
+ \le 1+2K\delta<1+C\delta=f'(\eta).
+\]
+The shifted tracks are timelike and end arbitrarily close to the regular
+event $(f(2\pi),x)$. A later event on $\gamma_x$ has an open chronological
+past containing these endpoints for large $j$. Hence $p\in P_x$.
+
+\textbf{Apply the chronological limit rule.} If $x_j\to x$, openness gives
+$P_x\subseteq\liminf P_{x_j}$ (eventual membership). For any IP
+$Q\subseteq\limsup P_{x_j}$ (infinitely frequent membership), take $p\in Q$
+and $r\in Q$ with $p\ll r$. On a subsequence $r$ can signal arbitrarily
+late events at $x_j$, so the preceding argument gives $p\in P_x$.
+Thus $P_x$ is maximal among IPs in the upper limit. These two conditions
+define a chronological limit in Paper 07. Closed sets contain such limits,
+so their preimages are sequentially closed in the metric space $S^3$,
+hence closed. This proves continuity.
+\takeaway{As we move the starting position through the dust, the ending
+changes continuously, even when we define it by which events could have
+influenced that dust.}
+\roadmap{The four steps in review}
+\end{document}
