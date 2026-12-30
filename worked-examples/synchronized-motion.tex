@@ -1,0 +1,200 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\usepackage[hidelinks,pdftitle={Different Distances, One Finish Time},pdfauthor={Jonathan R. Landers}]{hyperref}
+\definecolor{ink}{HTML}{172E48}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Black Hole Dynamics}
+\fancyhead[R]{\small A general conservation argument}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Different Distances, One Finish Time\par}
+\smallskip
+{\large Synchronization through a conserved aggregate\par}
+\medskip
+Jonathan R. Landers
+\end{center}
+
+\textbf{Abstract.} Two systems can follow different paths at different
+speeds and still finish together when a conserved aggregate ties their
+progress to one shared transfer. The 100-meter dash provides a concrete
+example. We then give a general two-system theorem, distinguish physical
+distance from progress measured by transfer, and show how the geometry
+of the finish conditions selects simultaneous completion. The argument
+allows arbitrary changes of pace. Conservation supplies a relation
+between the motions, while dynamics determines their timing.
+
+{\setlength{\fboxsep}{7pt}%
+\fcolorbox{ink}{ink!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\centering\color{ink}\bfseries
+Two systems can traverse different physical distances at different speeds
+while remaining synchronized through the conservation of a single aggregate
+quantity.}}}
+
+\section*{1. The 100-meter dash}
+Two runners start together on 100-meter lanes. A runs at 10 m/s and
+finishes in 10 seconds. B runs at $100/11$ m/s and finishes in 11.
+Extend A's lane to 110 meters and both finish in 11 seconds at those
+speeds. If A halves speed halfway while B maintains pace, A now takes
+16.5 seconds. Equality at one prescribed pace does not enforce equality
+through a change of pace.
+
+Give the race a physical connection. In an idealized arrangement,
+a taut, inextensible cord runs through fixed guides and guides carried
+by the runners. Ten straight sections shorten as A advances and eleven
+lengthen as B advances. Assume the geometry maintains these section
+counts throughout both courses. All remaining sections have fixed length.
+For forward distances $x_A,x_B$ from the starting lines,
+\[
+ L(x_A,x_B)=L_0-10x_A+11x_B.
+\]
+Constancy of the total length, with $x_A(0)=x_B(0)=0$, implies
+\[
+ 10x_A=11x_B,\qquad 10v_A=11v_B,\qquad
+ \boxed{\frac{x_A}{110\,\mathrm{m}}=\frac{x_B}{100\,\mathrm{m}}.}
+\]
+Every fraction of the race is reached together. At half distance the
+runners have covered 55 and 50 meters. If B sets the pace and halves it
+there, the first half takes 5.5 seconds and the second takes 11 seconds.
+Both finish at 16.5 seconds. Smooth changes of pace and pauses preserve
+the equality whenever the cord remains taut.
+
+\textbf{What is conserved?} The total length $L$ stays constant.
+The amount $q=10x_A=11x_B$ changes as the race proceeds. It measures
+the cord released on one side and taken up on the other. Confusing
+the constant aggregate with this changing transfer would hide the
+mechanism of synchronization.
+
+\newpage
+\section*{2. The general two-system statement}
+Let $x_i(t)\in[0,\ell_i]$ describe the progress of two systems from
+specified starts to specified finishes, with $x_i(0)=0$.
+Let $F_i$ be continuously differentiable functions satisfying
+\[
+ F_i(0)=0,\qquad F_i'(x)>0,\qquad C_i=F_i(\ell_i)>0.
+\]
+The functions $F_i$ convert displacement into amounts of the same
+physical quantity. Assume the coupled system preserves the aggregate
+\[
+ \boxed{H(x_A,x_B)=H_0-F_A(x_A)+F_B(x_B)=H_0.}
+ \tag{1}
+\]
+One side releases exactly what the other takes up. The constraint
+must arise from the specified physical system and hold throughout
+the motion.
+
+\textbf{Proposition.} Under (1), both systems have a shared transfer
+$q(t)=F_A(x_A(t))=F_B(x_B(t))$. Their progress measured as fractions
+of their total transfer requirements is
+\[
+ s_i(t)=\frac{F_i(x_i(t))}{C_i}.
+\]
+For any reachable $q>0$, $s_A=s_B$ if and only if $C_A=C_B$.
+If the shared transfer reaches this common value $C$, the first
+finish times agree.
+
+\textbf{Proof.} Equation (1) gives equality of the two $F_i$.
+Thus $s_A=q/C_A$ and $s_B=q/C_B$. Their equality for $q>0$ is
+equivalent to $C_A=C_B$. Strict increase of $F_i$ makes $x_i=\ell_i$
+equivalent to $q=C_i$, so the first arrivals at the two finishes
+occur together when $C_A=C_B$. \hfill$\square$
+
+For forward motion, write $\dot q=Q(t)\geq0$. The proposition then gives
+\[
+ x_i(t)=F_i^{-1}\!\left(\int_0^t Q(u)\,du\right),\qquad
+ T=\inf\{t\geq0:q(t)=C\}.
+ \tag{2}
+\]
+A finite finish requires $q$ to reach $C$. Neither conservation nor
+equal capacities alone guarantees that the system ever finishes.
+
+\section*{3. Geometry selects the common finish}
+For linear responses $F_i(x)=a_i x$, where $a_i>0$,
+\[
+ a_Av_A=a_Bv_B,\qquad
+ C_A=C_B\ \Longleftrightarrow\ a_A\ell_A=a_B\ell_B.
+\]
+In this case the transfer fraction equals the physical distance fraction,
+$s_i=x_i/\ell_i$. The runner example has $a_A=10$ and $a_B=11$.
+Both full courses require a transfer of 1,100 meters of cord.
+
+Keep the same cord but move A's finish back to 100 meters. A finishes
+at $q=1{,}000$ meters, when B has traveled $1{,}000/11\approx90.91$
+meters. The aggregate is still conserved. The finish conditions
+no longer correspond to the same transferred amount.
+
+For nonlinear $F_i$, equal capacities still synchronize transfer fractions
+and finishes. Equal physical distance fractions throughout the journey
+additionally require the same response at each fraction,
+\[
+ F_A(\ell_A s)=F_B(\ell_B s)\quad\text{for }0\leq s\leq1.
+ \tag{3}
+\]
+Thus the theory states exactly which notion of progress is synchronized.
+
+\newpage
+\section*{4. Motion and geometry in one description}
+In the race, the straight guide sections and their counts determine $F_i$.
+The resulting velocities are linked by
+\[
+ F_A'(x_A)v_A=F_B'(x_B)v_B=Q(t).
+\]
+The conversion between transfer and distance changes from one path
+to another. Both paths nevertheless follow the same $q(t)$.
+
+For two masses $m_i$ with potential $U$, take
+\[
+ K=\frac12m_A\dot x_A^2+\frac12m_B\dot x_B^2,\qquad U(x_A,x_B).
+\]
+On the allowed motions (1), use $q$ as the coordinate. Then
+\[
+ K=\frac12\left[
+ \frac{m_A}{F_A'(x_A(q))^2}+
+ \frac{m_B}{F_B'(x_B(q))^2}\right]\dot q^2
+ =\frac12\mu(q)\dot q^2.
+\]
+For an ideal conservative system, the reduced Lagrangian is
+$\mathcal L=\tfrac12\mu(q)\dot q^2-U(q)$, giving
+\[
+ \mu(q)\ddot q+\tfrac12\mu'(q)\dot q^2+U'(q)=0,\qquad
+ E=\tfrac12\mu(q)\dot q^2+U(q)=\text{constant}.
+\]
+These equations determine the pace. Synchronization holds for every
+compatible solution, including driven or dissipative motions when the
+cord remains taut and inextensible.
+
+\section*{5. Limits and extension to more systems}
+A constant total alone need not synchronize progress. The theorem
+requires the exchange form (1), positive responses, specified starts,
+and matching finish capacities.
+
+For $N>2$ independent progress coordinates, one regular scalar
+constraint ordinarily leaves $N-1$ independent coordinates.
+A direct extension instead requires
+\[
+ F_1(x_1)=F_2(x_2)=\cdots=F_N(x_N)=q,
+\]
+These are $N-1$ constraints. With equal full-course capacities,
+they synchronize all $N$ transfer fractions.
+
+For two systems, the effect of imperfect conservation is also explicit.
+If $H-H_0=\delta(t)$ and the capacities still equal $C$, then
+\[
+ s_B-s_A=\frac{\delta(t)}{C}.
+\]
+A small departure from the aggregate constraint therefore bounds the
+difference in transfer fractions. Converting this bound into a finish-time
+error requires information about how fast the systems approach the finish.
+
+Slack, stretching and finite propagation time limit the ideal runner
+example. Every application must identify its conserved aggregate,
+exchange relation and finish capacities in the physical equations.
+
+{\small\color{ink}\textbf{Companion example.} Jonathan R. Landers,
+\emph{The 100 Meter Dash Problem}, p.~3, in this collection.}
+\end{document}
