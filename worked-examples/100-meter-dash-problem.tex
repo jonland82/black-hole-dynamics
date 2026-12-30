@@ -1,0 +1,110 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,fancyhdr,graphicx,xcolor}
+\usepackage[hidelinks,pdftitle={The 100 Meter Dash Problem}]{hyperref}
+\graphicspath{{worked-examples/}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Black Hole Dynamics}
+\fancyhead[R]{\small Worked examples / Interpreting a shared boundary}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\raggedbottom
+\setlength{\emergencystretch}{1em}
+\definecolor{ink}{HTML}{172E48}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{6pt}%
+\noindent\colorbox{ink!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small #1}}\par\endgroup}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The 100 Meter Dash Problem\par}
+\smallskip
+{\large Jonathan R. Landers}
+\end{center}
+
+\boxnote{\textbf{Question.} Can different finishing times, a common final phase,
+and a connected surface arise without a new physical relationship?}
+
+Two runners cover $L=100$ meters in separate lanes. A finishes in $T_A=10$
+seconds and B in $T_B=11$. Assume constant speeds and a common starting time.
+Their independent equations of motion are
+\[
+ \frac{dx_i}{dt}=\frac{L}{T_i},\qquad x_i(0)=0,
+ \qquad x_i(t)=\frac{L}{T_i}t,\qquad 0\le t\le T_i.
+\]
+Thus $v_A=10$ m/s and $v_B=100/11$ m/s. The equations contain no interaction
+between the runners. Define progress $s_i=x_i/L$. Then
+\[
+ \frac{ds_i}{dt}=\frac1{T_i}>0,\qquad
+ t_i(s)=T_i s,\qquad x_i(s)=Ls,\qquad
+ s_A(T_A)=s_B(T_B)=1.
+\]
+Both reach the label $s=1$ at different times. This equality follows directly
+from the choice of progress coordinate.
+
+\begin{center}
+\includegraphics[width=.95\linewidth,height=3.5in,keepaspectratio]{100-meter-dash-figure.pdf}
+\end{center}
+{\small\textbf{Figure 1.} The finish line extended through time is the shaded
+surface $\Sigma$. The two trajectories meet it at distinct events.
+The dashed lines project those events onto the track.}
+
+\boxnote{\textbf{Takeaway.} The shared final phase records completion of the
+same distance. Membership in the finish surface adds no coupling or synchronization.}
+
+\newpage
+\textbf{From two runners to a continuous family.}
+Let $u\in[0,1]$ label lanes between A and B. With lane scale $d=1$ meter,
+put $y(u)=d(1+u)$ and choose the smooth finishing-time function
+\[
+ T(u)=10\,\mathrm{s}+u(1\,\mathrm{s}),\qquad
+ \partial_t x(u,t)=\frac{L}{T(u)},\qquad x(u,0)=0.
+\]
+These intermediate runners are an added family used to illustrate connectedness.
+Two isolated finishing events alone form a disconnected two-point set.
+In coordinates $(t,x,y)$ the finishing map is
+\[
+ F\colon[0,1]\longrightarrow\Sigma,\qquad
+ F(u)=\bigl(T(u),L,y(u)\bigr),\qquad
+ \Sigma=\{(t,x,y):x=L\}.
+\]
+It is continuous and injective, and its inverse on its image is
+$u=y/d-1$. Consequently
+\[
+ F([0,1])\cong[0,1],\qquad F(0)\ne F(1),\qquad F(0),F(1)\in\Sigma.
+\]
+We obtained a connected family of distinct endings by choosing a continuous
+family of independent motions. The larger surface $\Sigma$ also contains
+events where nobody finishes.
+
+\textbf{Give each finish a causal past.}
+To parallel the notation used for dust histories, embed the race in flat
+spacetime, with metric $g=-c^2dt^2+dx^2+dy^2$ and light speed $c>v_A$.
+Write $p\ll q$ for timelike reach and let
+$\gamma_u(t)=(t,Lt/T(u),y(u))$. Its accumulated past before finishing is
+\[
+ \begin{aligned}
+ P_u&=\bigcup_{0<t<T(u)}I^-(\gamma_u(t))=I^-(F(u))\\
+ &=\left\{(t,x,y):\ t<T(u)-\frac{\sqrt{(x-L)^2+(y-y(u))^2}}{c}\right\}.
+ \end{aligned}
+\]
+For the equality, any event preceding a trajectory point precedes its finish.
+Conversely, if $p\ll F(u)$, openness of timelike reach puts sufficiently late
+points of $\gamma_u$ in the future of $p$. The displayed inequality is the
+ordinary past light cone of $F(u)$. Changing $u$ shifts its vertex continuously.
+The sets $P_0$ and $P_1$ differ because their light-cone vertices differ.
+
+\boxnote{\textbf{Takeaway.} Even assigning each ending its entire causal past
+can simply encode an ordinary finish event. Here the runners continue beyond
+the line, so these sets describe regular events, with no singular future boundary.}
+
+\textbf{What this asks of the collapse construction.}
+The dust model has different equations, $t=A(z)(\eta-\sin\eta)$ and
+$T(z)=2\pi A(z)$, and its density diverges as $\eta\uparrow2\pi$.
+Its proposed causal-boundary classification is a geometric claim requiring
+proof. The race illustrates why a shared phase or connected endpoint family
+alone implies no additional interaction between separate collapses.
+Any further physical interpretation needs an additional result or prediction.
+
+{\small\textbf{Related work.} J. R. Landers, Papers 06 and 07 and
+\emph{Two Collapses, One Future Boundary} in this repository.
+Figure source is \texttt{worked-examples/plot\_100\_meter\_dash.py}.}
+\end{document}
