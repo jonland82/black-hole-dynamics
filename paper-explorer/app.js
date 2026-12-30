@@ -18,6 +18,7 @@ const icons={
 };
 const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>';
 document.querySelectorAll('i[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
+const topics=groups.slice(0,-1);
 const all=[...papers,...literature], get=id=>all.find(n=>n.id===id);
 const color=n=>groups[n.group][1], num=n=>n.id.padStart(2,'0');
 // Scores follow manuscript order. Bookmark IDs stay stable across additions.
@@ -125,7 +126,7 @@ function refresh(){
   }
   $('#empty').hidden=matrix||show.length>0;
   $('#filter span').hidden=threshold===.22&&!focus&&refs&&$('#refLabels').checked&&$('#cites').checked&&papers.every(included);
-  $('#legend').innerHTML=groups.map(([name,c],i)=>show.some(n=>n.group===i)?'<span><b style="color:'+c+'">'+(i===4?'◇':'●')+'</b>'+name+'</span>':'').join('');
+  $('#legend').innerHTML=groups.map(([name,c],i)=>show.some(n=>n.group===i)?'<span><b style="color:'+c+'">'+(i===topics.length?'◇':'●')+'</b>'+name+'</span>':'').join('');
   $('#key').innerHTML=(edges.some(e=>!e.cite)?'<span>Similarity</span>':'')+(edges.some(e=>e.cite)?'<span class="dashes">Citation</span>':'');
   map.update(chosen,show,edges,$('#refLabels').checked);
   if(matrix)drawMatrix();
@@ -134,7 +135,7 @@ function filters(open){
   $('#filters').hidden=!open;
   $('#filter').setAttribute('aria-expanded',open);
 }
-$('#categories').innerHTML=groups.slice(0,4).map(([name,c],i)=>'<label><input type="checkbox" checked id="cat'+i+'" style="accent-color:'+c+'">'+name+'</label>').join('');
+$('#categories').innerHTML=topics.map(([name,c],i)=>'<label><input type="checkbox" checked id="cat'+i+'" style="accent-color:'+c+'">'+name+'</label>').join('');
 $('#filter').onclick=()=>filters($('#filters').hidden);
 $('#filters').oninput=refresh;
 $('#clear').onclick=$('#restore').onclick=()=>{
@@ -201,17 +202,21 @@ function search(value=''){
       const text=[n.label,n.title,n.intro,n.scope,n.author,n.year,n.tags,n.math,n.findings,groups[n.group][0],n.file?'J. R. Landers 2026 paper '+num(n):''].flat(3).join(' ').toLowerCase();
       return words.every(w=>text.includes(w));
     });
-    $('#matches').innerHTML=[true,false].map(internal=>{
-      const batch=found.filter(n=>!!n.file===internal);
-      return batch.length?'<h3>'+(internal?'Papers':'Outside literature')+' · '+batch.length+'</h3>'+batch.map(n=>entry(n,n.file?groups[n.group][0]:n.author+(n.year?' · '+n.year:''))).join(''):'';
+    $('#matches').innerHTML=groups.map(([name],i)=>{
+      const batch=found.filter(n=>n.group===i);
+      if(!batch.length)return '';
+      const title=(i===topics.length?'Outside literature':name)+' · '+batch.length;
+      const rows=batch.map(n=>entry(n,n.file?'':n.author+(n.year?' · '+n.year:''))).join('');
+      return q.value.trim()?'<h3>'+title+'</h3>'+rows:
+        '<details><summary>'+title+'</summary>'+rows+'</details>';
     }).join('')||'<p>No papers found. Try a shorter phrase.</p>';
   };
-  q.onkeydown=e=>{if(e.key==='Enter')$('#matches button')?.click()};q.oninput();
+  q.onkeydown=e=>{if(e.key==='Enter'&&q.value.trim())$('#matches button')?.click()};q.oninput();
 }
 function help(){
-  dialog('Using Paper Explorer','<p>Explore sixteen papers, notes and worked examples on gravitational collapse, exterior geometry and cosmology, with selected references.</p>'+
+  dialog('Using Paper Explorer','<p>Explore '+papers.length+' papers, notes and worked examples across '+topics.length+' topics. Use search to browse by topic, or filter the map.</p>'+
   '<h3>Reading the map</h3><p>Numbered spheres are works in this repository; diamonds are selected outside references. Solid lines show text similarity above the threshold. Dashed arrows show citations represented in this explorer. This is a curated subset of the bibliographies. The layout is arranged for readability: distance does not measure similarity or mathematical dependence.</p>'+
-  '<h3>Text similarity</h3><p>Scores are cosine similarities of TF-IDF vectors built from the local manuscript prose. The generator removes LaTeX commands, equations and bibliographies, and common English words. Scores measure shared vocabulary, not semantic embeddings, proof dependence, correctness, or importance. Pair explanations are editorial. The matrix includes all sixteen works; filters apply to the map.</p>'+
+  '<h3>Text similarity</h3><p>Scores are cosine similarities of TF-IDF vectors built from the local manuscript prose. The generator removes LaTeX commands, equations and bibliographies, and common English words. Scores measure shared vocabulary, not semantic embeddings, proof dependence, correctness, or importance. Pair explanations are editorial. The matrix includes all '+papers.length+' works; filters apply to the map.</p>'+
   '<p>'+link('similarity.py','Inspect the score generator')+' / '+link('scores.json','Inspect scores and method')+'</p>'+
   '<h3>Navigation</h3><p>Drag or swipe to rotate; use the wheel or pinch to zoom. Shift-drag pans. Arrow keys rotate when the canvas has focus. Press / to search, + or - to zoom, 0 to reset, or Escape to close a dialog. The orbit button enables auto-rotation. On phones, the panel handle switches between reading and exploring. Selection links preserve the chosen paper.</p>'+
   '<h3>Equations and sources</h3><p>Equations use native MathML; the copy button provides LaTeX. Summaries preserve the scope of each work. Use the PDF or source for full statements and assumptions.</p>');

@@ -2,7 +2,7 @@ const literature = [
   {
     "id": "uniqueness",
     "label": "Uniqueness",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.21,
       0.06,
@@ -18,7 +18,7 @@ const literature = [
   {
     "id": "billiards",
     "label": "Billiards",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.02,
       0.45,
@@ -34,7 +34,7 @@ const literature = [
   {
     "id": "spikes",
     "label": "Spike statistics",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.02,
       0.75,
@@ -50,7 +50,7 @@ const literature = [
   {
     "id": "lake",
     "label": "Kerr invariants",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.58,
       0.04,
@@ -66,7 +66,7 @@ const literature = [
   {
     "id": "birkhoff",
     "label": "Birkhoff",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.96,
       0.12,
@@ -82,7 +82,7 @@ const literature = [
   {
     "id": "arrow",
     "label": "Time’s arrow",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.71,
       0.99,
@@ -98,7 +98,7 @@ const literature = [
   {
     "id": "ltb",
     "label": "LTB dust",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.28,
       0.89,
@@ -114,7 +114,7 @@ const literature = [
   {
     "id": "clock",
     "label": "Time functions",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.48,
       1,
@@ -130,7 +130,7 @@ const literature = [
   {
     "id": "harris",
     "label": "Chronology",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.69,
       0.61,
@@ -146,7 +146,7 @@ const literature = [
   {
     "id": "pantheon",
     "label": "Pantheon+",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.31,
       0.52,
@@ -162,7 +162,7 @@ const literature = [
   {
     "id": "klein",
     "label": "Kerr–de Sitter",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.98,
       0.33,
@@ -178,7 +178,7 @@ const literature = [
   {
     "id": "stability",
     "label": "Stability",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.99,
       0.66,
@@ -194,7 +194,7 @@ const literature = [
   {
     "id": "lvk",
     "label": "GW241011",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.67,
       0.32,
@@ -210,7 +210,7 @@ const literature = [
   {
     "id": "bounce",
     "label": "Cosmic bounces",
-    "group": 4,
+    "group": 5,
     "pos": [
       0.97,
       1,

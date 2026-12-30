@@ -283,3 +283,7 @@ button:hover,a:hover,.tabs button:hover{color:var(--cyan)}
   #matrix .grid {min-width: 0;gap:1px}
   #matrix .grid button,#matrix .self,#matrix .mark {font-size:clamp(8.55px,2.565vw,11.4px)}
 }
+
+#matches summary { cursor:pointer; padding:14px 0; font-weight:600; border-bottom:1px solid var(--line); }
+#matches summary:hover, #matches details[open] summary { color:#1b4983; }
+#matches .entry { padding-block:9px; }

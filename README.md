@@ -24,87 +24,95 @@ This collection follows that question from tidal forces to a broader conjecture.
 
 ## Papers
 
-The numbering follows a suggested reading order and matches the explorer. Each title opens the PDF. The explorer includes equations, comparisons and selected references.
+Choose a topic to see its papers, code and equations. Numbers match the [Paper Explorer](https://jonland82.github.io/black-hole-dynamics/paper-explorer/).
 
-### Free fall and chaos
+<details>
+<summary><strong>Free fall and chaos</strong> · 2 papers</summary>
 
-**01 · [Black Hole Interiors: From Exterior Simplicity to Chaotic Deformation](papers/black-hole-interiors/black-hole-interiors.pdf)**
+How does a falling cloud stretch as its volume shrinks?
 
-*What happens to a small cloud of particles falling toward a singularity?* During a Kasner epoch the cloud loses volume at a steady rate while one axis can stretch. Predicting its shape through successive epochs requires a clock and a rule for tracking the axes.
+- **01 · [Black Hole Interiors: From Exterior Simplicity to Chaotic Deformation](papers/black-hole-interiors/black-hole-interiors.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#1) · [LaTeX](papers/black-hole-interiors/black-hole-interiors.tex) · [Figure code](papers/black-hole-interiors/make_figures.py) · [Cloud sequence](papers/black-hole-interiors/cloud_epoch_sequence.py) · [Figures](papers/black-hole-interiors/figures/)
+- **02 · [Order and Chaos in Free Fall Inside a Black Hole](papers/bkl-collapse/bkl-collapse.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#2) · [LaTeX](papers/bkl-collapse/bkl-collapse.tex) · [Related numerical illustrations](papers/black-hole-interiors/make_figures.py)
 
-[Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#1) · [LaTeX](papers/black-hole-interiors/black-hole-interiors.tex) · [Figure code](papers/black-hole-interiors/make_figures.py) · [Cloud sequence](papers/black-hole-interiors/cloud_epoch_sequence.py) · [Figures](papers/black-hole-interiors/figures/)
+</details>
 
-**02 · [Order and Chaos in Free Fall Inside a Black Hole](papers/bkl-collapse/bkl-collapse.pdf)**
+<details>
+<summary><strong>Exterior gravity</strong> · 5 papers</summary>
 
-*Can stretching occur at every step while the average stretching exponent goes to zero?* Yes, in the BKL map. Long eras contain many weak stretches. Counting each epoch equally drives the mean exponent to zero for almost every initial era parameter. A time-weighted deformation also depends on epoch durations and the transport of the expanding axis.
+What can an outside observer infer about the interior?
 
-[Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#2) · [LaTeX](papers/bkl-collapse/bkl-collapse.tex) · [Related numerical illustrations](papers/black-hole-interiors/make_figures.py)
+- **03 · [Reconstructing a Black Hole Exterior from Interior Geometry](papers/interior-exterior-reconstruction/interior-exterior-reconstruction.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#3) · [LaTeX](papers/interior-exterior-reconstruction/interior-exterior-reconstruction.tex) · [Reconstruction figure](papers/interior-exterior-reconstruction/reconstruction.pdf)
+- **04 · [A Lognormal Interior and Its Exterior Gravity](papers/lognormal-interior-exterior/lognormal-interior-exterior.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#4) · [LaTeX](papers/lognormal-interior-exterior/lognormal-interior-exterior.tex) · [Figure code](papers/lognormal-interior-exterior/make_lognormal_figure.py) · [Profile comparison](papers/lognormal-interior-exterior/lognormal-interior-figure.pdf)
+- **11 · [Three Different Interiors, One Kerr Exterior](worked-examples/kerr-interior.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#11) · [LaTeX](worked-examples/kerr-interior.tex) · [Code](worked-examples/plot_kerr.py)
+- **13 · [Which black hole interiors remain possible?](experiments/interior-admissibility/report.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#13) · [LaTeX](experiments/interior-admissibility/report.tex) · [Code](experiments/interior-admissibility/sweep.py)
+- **09 · [Global Boundary Constraints on Interior Deformation and Exterior Black Hole Multipoles](papers/boundary-multipoles/boundary-multipoles.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#9) · [LaTeX](papers/boundary-multipoles/boundary-multipoles.tex) · [Symbolic checks](papers/boundary-multipoles/checks.py) · [Horizon shape](papers/boundary-multipoles/horizon.pdf) · [Competing predictions](papers/boundary-multipoles/contrast.pdf)
 
-### Interior and exterior geometry
+</details>
 
-**03 · [Reconstructing a Black Hole Exterior from Interior Geometry](papers/interior-exterior-reconstruction/interior-exterior-reconstruction.pdf)**
+<details>
+<summary><strong>Clocks and collapse</strong> · 3 papers</summary>
 
-*Could a falling observer infer the mass that determines the exterior field?* In a specified Schwarzschild flow, stretching and areal radius determine the mass. Small errors in stretching matter increasingly near the singularity, where the leading behavior loses the mass dependence. The calculation assumes a particular spacetime family and cloud motion. It gives no channel for a signal to cross the horizon outward.
+Can regions with different lifetimes share a clock?
 
-[Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#3) · [LaTeX](papers/interior-exterior-reconstruction/interior-exterior-reconstruction.tex) · [Reconstruction figure](papers/interior-exterior-reconstruction/reconstruction.pdf)
+- **06 · [A Common Temporal Phase for Localized Gravitational Collapse](papers/collapse-phase/collapse-phase.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#6) · [LaTeX](papers/collapse-phase/collapse-phase.tex) · [Figure code](papers/collapse-phase/funnels.py) · [Slope plot](papers/collapse-phase/slopes.pdf)
+- **12 · [Two Collapses, One Future Boundary](worked-examples/two-collapses.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#12) · [LaTeX](worked-examples/two-collapses.tex) · [Code](worked-examples/plot_two_collapses.py)
+- **14 · [How early can a local collapse end?](experiments/boundary-observables/clock-note.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#14) · [LaTeX](experiments/boundary-observables/clock-note.tex) · [Code](experiments/boundary-observables/clock.py)
 
-**04 · [A Lognormal Interior and Its Exterior Gravity](papers/lognormal-interior-exterior/lognormal-interior-exterior.pdf)**
+</details>
 
-*Can two different mass distributions produce the same exterior tides?* Changing the width of a spherical dust profile changes the motion of its shells. At fixed total mass the surrounding vacuum has the same Schwarzschild geometry.
+<details>
+<summary><strong>Future boundaries</strong> · 5 papers</summary>
 
-[Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#4) · [LaTeX](papers/lognormal-interior-exterior/lognormal-interior-exterior.tex) · [Figure code](papers/lognormal-interior-exterior/make_lognormal_figure.py) · [Profile comparison](papers/lognormal-interior-exterior/lognormal-interior-figure.pdf)
+Can distinct endings belong to one connected boundary?
 
-### Clocks and boundaries
+- **05 · [A Common Temporal Boundary for Cosmological and Black Hole Singularities](papers/common-temporal-boundary/common-temporal-boundary.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#5) · [LaTeX](papers/common-temporal-boundary/common-temporal-boundary.tex)
+- **07 · [One Connected Future Boundary for Localized Dust Collapse](papers/collapse-phase/future-boundary.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#7) · [LaTeX](papers/collapse-phase/future-boundary.tex) · [Fit code](experiments/boundary-distances/fit.py) · [Distance fit](experiments/boundary-distances/)
+- **15 · [When is a connected future automatic?](experiments/boundary-observables/connected.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#15) · [LaTeX](experiments/boundary-observables/connected.tex)
+- **08 · [Does One Future Boundary Survive Rotation and Accelerated Expansion?](papers/collapse-phase/rotating-boundary.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#8) · [LaTeX](papers/collapse-phase/rotating-boundary.tex)
+- **10 · [White Holes and the Big Bang: From Time-Reversed Collapse to a Daughter-Universe Conjecture](papers/white-holes-and-the-big-bang/white-holes-and-the-big-bang.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#10) · [LaTeX](papers/white-holes-and-the-big-bang/white-holes-and-the-big-bang.tex)
 
-**05 · [A Common Temporal Boundary for Cosmological and Black Hole Singularities](papers/common-temporal-boundary/common-temporal-boundary.pdf)**
+</details>
 
-*Could the Big Bang, a final crunch and local collapses share a time label?* A circular clock can assign the same label to both ends of a history. Distinct tidal fields and causal pasts can still distinguish those limits. Identifying two labels is a convention. Additional physics would have to specify how boundary states relate.
+<details>
+<summary><strong>Synchronization and ML</strong> · 3 papers</summary>
 
-[Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#5) · [LaTeX](papers/common-temporal-boundary/common-temporal-boundary.tex)
+Which travelers will finish together on different paths?
 
-**06 · [A Common Temporal Phase for Localized Gravitational Collapse](papers/collapse-phase/collapse-phase.pdf)**
+- **16 · [The 100 Meter Dash Problem](worked-examples/100-meter-dash-problem.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#16) · [LaTeX](worked-examples/100-meter-dash-problem.tex) · [Code](worked-examples/plot_synchronized_dash.py)
+- **17 · [Different Distances, One Finish Time](worked-examples/synchronized-motion.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#17) · [LaTeX](worked-examples/synchronized-motion.tex)
+- **18 · [Learning a Common Clock](worked-examples/learning-a-common-clock.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#18) · [LaTeX](worked-examples/learning-a-common-clock.tex) · [Code](experiments/hidden-road-synchronization/bridge.py)
 
-*Can regions with different lifetimes share a clock that every observer sees advance?* The dust development angle works when the lifetime profile passes a slope test. A steep but regular profile gives a counterexample even before neighboring shells cross. The model assumes spherical dust patches in a closed universe. The funnel drawing illustrates a common label. The trapping calculation alone does not establish separate event horizons.
-
-[Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#6) · [LaTeX](papers/collapse-phase/collapse-phase.tex) · [Figure code](papers/collapse-phase/funnels.py) · [Slope plot](papers/collapse-phase/slopes.pdf)
-
-**07 · [One Connected Future Boundary for Localized Dust Collapse](papers/collapse-phase/future-boundary.pdf)**
-
-*Can distinct endings belong to one connected boundary?* The draft argues that the terminal causal pasts in the closed dust model form a three-sphere. A supernova fit disfavors the homogeneous dust background, while two modified futures give identical distances.
-
-[Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#7) · [LaTeX](papers/collapse-phase/future-boundary.tex) · [Fit code](experiments/boundary-distances/fit.py) · [Distance fit](experiments/boundary-distances/)
-
-**Worked example · [Two Collapses, One Future Boundary](worked-examples/two-collapses.pdf)**
-
-Two dust cores collapse a billion years apart. Trace two flashes to one observer and follow the connected family of endpoints between the cores. [LaTeX](worked-examples/two-collapses.tex) · [Plot code](worked-examples/plot_two_collapses.py)
-
-**08 · [Does One Future Boundary Survive Rotation and Accelerated Expansion?](papers/collapse-phase/rotating-boundary.pdf)**
-
-*Does a connected future require every observer to reach a singularity?* For a specified Kerr–de Sitter domain, the draft proposes that two families of endpoints join at one exterior past. The expanding side reaches a regular infinity. The zero-spin comparison has the same proposed topology. The calculation covers one stationary exterior with a pre-existing hole. It does not settle the case of several holes formed by collapse.
-
-[Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#8) · [LaTeX](papers/collapse-phase/rotating-boundary.tex)
-
-### An observational proposal
-
-**09 · [Global Boundary Constraints on Interior Deformation and Exterior Black Hole Multipoles](papers/boundary-multipoles/boundary-multipoles.pdf)**
-
-*Could gravitational waves distinguish a shared boundary from ordinary Kerr geometry?* Kerr fixes the quadrupole once mass and spin are known. An extra matching rule predicts a correction that falls as inverse mass squared. The same signal could arise from a universal local coupling. The matching rule is an added assumption. GW241011 supplies a numerical scale example, with no new fit to detector strain.
-
-[Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#9) · [LaTeX](papers/boundary-multipoles/boundary-multipoles.tex) · [Symbolic checks](papers/boundary-multipoles/checks.py) · [Horizon shape](papers/boundary-multipoles/horizon.pdf) · [Competing predictions](papers/boundary-multipoles/contrast.pdf)
-
-### Related questions
-
-**10 · [White Holes and the Big Bang: From Time-Reversed Collapse to a Daughter-Universe Conjecture](papers/white-holes-and-the-big-bang/white-holes-and-the-big-bang.pdf)**
-
-*Could a black hole give rise to an expanding universe?* Reversing collapse gives an expanding geometry. Connecting the two across a singularity requires an extra rule. A smooth, flat cosmological bounce would violate the null energy condition under the stated assumptions.
-
-[Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#10) · [LaTeX](papers/white-holes-and-the-big-bang/white-holes-and-the-big-bang.tex)
+</details>
 
 ## Separate research thread
 
 [Stretching, Cancellation, and Entropy in the Weakly Kicked Rotor](papers/rotor-entropy/rotor-entropy.pdf) studies stretching cancellation and metric entropy in the standard map. It is an independent dynamical systems paper, separate from the black-hole collection and its reading order. Keep it in the repository for reference; do not display it on the landing site. [LaTeX](papers/rotor-entropy/rotor-entropy.tex).
 
 ## Experiments
+
+### Synchronization on simulated roads
+
+[Learning a Common Clock](worked-examples/learning-a-common-clock.pdf) tests whether two travelers can finish together on different routes. Matching by learned clock requirements gave 445 close finishes in 1,152 queries, compared with 32 for fuel matching. The model uses historical crossing measurements on familiar edges.
+
+[Two-runner model](experiments/autonomous-aggregate/) · [Road experiment](experiments/hidden-road-synchronization/BRIDGE.md) · [Evaluation](experiments/hidden-road-synchronization/paper_stats.py)
 
 ### GW150914 · Finding a known merger in real detector noise
 

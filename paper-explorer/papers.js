@@ -1,4 +1,4 @@
-const groups = [["Free fall","#91d4ff"],["Exterior gravity","#ffcb81"],["Boundaries","#adbaff"],["Related questions","#e6b7e7"],["Literature","#aabedb"]];
+const groups = [["Free fall and chaos","#91d4ff"],["Exterior gravity","#ffcb81"],["Clocks and collapse","#adbaff"],["Future boundaries","#e6b7e7"],["Synchronization and ML","#86dfc7"],["Literature","#aabedb"]];
 const papers = [
   {
     "id": "1",
@@ -198,201 +198,82 @@ const papers = [
     "code": "papers/lognormal-interior-exterior/make_lognormal_figure.py"
   },
   {
-    "id": "5",
-    "title": "A Common Temporal Boundary for Cosmological and Black Hole Singularities",
-    "label": "Common time",
-    "short": "Time",
-    "group": 2,
+    "id": "11",
+    "title": "Three Different Interiors, One Kerr Exterior",
+    "label": "Kerr interiors",
+    "short": "Kerr interiors",
+    "group": 1,
     "pos": [
-      0.69,
-      0.84,
-      -0.12
+      0.67,
+      0.12,
+      0.18
     ],
-    "file": "papers/common-temporal-boundary/common-temporal-boundary",
-    "source": "papers/common-temporal-boundary/common-temporal-boundary.tex",
-    "kind": "Conjecture",
-    "intro": "This note introduces the broader conjecture that motivates the collapse papers. It starts with a clock inside a Schwarzschild horizon and asks how to compare it with a second one.",
-    "scope": "Identifying two labels is a convention. Additional physics would have to specify how boundary states relate.",
+    "file": "worked-examples/kerr-interior",
+    "source": "worked-examples/kerr-interior.tex",
+    "kind": "Worked example",
+    "intro": "How can three different interiors give the same exterior mass and spin?",
+    "scope": "The construction permits unusual matter inside the hole. It fixes the exterior geometry by keeping all changes inside the horizons.",
     "math": [
       [
-        "Circular clock",
-        "\\Theta(s)=e^{2\\pi i s/D}",
-        "A history lasting D passes once around a circle. Its two limiting labels agree."
-      ],
-      [
-        "Interior separation",
-        "L=c\\sqrt{\\frac{r_s}{r}-1}\\,|\\Delta t|",
-        "Inside Schwarzschild, the coordinate t is spatial. This separation can diverge as the radius tends to zero."
+        "Key relation",
+        "r_\\pm=M\\pm\\sqrt{M^2-a^2}",
+        "The horizon radii bound the region in which this example changes the interior while preserving the Kerr exterior."
       ]
     ],
     "tags": [
-      "Singularities",
-      "Time",
-      "Cosmology"
+      "Worked example"
     ],
-    "citations": [
-      "arrow"
-    ],
+    "citations": [],
     "findings": [
       [
         "Question",
-        "Could the Big Bang, a final crunch and local collapses share a time label?"
+        "How can three different interiors give the same exterior mass and spin?"
       ],
       [
         "Takeaway",
-        "A circular clock can assign the same label to both ends of a history. Distinct tidal fields and causal pasts can still distinguish those limits."
+        "The horizon radii bound the region in which this example changes the interior while preserving the Kerr exterior."
       ]
-    ]
+    ],
+    "code": "worked-examples/plot_kerr.py"
   },
   {
-    "id": "6",
-    "title": "A Common Temporal Phase for Localized Gravitational Collapse",
-    "label": "Collapse phase",
-    "short": "Phase",
-    "group": 2,
+    "id": "13",
+    "title": "Which black hole interiors remain possible?",
+    "label": "Allowed interiors",
+    "short": "Allowed interiors",
+    "group": 1,
     "pos": [
-      0.4,
-      0.81,
-      0.28
+      0.44,
+      0.13,
+      -0.15
     ],
-    "file": "papers/collapse-phase/collapse-phase",
-    "source": "papers/collapse-phase/collapse-phase.tex",
-    "kind": "Exact dust model",
-    "intro": "Different regions can collapse at different proper times. The stricter test is whether the same phase still advances for an observer moving between them.",
-    "scope": "The model assumes spherical dust patches in a closed universe. The funnel drawing illustrates a common label. The trapping calculation alone does not establish separate event horizons.",
+    "file": "experiments/interior-admissibility/report",
+    "source": "experiments/interior-admissibility/report.tex",
+    "kind": "Research report",
+    "intro": "Which interior changes survive horizon, exterior and matter constraints?",
+    "scope": "The rotating and spherical models obey different matter assumptions. The separate calculations have no shared population likelihood.",
     "math": [
       [
-        "Shell lifetime",
-        "T(\\chi)=2\\pi A(\\chi)",
-        "A smaller value of A shortens a comoving shell’s lifetime."
-      ],
-      [
-        "Exact clock test",
-        "\\frac{A'(\\chi)}{A(\\chi)}H_*(\\chi)<1",
-        "H* is the maximum in the slope test, taken over regular phases. The strict inequality keeps the phase gradient timelike."
+        "Key relation",
+        "m(s)=s^3[1+k(1-s^2)],\\quad m(1)=1",
+        "A continuous family of spherical dust profiles has the same total mass and Schwarzschild exterior. Matter constraints restrict changes in the rotating model."
       ]
     ],
     "tags": [
-      "Collapse",
-      "Dust",
-      "Time"
+      "Research report"
     ],
-    "citations": [
-      "5",
-      "ltb",
-      "clock"
-    ],
+    "citations": [],
     "findings": [
       [
         "Question",
-        "Can regions with different lifetimes share a clock that every observer sees advance?"
+        "Which interior changes survive horizon, exterior and matter constraints?"
       ],
       [
         "Takeaway",
-        "The dust development angle works when the lifetime profile passes a slope test. A steep but regular profile gives a counterexample even before neighboring shells cross."
+        "A continuous family of spherical dust profiles has the same total mass and Schwarzschild exterior. Matter constraints restrict changes in the rotating model."
       ]
     ],
-    "code": "papers/collapse-phase/funnels.py"
-  },
-  {
-    "id": "7",
-    "title": "One Connected Future Boundary for Localized Dust Collapse",
-    "label": "Connected boundary",
-    "short": "Boundary",
-    "group": 2,
-    "pos": [
-      0.46,
-      0.56,
-      0.38
-    ],
-    "file": "papers/collapse-phase/future-boundary",
-    "source": "papers/collapse-phase/future-boundary.tex",
-    "kind": "Proposed proof",
-    "intro": "Each endpoint is described by the events that could have sent it a signal. The argument follows the light cones through the transition between an early collapse and its surroundings.",
-    "scope": "The proof is a draft for this model. The distance comparison uses homogeneous lines of sight and cannot measure future topology.",
-    "math": [
-      [
-        "Endpoint map",
-        "S^3\\longrightarrow\\widehat{\\partial}M,\\quad x\\mapsto P_x",
-        "The proposed homeomorphism assigns each spatial label the chronological past of its comoving history."
-      ],
-      [
-        "Remaining reach",
-        "d_{S^3}(x(\\eta),x_*)\\leq 2(2\\pi-\\eta)",
-        "Late in collapse the remaining angular distance that light can travel shrinks to zero."
-      ]
-    ],
-    "tags": [
-      "Causal boundary",
-      "Pantheon+",
-      "Dust"
-    ],
-    "citations": [
-      "6",
-      "harris",
-      "pantheon"
-    ],
-    "findings": [
-      [
-        "Question",
-        "Can distinct endings belong to one connected boundary?"
-      ],
-      [
-        "Takeaway",
-        "The draft argues that the terminal causal pasts in the closed dust model form a three-sphere. A supernova fit disfavors the homogeneous dust background, while two modified futures give identical distances."
-      ]
-    ],
-    "code": "experiments/boundary-distances/fit.py"
-  },
-  {
-    "id": "8",
-    "title": "Does One Future Boundary Survive Rotation and Accelerated Expansion?",
-    "label": "Rotating boundary",
-    "short": "Rotation",
-    "group": 2,
-    "pos": [
-      0.84,
-      0.53,
-      -0.14
-    ],
-    "file": "papers/collapse-phase/rotating-boundary",
-    "source": "papers/collapse-phase/rotating-boundary.tex",
-    "kind": "Research draft",
-    "intro": "A rotating hole and an expanding universe put two different futures in the same solution. The argument tracks infalling paths, escaping paths and observers who remain between the horizons.",
-    "scope": "The calculation covers one stationary exterior with a pre-existing hole. It does not settle the case of several holes formed by collapse.",
-    "math": [
-      [
-        "Proposed topology",
-        "\\widehat{\\partial} M\\cong\\mathbb R^3\\vee\\mathbb R^3",
-        "Two copies of three-dimensional space meet at their origins. Removing the joining point disconnects them."
-      ],
-      [
-        "Horizon equation",
-        "(r^2+a^2)(1-\\lambda r^2)-2r=0",
-        "In units of mass one, the three positive simple roots locate the horizons in the parameter range studied."
-      ]
-    ],
-    "tags": [
-      "Kerr",
-      "Causal boundary",
-      "Cosmology"
-    ],
-    "citations": [
-      "7",
-      "harris",
-      "klein",
-      "stability"
-    ],
-    "findings": [
-      [
-        "Question",
-        "Does a connected future require every observer to reach a singularity?"
-      ],
-      [
-        "Takeaway",
-        "For a specified Kerr–de Sitter domain, the draft proposes that two families of endpoints join at one exterior past. The expanding side reaches a regular infinity. The zero-spin comparison has the same proposed topology."
-      ]
-    ]
+    "code": "experiments/interior-admissibility/sweep.py"
   },
   {
     "id": "9",
@@ -453,6 +334,327 @@ const papers = [
     "code": "papers/boundary-multipoles/checks.py"
   },
   {
+    "id": "6",
+    "title": "A Common Temporal Phase for Localized Gravitational Collapse",
+    "label": "Collapse phase",
+    "short": "Phase",
+    "group": 2,
+    "pos": [
+      0.4,
+      0.81,
+      0.28
+    ],
+    "file": "papers/collapse-phase/collapse-phase",
+    "source": "papers/collapse-phase/collapse-phase.tex",
+    "kind": "Exact dust model",
+    "intro": "Different regions can collapse at different proper times. The stricter test is whether the same phase still advances for an observer moving between them.",
+    "scope": "The model assumes spherical dust patches in a closed universe. The funnel drawing illustrates a common label. The trapping calculation alone does not establish separate event horizons.",
+    "math": [
+      [
+        "Shell lifetime",
+        "T(\\chi)=2\\pi A(\\chi)",
+        "A smaller value of A shortens a comoving shell’s lifetime."
+      ],
+      [
+        "Exact clock test",
+        "\\frac{A'(\\chi)}{A(\\chi)}H_*(\\chi)<1",
+        "H* is the maximum in the slope test, taken over regular phases. The strict inequality keeps the phase gradient timelike."
+      ]
+    ],
+    "tags": [
+      "Collapse",
+      "Dust",
+      "Time"
+    ],
+    "citations": [
+      "5",
+      "ltb",
+      "clock"
+    ],
+    "findings": [
+      [
+        "Question",
+        "Can regions with different lifetimes share a clock that every observer sees advance?"
+      ],
+      [
+        "Takeaway",
+        "The dust development angle works when the lifetime profile passes a slope test. A steep but regular profile gives a counterexample even before neighboring shells cross."
+      ]
+    ],
+    "code": "papers/collapse-phase/funnels.py"
+  },
+  {
+    "id": "12",
+    "title": "Two Collapses, One Future Boundary",
+    "label": "Two collapses",
+    "short": "Two collapses",
+    "group": 2,
+    "pos": [
+      0.31,
+      0.55,
+      -0.08
+    ],
+    "file": "worked-examples/two-collapses",
+    "source": "worked-examples/two-collapses.tex",
+    "kind": "Worked example",
+    "intro": "How can two dust cores end a billion years apart on one connected future boundary?",
+    "scope": "The model uses two dust cores in a closed universe. Separate black hole event horizons remain unestablished. Connectedness uses the boundary framework of Paper 07.",
+    "math": [
+      [
+        "Key relation",
+        "T_i=2\\pi A_i",
+        "Different local timescales give different lifetimes. Both cores approach the same terminal phase and retain distinct causal pasts."
+      ]
+    ],
+    "tags": [
+      "Worked example"
+    ],
+    "citations": [
+      "6",
+      "7"
+    ],
+    "findings": [
+      [
+        "Question",
+        "How can two dust cores end a billion years apart on one connected future boundary?"
+      ],
+      [
+        "Takeaway",
+        "Different local timescales give different lifetimes. Both cores approach the same terminal phase and retain distinct causal pasts."
+      ]
+    ],
+    "code": "worked-examples/plot_two_collapses.py"
+  },
+  {
+    "id": "14",
+    "title": "How early can a local collapse end?",
+    "label": "Collapse timing",
+    "short": "Collapse timing",
+    "group": 2,
+    "pos": [
+      0.23,
+      0.83,
+      0.03
+    ],
+    "file": "experiments/boundary-observables/clock-note",
+    "source": "experiments/boundary-observables/clock-note.tex",
+    "kind": "Research note",
+    "intro": "Does a connected future force local collapses to end nearly together?",
+    "scope": "The small-ball lifetime bound requires simultaneous-bang dust and an everywhere increasing development angle. The boundary extension and packing results are proposed arguments for review.",
+    "math": [
+      [
+        "Key relation",
+        "0\\leq\\log\\frac{A_0}{A_c}<\\frac{9}{4\\pi}\\sin^3\\chi_b\\quad(\\tan\\chi_b\\leq1/5)",
+        "For small patches the shared dust clock limits the lifetime gap. The note also argues that a connected future can survive failure of that clock condition."
+      ]
+    ],
+    "tags": [
+      "Research note"
+    ],
+    "citations": [
+      "6",
+      "7"
+    ],
+    "findings": [
+      [
+        "Question",
+        "Does a connected future force local collapses to end nearly together?"
+      ],
+      [
+        "Takeaway",
+        "For small patches the shared dust clock limits the lifetime gap. The note also argues that a connected future can survive failure of that clock condition."
+      ]
+    ],
+    "code": "experiments/boundary-observables/clock.py"
+  },
+  {
+    "id": "5",
+    "title": "A Common Temporal Boundary for Cosmological and Black Hole Singularities",
+    "label": "Common time",
+    "short": "Time",
+    "group": 3,
+    "pos": [
+      0.69,
+      0.84,
+      -0.12
+    ],
+    "file": "papers/common-temporal-boundary/common-temporal-boundary",
+    "source": "papers/common-temporal-boundary/common-temporal-boundary.tex",
+    "kind": "Conjecture",
+    "intro": "This note introduces the broader conjecture that motivates the collapse papers. It starts with a clock inside a Schwarzschild horizon and asks how to compare it with a second one.",
+    "scope": "Identifying two labels is a convention. Additional physics would have to specify how boundary states relate.",
+    "math": [
+      [
+        "Circular clock",
+        "\\Theta(s)=e^{2\\pi i s/D}",
+        "A history lasting D passes once around a circle. Its two limiting labels agree."
+      ],
+      [
+        "Interior separation",
+        "L=c\\sqrt{\\frac{r_s}{r}-1}\\,|\\Delta t|",
+        "Inside Schwarzschild, the coordinate t is spatial. This separation can diverge as the radius tends to zero."
+      ]
+    ],
+    "tags": [
+      "Singularities",
+      "Time",
+      "Cosmology"
+    ],
+    "citations": [
+      "arrow"
+    ],
+    "findings": [
+      [
+        "Question",
+        "Could the Big Bang, a final crunch and local collapses share a time label?"
+      ],
+      [
+        "Takeaway",
+        "A circular clock can assign the same label to both ends of a history. Distinct tidal fields and causal pasts can still distinguish those limits."
+      ]
+    ]
+  },
+  {
+    "id": "7",
+    "title": "One Connected Future Boundary for Localized Dust Collapse",
+    "label": "Connected boundary",
+    "short": "Boundary",
+    "group": 3,
+    "pos": [
+      0.46,
+      0.56,
+      0.38
+    ],
+    "file": "papers/collapse-phase/future-boundary",
+    "source": "papers/collapse-phase/future-boundary.tex",
+    "kind": "Proposed proof",
+    "intro": "Each endpoint is described by the events that could have sent it a signal. The argument follows the light cones through the transition between an early collapse and its surroundings.",
+    "scope": "The proof is a draft for this model. The distance comparison uses homogeneous lines of sight and cannot measure future topology.",
+    "math": [
+      [
+        "Endpoint map",
+        "S^3\\longrightarrow\\widehat{\\partial}M,\\quad x\\mapsto P_x",
+        "The proposed homeomorphism assigns each spatial label the chronological past of its comoving history."
+      ],
+      [
+        "Remaining reach",
+        "d_{S^3}(x(\\eta),x_*)\\leq 2(2\\pi-\\eta)",
+        "Late in collapse the remaining angular distance that light can travel shrinks to zero."
+      ]
+    ],
+    "tags": [
+      "Causal boundary",
+      "Pantheon+",
+      "Dust"
+    ],
+    "citations": [
+      "6",
+      "harris",
+      "pantheon"
+    ],
+    "findings": [
+      [
+        "Question",
+        "Can distinct endings belong to one connected boundary?"
+      ],
+      [
+        "Takeaway",
+        "The draft argues that the terminal causal pasts in the closed dust model form a three-sphere. A supernova fit disfavors the homogeneous dust background, while two modified futures give identical distances."
+      ]
+    ],
+    "code": "experiments/boundary-distances/fit.py"
+  },
+  {
+    "id": "15",
+    "title": "When is a connected future automatic?",
+    "label": "Connected futures",
+    "short": "Connected futures",
+    "group": 3,
+    "pos": [
+      0.64,
+      0.64,
+      -0.2
+    ],
+    "file": "experiments/boundary-observables/connected",
+    "source": "experiments/boundary-observables/connected.tex",
+    "kind": "Research note",
+    "intro": "Which global assumptions force the future boundary to be connected?",
+    "scope": "The proposed result assumes a connected globally hyperbolic spacetime with compact Cauchy surfaces and a Hausdorff entire future chronological completion. These assumptions require checking in each model.",
+    "math": [
+      [
+        "Key relation",
+        "\\mathcal B=\\widehat{\\mathcal M}\\setminus\\mathcal M",
+        "Under the stated assumptions, the note argues that the future boundary is nonempty, compact and connected. It leaves the number of endpoints open."
+      ]
+    ],
+    "tags": [
+      "Research note"
+    ],
+    "citations": [
+      "7"
+    ],
+    "findings": [
+      [
+        "Question",
+        "Which global assumptions force the future boundary to be connected?"
+      ],
+      [
+        "Takeaway",
+        "Under the stated assumptions, the note argues that the future boundary is nonempty, compact and connected. It leaves the number of endpoints open."
+      ]
+    ]
+  },
+  {
+    "id": "8",
+    "title": "Does One Future Boundary Survive Rotation and Accelerated Expansion?",
+    "label": "Rotating boundary",
+    "short": "Rotation",
+    "group": 3,
+    "pos": [
+      0.84,
+      0.53,
+      -0.14
+    ],
+    "file": "papers/collapse-phase/rotating-boundary",
+    "source": "papers/collapse-phase/rotating-boundary.tex",
+    "kind": "Research draft",
+    "intro": "A rotating hole and an expanding universe put two different futures in the same solution. The argument tracks infalling paths, escaping paths and observers who remain between the horizons.",
+    "scope": "The calculation covers one stationary exterior with a pre-existing hole. It does not settle the case of several holes formed by collapse.",
+    "math": [
+      [
+        "Proposed topology",
+        "\\widehat{\\partial} M\\cong\\mathbb R^3\\vee\\mathbb R^3",
+        "Two copies of three-dimensional space meet at their origins. Removing the joining point disconnects them."
+      ],
+      [
+        "Horizon equation",
+        "(r^2+a^2)(1-\\lambda r^2)-2r=0",
+        "In units of mass one, the three positive simple roots locate the horizons in the parameter range studied."
+      ]
+    ],
+    "tags": [
+      "Kerr",
+      "Causal boundary",
+      "Cosmology"
+    ],
+    "citations": [
+      "7",
+      "harris",
+      "klein",
+      "stability"
+    ],
+    "findings": [
+      [
+        "Question",
+        "Does a connected future require every observer to reach a singularity?"
+      ],
+      [
+        "Takeaway",
+        "For a specified Kerr–de Sitter domain, the draft proposes that two families of endpoints join at one exterior past. The expanding side reaches a regular infinity. The zero-spin comparison has the same proposed topology."
+      ]
+    ]
+  },
+  {
     "id": "10",
     "title": "White Holes and the Big Bang: From Time-Reversed Collapse to a Daughter-Universe Conjecture",
     "label": "White holes",
@@ -500,213 +702,11 @@ const papers = [
     ]
   },
   {
-    "id": "11",
-    "title": "Three Different Interiors, One Kerr Exterior",
-    "label": "Kerr interiors",
-    "short": "Kerr interiors",
-    "group": 1,
-    "pos": [
-      0.67,
-      0.12,
-      0.18
-    ],
-    "file": "worked-examples/kerr-interior",
-    "source": "worked-examples/kerr-interior.tex",
-    "kind": "Worked example",
-    "intro": "How can three different interiors give the same exterior mass and spin?",
-    "scope": "The construction permits unusual matter inside the hole. It fixes the exterior geometry by keeping all changes inside the horizons.",
-    "math": [
-      [
-        "Key relation",
-        "r_\\pm=M\\pm\\sqrt{M^2-a^2}",
-        "The horizon radii bound the region in which this example changes the interior while preserving the Kerr exterior."
-      ]
-    ],
-    "tags": [
-      "Worked example"
-    ],
-    "citations": [],
-    "findings": [
-      [
-        "Question",
-        "How can three different interiors give the same exterior mass and spin?"
-      ],
-      [
-        "Takeaway",
-        "The horizon radii bound the region in which this example changes the interior while preserving the Kerr exterior."
-      ]
-    ],
-    "code": "worked-examples/plot_kerr.py"
-  },
-  {
-    "id": "12",
-    "title": "Two Collapses, One Future Boundary",
-    "label": "Two collapses",
-    "short": "Two collapses",
-    "group": 2,
-    "pos": [
-      0.31,
-      0.55,
-      -0.08
-    ],
-    "file": "worked-examples/two-collapses",
-    "source": "worked-examples/two-collapses.tex",
-    "kind": "Worked example",
-    "intro": "How can two dust cores end a billion years apart on one connected future boundary?",
-    "scope": "The model uses two dust cores in a closed universe. Separate black hole event horizons remain unestablished. Connectedness uses the boundary framework of Paper 07.",
-    "math": [
-      [
-        "Key relation",
-        "T_i=2\\pi A_i",
-        "Different local timescales give different lifetimes. Both cores approach the same terminal phase and retain distinct causal pasts."
-      ]
-    ],
-    "tags": [
-      "Worked example"
-    ],
-    "citations": [
-      "6",
-      "7"
-    ],
-    "findings": [
-      [
-        "Question",
-        "How can two dust cores end a billion years apart on one connected future boundary?"
-      ],
-      [
-        "Takeaway",
-        "Different local timescales give different lifetimes. Both cores approach the same terminal phase and retain distinct causal pasts."
-      ]
-    ],
-    "code": "worked-examples/plot_two_collapses.py"
-  },
-  {
-    "id": "13",
-    "title": "Which black hole interiors remain possible?",
-    "label": "Allowed interiors",
-    "short": "Allowed interiors",
-    "group": 1,
-    "pos": [
-      0.44,
-      0.13,
-      -0.15
-    ],
-    "file": "experiments/interior-admissibility/report",
-    "source": "experiments/interior-admissibility/report.tex",
-    "kind": "Research report",
-    "intro": "Which interior changes survive horizon, exterior and matter constraints?",
-    "scope": "The rotating and spherical models obey different matter assumptions. The separate calculations have no shared population likelihood.",
-    "math": [
-      [
-        "Key relation",
-        "m(s)=s^3[1+k(1-s^2)],\\quad m(1)=1",
-        "A continuous family of spherical dust profiles has the same total mass and Schwarzschild exterior. Matter constraints restrict changes in the rotating model."
-      ]
-    ],
-    "tags": [
-      "Research report"
-    ],
-    "citations": [],
-    "findings": [
-      [
-        "Question",
-        "Which interior changes survive horizon, exterior and matter constraints?"
-      ],
-      [
-        "Takeaway",
-        "A continuous family of spherical dust profiles has the same total mass and Schwarzschild exterior. Matter constraints restrict changes in the rotating model."
-      ]
-    ],
-    "code": "experiments/interior-admissibility/sweep.py"
-  },
-  {
-    "id": "14",
-    "title": "How early can a local collapse end?",
-    "label": "Collapse timing",
-    "short": "Collapse timing",
-    "group": 2,
-    "pos": [
-      0.23,
-      0.83,
-      0.03
-    ],
-    "file": "experiments/boundary-observables/clock-note",
-    "source": "experiments/boundary-observables/clock-note.tex",
-    "kind": "Research note",
-    "intro": "Does a connected future force local collapses to end nearly together?",
-    "scope": "The small-ball lifetime bound requires simultaneous-bang dust and an everywhere increasing development angle. The boundary extension and packing results are proposed arguments for review.",
-    "math": [
-      [
-        "Key relation",
-        "0\\leq\\log\\frac{A_0}{A_c}<\\frac{9}{4\\pi}\\sin^3\\chi_b\\quad(\\tan\\chi_b\\leq1/5)",
-        "For small patches the shared dust clock limits the lifetime gap. The note also argues that a connected future can survive failure of that clock condition."
-      ]
-    ],
-    "tags": [
-      "Research note"
-    ],
-    "citations": [
-      "6",
-      "7"
-    ],
-    "findings": [
-      [
-        "Question",
-        "Does a connected future force local collapses to end nearly together?"
-      ],
-      [
-        "Takeaway",
-        "For small patches the shared dust clock limits the lifetime gap. The note also argues that a connected future can survive failure of that clock condition."
-      ]
-    ],
-    "code": "experiments/boundary-observables/clock.py"
-  },
-  {
-    "id": "15",
-    "title": "When is a connected future automatic?",
-    "label": "Connected futures",
-    "short": "Connected futures",
-    "group": 2,
-    "pos": [
-      0.64,
-      0.64,
-      -0.2
-    ],
-    "file": "experiments/boundary-observables/connected",
-    "source": "experiments/boundary-observables/connected.tex",
-    "kind": "Research note",
-    "intro": "Which global assumptions force the future boundary to be connected?",
-    "scope": "The proposed result assumes a connected globally hyperbolic spacetime with compact Cauchy surfaces and a Hausdorff entire future chronological completion. These assumptions require checking in each model.",
-    "math": [
-      [
-        "Key relation",
-        "\\mathcal B=\\widehat{\\mathcal M}\\setminus\\mathcal M",
-        "Under the stated assumptions, the note argues that the future boundary is nonempty, compact and connected. It leaves the number of endpoints open."
-      ]
-    ],
-    "tags": [
-      "Research note"
-    ],
-    "citations": [
-      "7"
-    ],
-    "findings": [
-      [
-        "Question",
-        "Which global assumptions force the future boundary to be connected?"
-      ],
-      [
-        "Takeaway",
-        "Under the stated assumptions, the note argues that the future boundary is nonempty, compact and connected. It leaves the number of endpoints open."
-      ]
-    ]
-  },
-  {
     "id": "16",
     "title": "The 100 Meter Dash Problem",
     "label": "100 meter dash",
     "short": "Race analogy",
-    "group": 3,
+    "group": 4,
     "pos": [
       0.86,
       0.72,
@@ -756,5 +756,102 @@ const papers = [
       ]
     ],
     "code": "worked-examples/plot_synchronized_dash.py"
+  },
+  {
+    "id": "17",
+    "title": "Different Distances, One Finish Time",
+    "label": "Matched motion",
+    "short": "Motion",
+    "pos": [
+      0.68,
+      0.46,
+      0.17
+    ],
+    "file": "worked-examples/synchronized-motion",
+    "kind": "Conservation and kinematics",
+    "intro": "One runner covers 110 meters while another covers 100. What would make them stay level at every fraction of the race?",
+    "scope": "The lanes share a normalized force law. Equal initial progress and forward normalized energies are imposed. A fixed total energy alone leaves the split between runners undetermined.",
+    "math": [
+      [
+        "Energy difference",
+        "D=\\varepsilon_A-\\varepsilon_B=0",
+        "Each normalized energy is conserved. Equal values select the synchronized solution."
+      ],
+      [
+        "Progress rate",
+        "\\dot s=\\sqrt{\\frac{2(\\varepsilon-W(s))}{\\gamma(s)}}",
+        "On the forward branch, equal energies above the potential barrier give the same progress law."
+      ]
+    ],
+    "tags": [
+      "Synchronization",
+      "Conservation",
+      "Geometry"
+    ],
+    "citations": [
+      "16"
+    ],
+    "findings": [
+      [
+        "Geometry",
+        "The two runners move at different physical speeds because the lanes have different lengths."
+      ],
+      [
+        "Dynamics",
+        "A conserved difference preserves an initial match. It does not correct an arbitrary mismatch."
+      ]
+    ],
+    "group": 4,
+    "source": "worked-examples/synchronized-motion.tex"
+  },
+  {
+    "id": "18",
+    "title": "Learning a Common Clock",
+    "label": "Learning a clock",
+    "short": "ML clock",
+    "pos": [
+      0.86,
+      0.34,
+      -0.05
+    ],
+    "file": "worked-examples/learning-a-common-clock",
+    "kind": "Machine learning on simulated routes",
+    "intro": "Can we predict who will finish together without knowing route lengths or controlling speeds? The study moves from two runners to twelve simulated road networks.",
+    "scope": "The model learns from edge crossings on familiar roads. A shared reservoir couples the travelers. Matching arrival times leaves room for different progress along the way.",
+    "math": [
+      [
+        "Common clock",
+        "A(t)=\\int_0^t a(u)\\,du",
+        "The shared rate factor determines how quickly exposure accumulates."
+      ],
+      [
+        "Route requirement",
+        "D_i=\\int_0^{L_i}\\frac{dx}{f_i(x)}",
+        "With a positive common rate factor and sufficient resource, equal exposure requirements give equal finish times."
+      ]
+    ],
+    "tags": [
+      "Synchronization",
+      "Machine learning",
+      "Graphs",
+      "Conservation"
+    ],
+    "citations": [
+      "16",
+      "17"
+    ],
+    "code": "experiments/hidden-road-synchronization/bridge.py",
+    "findings": [
+      [
+        "Learning the motion",
+        "Sparse regression recovers a progress law from 40 simulated pairs. Mean relative finish-time error is 0.096% on 80 new configurations."
+      ],
+      [
+        "Choosing a partner",
+        "Matching estimated exposure gives 445 close finishes in 1,152 queries. Matching fuel demand gives 32, and random pairing gives 10."
+      ]
+    ],
+    "group": 4,
+    "source": "worked-examples/learning-a-common-clock.tex"
   }
 ];
