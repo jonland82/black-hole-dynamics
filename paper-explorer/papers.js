@@ -700,5 +700,61 @@ const papers = [
         "Under the stated assumptions, the note argues that the future boundary is nonempty, compact and connected. It leaves the number of endpoints open."
       ]
     ]
+  },
+  {
+    "id": "16",
+    "title": "The 100 Meter Dash Problem",
+    "label": "100 meter dash",
+    "short": "Race analogy",
+    "group": 3,
+    "pos": [
+      0.86,
+      0.72,
+      0.2
+    ],
+    "file": "worked-examples/100-meter-dash-problem",
+    "source": "worked-examples/100-meter-dash-problem.tex",
+    "kind": "Worked example",
+    "intro": "What does a shared finish surface establish, and can lane geometry make different runners finish together?",
+    "scope": "The race is an analogy with prescribed constant physical speeds. Its finishes are regular events. The synchronization extension tunes physical lane lengths to the chosen speeds; it does not establish a synchronization mechanism for black hole collapse.",
+    "math": [
+      [
+        "Independent motion",
+        "\\frac{dx_i}{dt}=\\frac{L}{T_i},\\qquad x_i(0)=0",
+        "Independent runners can reach the same finish surface at different times. A shared final progress label does not change their elapsed times."
+      ],
+      [
+        "Choose lane geometry",
+        "d\\ell^2=a(u)^2dx^2+b^2du^2,\\qquad a(u)=\\frac{v(u)T_*}{L}",
+        "The scale factor changes the physical lane length while keeping the finish coordinate fixed."
+      ],
+      [
+        "Common physical finish time",
+        "\\frac{dx}{dt}=\\frac{v(u)}{a(u)}=\\frac{L}{T_*},\\qquad t_{\\mathrm{finish}}=T_*",
+        "With the lane lengths chosen to compensate for the prescribed speeds, every runner finishes at the same original clock time."
+      ]
+    ],
+    "tags": [
+      "Race analogy",
+      "Connected boundary",
+      "Synchronization",
+      "Spatial geometry"
+    ],
+    "citations": [
+      "6",
+      "7",
+      "12"
+    ],
+    "findings": [
+      [
+        "Question",
+        "Can a connected finish surface or common phase imply more than membership in a geometric structure?"
+      ],
+      [
+        "Takeaway",
+        "A shared surface alone gives no additional coupling. Changing physical lane lengths can synchronize fixed-speed runners. A comparable claim for collapse needs physical equations that determine geometry and motion together."
+      ]
+    ],
+    "code": "worked-examples/plot_synchronized_dash.py"
   }
 ];
