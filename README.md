@@ -102,7 +102,7 @@ Two dust cores collapse a billion years apart. Trace two flashes to one observer
 
 ## Separate research thread
 
-[Stretching, Cancellation, and Entropy in the Weakly Kicked Rotor](papers/rotor-entropy/rotor-entropy.pdf) studies stretching cancellation and metric entropy in the standard map. It is an independent dynamical systems project, separate from the black-hole sequence. [LaTeX](papers/rotor-entropy/rotor-entropy.tex).
+[Stretching, Cancellation, and Entropy in the Weakly Kicked Rotor](papers/rotor-entropy/rotor-entropy.pdf) studies stretching cancellation and metric entropy in the standard map. It is an independent dynamical systems paper, separate from the black-hole collection and its reading order. Keep it in the repository for reference; do not display it on the landing site. [LaTeX](papers/rotor-entropy/rotor-entropy.tex).
 
 ## Experiments
 
