@@ -1,0 +1,412 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,fancyhdr,graphicx,xcolor}
+\usepackage[hidelinks,pdftitle={Learning a Common Clock},pdfauthor={Jonathan R. Landers}]{hyperref}
+\graphicspath{{worked-examples/}}
+\definecolor{ink}{HTML}{172E48}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Black Hole Dynamics}
+\fancyhead[R]{\small Learning a common clock}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Learning a Common Clock\par}
+\smallskip
+{\large Synchronization from the 100-meter dash to hidden road networks\par}
+\medskip
+Jonathan R. Landers
+\end{center}
+
+\textbf{Abstract.} Can we predict which travelers will finish together without
+knowing the lengths of their routes or controlling their speeds? We study
+two synthetic systems with a single conserved resource inventory. In a
+two-lane model, sparse regression recovers the local progress law from
+noisy observations. On twelve road networks, we estimate how much
+exposure to a shared reservoir each route requires. Of 1,152 held-out
+queries, matching by estimated exposure yields 445 arrivals within 1\%
+of one another, compared with 32 by fuel demand and 10 by random pairing.
+Conservation constrains which journeys can finish. The local dynamics
+determine which finish together.
+
+{\setlength{\fboxsep}{8pt}%
+\fcolorbox{ink}{ink!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\color{ink}%
+\textbf{Conditional synchronization principle.}
+Two systems can travel different distances at different speeds and finish
+together if their dynamics share a common clock, both journeys require
+the same advance of that clock, and the available resource sustains
+motion through the finish.}}}
+
+\section*{1. The two runners}
+In \emph{The 100 Meter Dash Problem} [1], A runs 100 meters in 10 seconds
+and B in 11. Labeling both finishes as 100\% leaves a one-second gap on
+the stopwatch. Extend A's lane to 110 meters at the same speed and both
+finish in 11 seconds. A change in physical distance has accomplished
+something that relabeling the finish could not.
+
+\emph{Different Distances, One Finish Time} [2] asks when the equations
+of motion preserve that agreement. For independent lanes of scales
+$\ell_i$ with a common normalized metric $\gamma$ and potential $W$,
+the normalized energies obey
+\[
+ \varepsilon_i=\tfrac12\gamma(s_i)\dot s_i^2+W(s_i),\qquad
+ D_E=\varepsilon_A-\varepsilon_B=\text{constant}.
+\]
+With $D_E=0$, equal starts and forward motion above the potential
+barrier, both runners obey the same first-order equation for progress
+$s_i$. They stay level at every fraction of the race.
+
+Here we change the physical question. Can a \emph{shared inventory}
+support a similar result when the paths themselves are hidden? The
+travelers now interact through a reservoir. We distinguish agreement
+at every fraction of a journey from agreement at the finish alone.
+
+\textbf{Two learning tasks.} The first is system identification. Can a
+model trained on pairs forecast finish times for larger groups? The
+second is partner selection. Given historical crossing measurements,
+can we rank possible companions before departure? We evaluate the first
+by prediction error and the second by the fraction of close finishes.
+Neither model adjusts a traveler's motion during evaluation.
+
+\newpage
+\section*{2. Learning the motion on two lanes}
+Let $C_i$ be a system's capacity and $b_i$ its occupied amount. Define
+$s_i=b_i/C_i$, $w_i=C_i/\sum_j C_j$, and let $R$ be free resource divided
+by total capacity. Each vacant site takes up resource at rate $kR$.
+In dimensionless simulation units,
+\[
+ \dot b_i=kR(C_i-b_i),\qquad \dot R=-\sum_i w_i\dot s_i,\qquad
+ \boxed{H=R+\sum_i w_i s_i=\text{constant}.}
+\]
+The number of vacant sites grows in proportion to capacity at fixed
+$s_i$. Dividing by $C_i$ therefore eliminates system size. For equal $k$,
+\[
+ \dot s_i=kR(1-s_i),\qquad
+ s_A(t)-s_B(t)=[s_A(0)-s_B(0)]\exp\!\left(-k\int_0^t R(u)\,du\right).
+\]
+Equal starts stay equal. An initial lead shrinks but generally survives
+to a finite finish. To represent the dash, set $x_i=\ell_i s_i/0.9$
+with $\ell_A=110$ m and $\ell_B=100$ m. Both finish at $s_i=0.9$.
+This assumed distance map gives unequal physical speeds. The uptake
+law continues past the finish and contains no target time.
+
+\textbf{Regression target.} Write $z_i=(R,s_i,\bar s_{-i})$, where
+$\bar s_{-i}$ averages the other systems' progress. Following sparse
+identification of nonlinear dynamics [3], use one coefficient vector
+for every traveler and a fixed library
+\[
+ \dot s_i=\phi(z_i)^\top\beta,\qquad
+ \phi=(1,R,s_i,Rs_i,\bar s_{-i},R\bar s_{-i},R^2,s_i^2)^\top .
+\]
+The mean makes the input dimension independent of group size. With
+only synchronized training runs, the columns for $s_i$ and $\bar s_{-i}$
+would coincide in clean data. Varying initial progress helps distinguish a
+local response from dependence on the other runner.
+
+\textbf{Integral features.} For a noisy observed state $\tilde z_i$ and
+window $[u,v]$, construct one row and one scalar target,
+\[
+ X_{j,:}=\int_u^v\phi(\tilde z_i(t))^\top dt,\qquad
+ y_j=\tilde s_i(v)-\tilde s_i(u).
+\]
+We use trapezoidal quadrature. This avoids dividing observation noise
+by a small time step, though measurement error remains on both sides.
+
+\textbf{Algorithm 1. Sequential thresholded least squares.}
+Initialize $S_0=\{1,\ldots,8\}$. For $h=0,\ldots,10$ solve
+\[
+ \hat\beta^{(h)}=\arg\min_{\beta:\,\beta_{S_h^c}=0}
+ \|y-X\beta\|_2^2,\quad
+ S_{h+1}=\{j\in S_h:|\hat\beta^{(h)}_j|\ge 0.02\}.
+\]
+Return the tenth refit. The cutoff applies to unstandardized columns
+in the stated units. Removed terms cannot reenter. The inventory
+balance is supplied separately and holds for any fitted coefficients.
+
+\newpage
+\section*{3. Training and testing the lane model}
+\textbf{Training.} We simulate 40 independent pairs with $k=1$.
+Capacities are uniform on $[0.2,2]$, initial occupations on $[0,0.4]$
+and initial reservoir levels on $[1.2,2]$. At each of 81 times from
+0 to 4 spaced by 0.05, we add independent Gaussian noise with standard
+deviation 0.002 to $R,s_1,s_2$. Windows of width 0.5 start every
+0.25 time units. Pooling both runners yields $40\times2\times15=1,200$
+rows, with dependence from shared states and overlapping windows.
+
+The library, threshold and iteration count are fixed. We use no
+validation split or test-driven hyperparameter search. The fitted law is
+\[
+ \boxed{\dot s_i=0.998817\,R-0.998752\,Rs_i.}
+\]
+The two retained terms match the simulator. Recovery here depends on
+including the true terms in the library and observing the reservoir.
+
+\textbf{Testing.} We freeze the coefficients and generate 80 new
+configurations. Each group in Table 1 contains 20 draws. Matched starts
+use $s_i(0)=0$ and varied starts use independent uniforms on $[0,0.3]$.
+The capacity distribution stays fixed. The test range $R(0)\in[1.05,3]$
+extends beyond training on both sides. Eight-system tests also change
+the number of interacting systems. We supply exact initial conditions
+and weights, then integrate without further observations.
+
+For configuration $j$ with $n_j$ travelers, let $T_{ji}$ be the first
+upward crossing of 0.9 in a noiseless reference run. The learned model
+predicts $\widehat T_{ji}$ by the same event rule. All runs cross by
+time 30. The baseline extrapolates the true initial speed unchanged,
+\[
+ \widehat T_i^{\,0}=\frac{0.9-s_i(0)}{R(0)(1-s_i(0))},\qquad
+ E_j=\frac{100}{n_j}\sum_i\left|\frac{\widehat T_{ji}}{T_{ji}}-1\right|.
+\]
+\begin{center}
+{\small\textbf{Table 1.} Mean and sample standard deviation of $E_j$ in percent.}\par
+\begin{tabular}{@{}rllr@{}}
+\toprule
+Travelers & Starts & Learned law & Constant rate\\
+\midrule
+2 & Matched & $0.0968\pm0.0016$ & $73.78\pm4.52$\\
+2 & Varied  & $0.0957\pm0.0013$ & $69.78\pm3.97$\\
+8 & Matched & $0.0962\pm0.0015$ & $75.75\pm4.35$\\
+8 & Varied  & $0.0956\pm0.0012$ & $71.23\pm4.23$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Averaging configurations equally gives 0.096\% versus 72.64\%.
+The baseline ignores saturation and depletion. This comparison measures
+the cost of that approximation. It cannot establish superiority over
+other nonlinear estimators. Dispersion is conditional on one trained
+model and excludes variation from refitting on new training draws.
+
+\textbf{Numerical protocol.} Both lane models use adaptive RK45 with
+relative and absolute tolerances $10^{-8}$ and $10^{-10}$, and maximum
+step 0.2. We locate first crossings with solver events. The training
+trajectories include observations after the threshold, so the fitted
+law describes uptake on both sides of the finish.
+
+\newpage
+\section*{4. From a common rate to a route criterion}
+Consider a traveler moving forward from $0$ to $L_i$ according to
+$\dot x_i=a(t)f_i(x_i)$, with positive, piecewise continuous rates and
+finite traversal integrals. All travelers depart at $t=0$. The shared
+factor $a$ may itself depend on their joint state. Define
+\[
+ A(t)=\int_0^t a(u)\,du,\qquad
+ D_i(q)=\int_0^{qL_i}\frac{dx}{f_i(x)},\quad 0\le q\le1.
+\]
+At fractional distance $q$, separation of variables gives
+$A(t_i(q))=D_i(q)$. Since $A$ is strictly increasing while motion
+continues, any two travelers who finish satisfy
+\[
+ \boxed{T_1=T_2\quad\Longleftrightarrow\quad D_1(1)=D_2(1).}
+\]
+Staying level throughout requires equality of the functions $D_i(q)$
+for \emph{every} $q$. The common clock $A$ accumulates exposure.
+It is distinct from the conserved inventory $H$.
+
+\textbf{A road model without a flow allocator.}
+On edge $e$, let $L_e$ denote hidden length, $\kappa_e$ resource cost
+per meter, and $g_e$ local uptake rate. Each vehicle starts with $b_i=0$
+and has uptake capacity $M=800$. The free inventory $F$ starts at 900.
+Until arrival, in simulation units,
+\[
+ \dot b_i=g_e\frac{F}{900}\left(1-\frac{b_i}{M}\right),\qquad
+ \dot x_i=\frac{\dot b_i}{\kappa_e},\qquad
+ \dot F=-\sum_i\dot b_i,\qquad H=F+\sum_i b_i.
+\]
+At arrival uptake stops. No traveler receives a fuel share or a speed
+command. The common factor is $a=F/900$. Each edge consumes
+$c_e=\kappa_e L_e$. Integrating across successive edges yields
+\[
+ D_i(1)=\sum_{e\text{ along }i}\frac{M}{g_e}
+ \log\!\left(\frac{M-b_{\rm in}}{M-b_{\rm out}}\right),
+ \qquad b_{\rm out}=b_{\rm in}+c_e .
+\]
+The amounts here are cumulative along the route. If all gains are
+identical, the logarithms telescope and total fuel determines exposure.
+Varying gains make the location of each expenditure matter.
+
+Every route costs at most 750 units, below $M$. If the combined cost
+is below $H$, free inventory stays positive and both finish in finite
+time. At exact equality the reservoir approaches zero asymptotically,
+since its depletion rate is proportional to $F$. A smaller inventory
+precludes joint completion. This is the role of conservation in the
+experiment.
+
+\textbf{A held-out example.} On the sixth network, routes 72 and 153
+span 405.03 and 247.40 distance units. Their costs are 299.31 and
+256.24. Their true clock requirements are much closer, 360.86 and
+361.09. The learned rule paired them before departure. In the simulator
+they arrived at 585.92 and 586.50, a relative gap of 0.099\%. We chose
+this example after scoring for its large distance difference among
+pairs finishing within 0.1\%.
+
+\newpage
+\section*{5. Estimating route requirements from crossings}
+\textbf{Split and information available.} Each graph has a source, four
+layers of four nodes each, and a destination. All consecutive layers
+are fully connected, giving 56 directed edges and 256 five-edge routes.
+We draw $L_e,\kappa_e,g_e$ independently and uniformly on $[20,100]$,
+$[0.3,1.5]$ and $[0.6,1.4]$. On each of twelve draws we randomly
+partition the routes into 160 training and 96 test routes, then fit a
+separate model. Every edge appears in training. Test routes are new
+sequences of familiar edges on the same graph.
+
+The graph experiment uses the saturation law as a modeling assumption.
+It estimates fresh edge parameters, without transferring the numerical
+coefficients of Section 3. The learner knows the ordered edge identities,
+$M$ and the measurement convention for $A$. Training supplies 800
+crossings per graph. For crossing $j$ we observe
+\[
+ \tilde c_j=c_{e(j)}(1+\epsilon_j),\qquad
+ \tilde a_j=\Delta A_j(1+\eta_j),\qquad
+ \epsilon_j,\eta_j\overset{\rm iid}{\sim}\mathcal N(0,\sigma^2).
+\]
+We generate clean clock increments analytically from Section 4 and
+corrupt them independently of costs. This observation model assumes
+access to integrated reservoir readings. Topology alone is insufficient.
+
+\textbf{Algorithm 2. Fit once per graph, then score unseen routes.}
+\begin{enumerate}
+\item Within each training journey, accumulate noisy costs in order.
+Let $\tilde b_j$ denote the sum before crossing $j$. Compute
+\[
+ z_j=M\log\frac{M-\tilde b_j}{M-\tilde b_j-\tilde c_j}.
+\]
+\item Group crossings by edge, $J_e=\{j:e(j)=e\}$. Fit a constant
+cost by least squares and a gain by regression through the origin,
+\[
+ \hat c_e=\frac{\sum_{j\in J_e}\tilde c_j}{|J_e|},\qquad
+ \hat g_e=\arg\min_g\sum_{j\in J_e}(z_j-g\tilde a_j)^2
+ =\frac{\sum_{j\in J_e}\tilde a_j z_j}{\sum_{j\in J_e}\tilde a_j^2}.
+\]
+\item For a test route $r$, accumulate $\hat c_e$ from zero and use the
+logarithmic sum in Section 4 with $\hat g_e$ to compute $\hat D_r$.
+Given eligible partners $\mathcal P(r)$ sharing no edge with $r$, select
+\[
+ \hat p(r)=\arg\min_{p\in\mathcal P(r)}|\hat D_r-\hat D_p|.
+\]
+\end{enumerate}
+Ties go to the first candidate in test order. Selection uses no test
+crossing measurements, arrival labels or true feasibility checks.
+Only the product $\kappa_e L_e$ is identifiable from cost observations.
+
+\textbf{Independent evaluation.} We integrate the original equations
+with DOP853, restarting at edge boundaries with relative and absolute
+tolerances $10^{-10}$ and $10^{-11}$. We reuse one integration for
+reciprocal nominations within a method. The 5,708 integrations cover
+both inventory settings. The maximum relative drift in $H$ was below
+$1.3\times10^{-15}$.
+
+\newpage
+\section*{6. Evaluating synchronization in physical time}
+The primary comparison uses $\sigma=0.01$ and initial inventory 900.
+For each test route, compare the learned clock rule with a uniformly
+random eligible partner and the nearest estimated total fuel
+$\hat C_r=\sum_{e\in r}\hat c_e$. All three see the same candidate set.
+Fuel matching uses the same cost estimates but ignores clock readings.
+
+We score the chosen pair with the true simulator after selection.
+Infeasible pairs count as misses. For feasible pairs, numerical
+integration in physical time gives a hit when
+\[
+ \frac{|T_r-T_{\hat p(r)}|}{\max(T_r,T_{\hat p(r)})}\le 0.01.
+\]
+Each query contributes once, including reciprocal choices. The random
+baseline uses one draw per query. Table 2 reports the sample standard
+deviation of network hit rates in percentage points (pp).
+\begin{center}
+{\small\textbf{Table 2.} Physical-time hits across twelve networks of 96 queries each.}\par
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Partner selection & Hits out of 1,152 & Rate & SD (pp)\\
+\midrule
+Uniform random & 10 & 0.87\% & 0.87\\
+Closest estimated fuel & 32 & 2.78\% & 1.56\\
+Closest estimated exposure & 445 & 38.63\% & 8.09\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\centering\includegraphics[width=.93\linewidth]{common-clock-figure.pdf}\par}
+{\small\textbf{Figure 1.} Left, two lanes with unit gains and five equal
+distance segments costing $(40,30,15,10,5)$ and the reverse. At 40 units
+each, A has covered 20\% and B has covered 66.7\%. Both finish at
+$t=121.15$. Right, clock matching leads on every network.\par}
+
+\textbf{Paired uncertainty.} The gain over fuel matching averages
+35.85 pp and ranges from 23.96 to 50.00 pp across networks. We resample
+twelve networks with replacement 20,000 times, keeping all methods
+and queries within each draw together. The 2.5th and 97.5th percentiles
+of the mean paired gain are 32.03 and 39.84 pp. This approximate interval
+describes variation under the simulated network generator. Twelve
+networks give limited information about its tails.
+
+\newpage
+\section*{7. Sensitivity, computational cost and limits}
+\textbf{Noise and ranking.} A small error in a route score can change
+its closest partner. To isolate this effect, we repeat the fit with
+three noise levels on the same splits. Table 3 reports the mean of
+$100|\hat D_r/D_r-1|$ and the fraction of queries with a feasible
+partner within 1\% in \emph{true exposure}, relative to the larger
+exposure. The oracle chooses the nearest partner using exact $D$.
+\begin{center}
+{\small\textbf{Table 3.} Exposure diagnostics. Only Table 2 scores physical arrival times.}\par
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Noise & Score error & Fuel hits & Clock hits & Oracle hits\\
+\midrule
+0\% & $<10^{-10}$\% & 3.73\% & 52.78\% & 52.78\%\\
+1\% & 0.122\% & 3.47\% & 52.00\% & 52.78\%\\
+5\% & 0.630\% & 4.86\% & 39.32\% & 52.78\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exact equality transfers from exposure to time, but a relative tolerance
+need not transfer. Since $dt/dA=900/F$, late differences in exposure
+can grow into larger time gaps as the reservoir empties. For $T_1\le T_2$,
+monotonicity of $F$ gives the explicit bound
+\[
+ \frac{900}{F(T_1)}(D_2-D_1)\le T_2-T_1
+ \le\frac{900}{F(T_2)}(D_2-D_1).
+\] Counting
+each feasible unordered clock nomination once gives 31.07\% physical
+hits among 856 pairs. Doubling initial inventory for these same pairs
+raises the rate to 39.14\%.
+
+\textbf{Cost.} For $m$ training crossings and $E$ edges, streaming the
+edge sums takes $O(m+E)$ time and $O(E)$ working space. Scoring $Q$
+routes of length $h$ takes $O(Qh)$ time. The implementation forms a
+dense incidence product for eligibility in $O(Q^2E)$ time and scans a
+$Q\times Q$ score difference matrix, using $O(QE+Q^2)$ space. This
+excludes route enumeration and numerical evaluation. Enumerating all
+paths can grow exponentially with graph depth.
+
+\textbf{Scope.} In the lane controls, changing the two rates to 0.8
+and 1.2 preserved the inventory but produced 42.67\% mean finish spread.
+Externally maintaining the reservoir with identical rates gave zero
+spread. Conservation alone is neither necessary nor sufficient here.
+The clock criterion relies on separable dynamics. Noisy regressors can
+bias the gain fit, and the logarithm requires cumulative costs below
+capacity. We test neither unseen edges nor a change of physical law.
+
+\textbf{Conclusion.} In these simulations, a conserved inventory and
+a learned rate law answer complementary questions. The inventory tells
+us whether both journeys can finish. The rate law tells us how much
+common exposure each requires. Matching that quantity improves the
+chance of a close finish, while predicting agreement at every split
+requires learning the entire exposure profile.
+
+{\small\raggedright\textbf{Reproduction.} In \texttt{experiments/}, run
+\texttt{autonomous-aggregate/run.py} (learning seed 5678).
+In \texttt{hidden-road-synchronization/}, run \texttt{bridge.py}
+(seeds 1000--1011), \texttt{bridge\_controls.py}, \texttt{paper\_stats.py}
+(bootstrap seed 31415) and \texttt{plot\_bridge.py}. The saved lane
+run used Python 3.13.5, NumPy 2.1.3 and SciPy 1.15.3.\par}
+
+{\footnotesize
+\textbf{References.} J.~R. Landers, [1] \emph{The 100 Meter Dash Problem}
+and [2] \emph{Different Distances, One Finish Time}, companion papers.
+[3] S.~L. Brunton, J.~L. Proctor and J.~N. Kutz, \href{https://doi.org/10.1073/pnas.1517384113}{\emph{Discovering
+governing equations from data by sparse identification of nonlinear
+dynamical systems}}, PNAS 113, 3932--3937 (2016).\par}
+\end{document}

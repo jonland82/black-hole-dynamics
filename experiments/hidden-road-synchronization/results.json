@@ -1,0 +1,3887 @@
+{
+  "settings": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "train_energies": [
+      1.5,
+      2.5,
+      4.0,
+      6.0
+    ],
+    "test_interpolation_energies": [
+      1.8,
+      3.2,
+      5.0
+    ],
+    "test_extrapolation_energies": [
+      0.99,
+      8.0
+    ],
+    "timing_noise_fraction": 0.01,
+    "synchronization_tolerance": 0.03,
+    "scipy": "1.15.3",
+    "numpy": "2.1.3",
+    "python": "3.13.5"
+  },
+  "summary": {
+    "interpolation": {
+      "topology_edge_means": {
+        "mean_relative_mae": 0.21890551053034835,
+        "min_relative_mae": 0.21381090585181972,
+        "max_relative_mae": 0.22509574966186183
+      },
+      "speed_only": {
+        "mean_relative_mae": 0.0251750902264978,
+        "min_relative_mae": 0.020084885094693364,
+        "max_relative_mae": 0.03137571555406223
+      },
+      "data_driven_energy_basis": {
+        "mean_relative_mae": 0.0008385630848375985,
+        "min_relative_mae": 0.0005942528669955575,
+        "max_relative_mae": 0.0009798796558421019
+      },
+      "conservative_hidden_geometry": {
+        "mean_relative_mae": 0.000706384339576625,
+        "min_relative_mae": 0.0005796063984044347,
+        "max_relative_mae": 0.0008997383443909951
+      }
+    },
+    "extrapolation": {
+      "topology_edge_means": {
+        "mean_relative_mae": 0.6077034542413151,
+        "min_relative_mae": 0.5947642966371024,
+        "max_relative_mae": 0.6256508093546137
+      },
+      "speed_only": {
+        "mean_relative_mae": 0.07714806584501989,
+        "min_relative_mae": 0.06274123272767863,
+        "max_relative_mae": 0.09877989464060459
+      },
+      "data_driven_energy_basis": {
+        "mean_relative_mae": 0.009948585628248073,
+        "min_relative_mae": 0.006431340219617642,
+        "max_relative_mae": 0.015577868554929037
+      },
+      "conservative_hidden_geometry": {
+        "mean_relative_mae": 0.0022378362564654513,
+        "min_relative_mae": 0.0016421683373226287,
+        "max_relative_mae": 0.0029069155219737454
+      }
+    }
+  },
+  "trials": [
+    {
+      "seed": 0,
+      "true_potential_shape_power": 2,
+      "timing_noise": 0.01,
+      "edge_count": 56,
+      "train_routes": 160,
+      "test_routes": 96,
+      "hidden_length_relative_mae": 0.0022876678983015336,
+      "hidden_barrier_mae": 0.018272653698350842,
+      "interpolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 25.858902964163363,
+          "relative_mae": 0.2214164467162386
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.9590619975079315,
+          "relative_mae": 0.027729500912971956
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.09540965022598072,
+          "relative_mae": 0.0007938007359522991
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.09059269234277664,
+          "relative_mae": 0.0007553133273147299
+        }
+      },
+      "extrapolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 85.63113615836524,
+          "relative_mae": 0.6161277967248721
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 16.54634481567692,
+          "relative_mae": 0.08803388065216432
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.75952846948011,
+          "relative_mae": 0.012157234903288988
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.605543106779218,
+          "relative_mae": 0.0029069155219737454
+        }
+      },
+      "synchronization": {
+        "pair_count": 1980,
+        "true_sync_fraction": 0.09393939393939393,
+        "same_energy_always_sync_precision": 0.09393939393939393,
+        "models": {
+          "topology_edge_means": {
+            "precision": 0.8842105263157894,
+            "recall": 0.9032258064516129,
+            "gap_mae": 0.006704002376970299
+          },
+          "speed_only": {
+            "precision": 0.8288770053475936,
+            "recall": 0.8333333333333334,
+            "gap_mae": 0.009279444555863601
+          },
+          "data_driven_energy_basis": {
+            "precision": 0.9888268156424581,
+            "recall": 0.9516129032258065,
+            "gap_mae": 0.0011457923026761579
+          },
+          "conservative_hidden_geometry": {
+            "precision": 0.994475138121547,
+            "recall": 0.967741935483871,
+            "gap_mae": 0.000788839544746987
+          }
+        }
+      },
+      "one_energy_calibration": [
+        {
+          "energy": 0.99,
+          "relative_gap": 0.07667213039103947
+        },
+        {
+          "energy": 1.8,
+          "relative_gap": 0.01890496792031443
+        },
+        {
+          "energy": 3.2,
+          "relative_gap": 1.522252374754038e-16
+        },
+        {
+          "energy": 8.0,
+          "relative_gap": 0.01167199707670078
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "true_potential_shape_power": 2,
+      "timing_noise": 0.01,
+      "edge_count": 56,
+      "train_routes": 160,
+      "test_routes": 96,
+      "hidden_length_relative_mae": 0.0025291017628895174,
+      "hidden_barrier_mae": 0.01574316943032802,
+      "interpolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 27.721657611333743,
+          "relative_mae": 0.222238659365628
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 3.285420306791686,
+          "relative_mae": 0.02848505921961436
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.12452191220112417,
+          "relative_mae": 0.0009536138371008637
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.08801663300241448,
+          "relative_mae": 0.000715730735774088
+        }
+      },
+      "extrapolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 91.78375352170855,
+          "relative_mae": 0.6172232002687442
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 18.021398291276405,
+          "relative_mae": 0.08854775999931576
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.8956589872068474,
+          "relative_mae": 0.011762648121551122
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.4371356369487676,
+          "relative_mae": 0.002056665331521868
+        }
+      },
+      "synchronization": {
+        "pair_count": 1972,
+        "true_sync_fraction": 0.10091277890466531,
+        "same_energy_always_sync_precision": 0.10091277890466531,
+        "models": {
+          "topology_edge_means": {
+            "precision": 0.8939393939393939,
+            "recall": 0.8894472361809045,
+            "gap_mae": 0.006824029559646089
+          },
+          "speed_only": {
+            "precision": 0.8431372549019608,
+            "recall": 0.864321608040201,
+            "gap_mae": 0.009368291983924535
+          },
+          "data_driven_energy_basis": {
+            "precision": 0.98989898989899,
+            "recall": 0.9849246231155779,
+            "gap_mae": 0.0013764139740768764
+          },
+          "conservative_hidden_geometry": {
+            "precision": 0.9949494949494949,
+            "recall": 0.9899497487437185,
+            "gap_mae": 0.0009428348483681046
+          }
+        }
+      },
+      "one_energy_calibration": [
+        {
+          "energy": 0.99,
+          "relative_gap": 0.014970435866701574
+        },
+        {
+          "energy": 1.8,
+          "relative_gap": 0.0051301895092755925
+        },
+        {
+          "energy": 3.2,
+          "relative_gap": 1.8484160083455298e-16
+        },
+        {
+          "energy": 8.0,
+          "relative_gap": 0.0036492940329420774
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "true_potential_shape_power": 2,
+      "timing_noise": 0.01,
+      "edge_count": 56,
+      "train_routes": 160,
+      "test_routes": 96,
+      "hidden_length_relative_mae": 0.0030023604729322345,
+      "hidden_barrier_mae": 0.022501380711386892,
+      "interpolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 28.698349207790457,
+          "relative_mae": 0.21667698098079038
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.8529047683014315,
+          "relative_mae": 0.022995622063132794
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.12812623420604372,
+          "relative_mae": 0.0009165258332069547
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.10175412337941081,
+          "relative_mae": 0.0007353797485095542
+        }
+      },
+      "extrapolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 92.52774086220758,
+          "relative_mae": 0.6015751044127303
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 14.71824132586457,
+          "relative_mae": 0.07000316197560907
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.265197724219464,
+          "relative_mae": 0.008917174907400576
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.40812873175033043,
+          "relative_mae": 0.0018416830241785812
+        }
+      },
+      "synchronization": {
+        "pair_count": 1980,
+        "true_sync_fraction": 0.11161616161616161,
+        "same_energy_always_sync_precision": 0.11161616161616161,
+        "models": {
+          "topology_edge_means": {
+            "precision": 0.937799043062201,
+            "recall": 0.8868778280542986,
+            "gap_mae": 0.005775481082598697
+          },
+          "speed_only": {
+            "precision": 0.8955223880597015,
+            "recall": 0.8144796380090498,
+            "gap_mae": 0.007988902421128333
+          },
+          "data_driven_energy_basis": {
+            "precision": 0.9819819819819819,
+            "recall": 0.9864253393665159,
+            "gap_mae": 0.0011032130924004957
+          },
+          "conservative_hidden_geometry": {
+            "precision": 0.9865470852017937,
+            "recall": 0.995475113122172,
+            "gap_mae": 0.0007893027612187778
+          }
+        }
+      },
+      "one_energy_calibration": [
+        {
+          "energy": 0.99,
+          "relative_gap": 0.02041969938488839
+        },
+        {
+          "energy": 1.8,
+          "relative_gap": 0.012467355160570891
+        },
+        {
+          "energy": 3.2,
+          "relative_gap": 0.0
+        },
+        {
+          "energy": 8.0,
+          "relative_gap": 0.008924619829774792
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "true_potential_shape_power": 2,
+      "timing_noise": 0.01,
+      "edge_count": 56,
+      "train_routes": 160,
+      "test_routes": 96,
+      "hidden_length_relative_mae": 0.0021040988279246203,
+      "hidden_barrier_mae": 0.015262319338181162,
+      "interpolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 27.392043506096897,
+          "relative_mae": 0.21999215785012077
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 3.0638884003578872,
+          "relative_mae": 0.026204022040571002
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.10511411256679908,
+          "relative_mae": 0.0007974152317568298
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.08340754419847116,
+          "relative_mae": 0.0006390814497493578
+        }
+      },
+      "extrapolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 89.44449428435591,
+          "relative_mae": 0.6097967210818523
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 16.07595406833657,
+          "relative_mae": 0.0789698598027999
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.060899539108521,
+          "relative_mae": 0.008024377414719711
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.3708080224621331,
+          "relative_mae": 0.001646019240351889
+        }
+      },
+      "synchronization": {
+        "pair_count": 1986,
+        "true_sync_fraction": 0.07200402819738168,
+        "same_energy_always_sync_precision": 0.07200402819738168,
+        "models": {
+          "topology_edge_means": {
+            "precision": 0.9253731343283582,
+            "recall": 0.8671328671328671,
+            "gap_mae": 0.006801182478517901
+          },
+          "speed_only": {
+            "precision": 0.8636363636363636,
+            "recall": 0.7972027972027972,
+            "gap_mae": 0.009261669081008506
+          },
+          "data_driven_energy_basis": {
+            "precision": 0.9929078014184397,
+            "recall": 0.9790209790209791,
+            "gap_mae": 0.0010520019775079879
+          },
+          "conservative_hidden_geometry": {
+            "precision": 0.9929078014184397,
+            "recall": 0.9790209790209791,
+            "gap_mae": 0.0007623340681761312
+          }
+        }
+      },
+      "one_energy_calibration": [
+        {
+          "energy": 0.99,
+          "relative_gap": 0.06839608741824035
+        },
+        {
+          "energy": 1.8,
+          "relative_gap": 0.015676903153371155
+        },
+        {
+          "energy": 3.2,
+          "relative_gap": 0.0
+        },
+        {
+          "energy": 8.0,
+          "relative_gap": 0.009658198845670178
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "true_potential_shape_power": 2,
+      "timing_noise": 0.01,
+      "edge_count": 56,
+      "train_routes": 160,
+      "test_routes": 96,
+      "hidden_length_relative_mae": 0.0025732277200986565,
+      "hidden_barrier_mae": 0.020269605295591273,
+      "interpolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 30.584110101929028,
+          "relative_mae": 0.21608865409371963
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.989470726462049,
+          "relative_mae": 0.022404548017074092
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.14370192470710513,
+          "relative_mae": 0.0009383593768149887
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.1113820622785264,
+          "relative_mae": 0.0007745279424482111
+        }
+      },
+      "extrapolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 98.58740384421655,
+          "relative_mae": 0.5998916867992978
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 15.513992026061219,
+          "relative_mae": 0.0679010898212265
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.557995060922777,
+          "relative_mae": 0.008925347389927098
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.6246780825332664,
+          "relative_mae": 0.0024564898560179246
+        }
+      },
+      "synchronization": {
+        "pair_count": 1983,
+        "true_sync_fraction": 0.0902672718103883,
+        "same_energy_always_sync_precision": 0.0902672718103883,
+        "models": {
+          "topology_edge_means": {
+            "precision": 0.8494623655913979,
+            "recall": 0.88268156424581,
+            "gap_mae": 0.0062701725380934605
+          },
+          "speed_only": {
+            "precision": 0.8201058201058201,
+            "recall": 0.8659217877094972,
+            "gap_mae": 0.0086045159780154
+          },
+          "data_driven_energy_basis": {
+            "precision": 0.9943502824858758,
+            "recall": 0.9832402234636871,
+            "gap_mae": 0.0012791051359994324
+          },
+          "conservative_hidden_geometry": {
+            "precision": 0.9943820224719101,
+            "recall": 0.9888268156424581,
+            "gap_mae": 0.0008421960097224269
+          }
+        }
+      },
+      "one_energy_calibration": [
+        {
+          "energy": 0.99,
+          "relative_gap": 0.0015323455747029938
+        },
+        {
+          "energy": 1.8,
+          "relative_gap": 0.00035135237540443994
+        },
+        {
+          "energy": 3.2,
+          "relative_gap": 2.2959243782776713e-16
+        },
+        {
+          "energy": 8.0,
+          "relative_gap": 0.0002150262851517737
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "true_potential_shape_power": 2,
+      "timing_noise": 0.01,
+      "edge_count": 56,
+      "train_routes": 160,
+      "test_routes": 96,
+      "hidden_length_relative_mae": 0.002466235562096234,
+      "hidden_barrier_mae": 0.01908499799420249,
+      "interpolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 28.289559032110017,
+          "relative_mae": 0.21863322533856447
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.950702978253974,
+          "relative_mae": 0.02481584905742272
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.1125112090397016,
+          "relative_mae": 0.0008109751916609178
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.08448683855845335,
+          "relative_mae": 0.0006280356286574978
+        }
+      },
+      "extrapolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 91.3038692856599,
+          "relative_mae": 0.6057825710890142
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 14.973904692165673,
+          "relative_mae": 0.07411576503392088
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.1315516793861957,
+          "relative_mae": 0.008720298689586544
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.3610340907238596,
+          "relative_mae": 0.0016421683373226287
+        }
+      },
+      "synchronization": {
+        "pair_count": 1983,
+        "true_sync_fraction": 0.10035300050428643,
+        "same_energy_always_sync_precision": 0.10035300050428643,
+        "models": {
+          "topology_edge_means": {
+            "precision": 0.8656716417910447,
+            "recall": 0.8743718592964824,
+            "gap_mae": 0.006445177130331342
+          },
+          "speed_only": {
+            "precision": 0.8382352941176471,
+            "recall": 0.8592964824120602,
+            "gap_mae": 0.008866369849236083
+          },
+          "data_driven_energy_basis": {
+            "precision": 0.9899497487437185,
+            "recall": 0.9899497487437185,
+            "gap_mae": 0.0009399921144579554
+          },
+          "conservative_hidden_geometry": {
+            "precision": 0.9899497487437185,
+            "recall": 0.9899497487437185,
+            "gap_mae": 0.000607804968714607
+          }
+        }
+      },
+      "one_energy_calibration": [
+        {
+          "energy": 0.99,
+          "relative_gap": 0.010174685493827924
+        },
+        {
+          "energy": 1.8,
+          "relative_gap": 0.00043905175309895313
+        },
+        {
+          "energy": 3.2,
+          "relative_gap": 2.1982206429691156e-16
+        },
+        {
+          "energy": 8.0,
+          "relative_gap": 3.210870233072393e-05
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "true_potential_shape_power": 2,
+      "timing_noise": 0.01,
+      "edge_count": 56,
+      "train_routes": 160,
+      "test_routes": 96,
+      "hidden_length_relative_mae": 0.0021859116346601088,
+      "hidden_barrier_mae": 0.01743252274875961,
+      "interpolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 28.378725719348978,
+          "relative_mae": 0.2234716565796906
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 3.511730631865621,
+          "relative_mae": 0.029701902317499806
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.11349957534839425,
+          "relative_mae": 0.0008479043081905267
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.09335223740974118,
+          "relative_mae": 0.0007049657928087156
+        }
+      },
+      "extrapolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 94.97661344998329,
+          "relative_mae": 0.6212241691804692
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 19.867881892834216,
+          "relative_mae": 0.09357991145815785
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 3.8927015632661046,
+          "relative_mae": 0.014803924798124854
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.6142463522022363,
+          "relative_mae": 0.002609380845024805
+        }
+      },
+      "synchronization": {
+        "pair_count": 1983,
+        "true_sync_fraction": 0.08572869389813415,
+        "same_energy_always_sync_precision": 0.08572869389813415,
+        "models": {
+          "topology_edge_means": {
+            "precision": 0.8957055214723927,
+            "recall": 0.8588235294117647,
+            "gap_mae": 0.00681997586613101
+          },
+          "speed_only": {
+            "precision": 0.8633540372670807,
+            "recall": 0.8176470588235294,
+            "gap_mae": 0.009247578668529835
+          },
+          "data_driven_energy_basis": {
+            "precision": 0.9881656804733728,
+            "recall": 0.9823529411764705,
+            "gap_mae": 0.0009544863126057368
+          },
+          "conservative_hidden_geometry": {
+            "precision": 0.9940476190476191,
+            "recall": 0.9823529411764705,
+            "gap_mae": 0.0007635079087437452
+          }
+        }
+      },
+      "one_energy_calibration": [
+        {
+          "energy": 0.99,
+          "relative_gap": 0.13427877232057858
+        },
+        {
+          "energy": 1.8,
+          "relative_gap": 0.02382520261545237
+        },
+        {
+          "energy": 3.2,
+          "relative_gap": 2.0062239706854735e-16
+        },
+        {
+          "energy": 8.0,
+          "relative_gap": 0.01340043054813465
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "true_potential_shape_power": 2,
+      "timing_noise": 0.01,
+      "edge_count": 56,
+      "train_routes": 160,
+      "test_routes": 96,
+      "hidden_length_relative_mae": 0.0027059723339747754,
+      "hidden_barrier_mae": 0.01853008090968148,
+      "interpolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 26.708970445083033,
+          "relative_mae": 0.22509574966186183
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 3.416326177434933,
+          "relative_mae": 0.03137571555406223
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.1078416554058656,
+          "relative_mae": 0.0008593663680039664
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.08446318516087725,
+          "relative_mae": 0.0006878576912410275
+        }
+      },
+      "extrapolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 89.79474381457624,
+          "relative_mae": 0.6256508093546137
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 19.395807753527105,
+          "relative_mae": 0.09877989464060459
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 3.7910786948283586,
+          "relative_mae": 0.015577868554929037
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.6248787123359065,
+          "relative_mae": 0.0027727653549562575
+        }
+      },
+      "synchronization": {
+        "pair_count": 1984,
+        "true_sync_fraction": 0.12399193548387097,
+        "same_energy_always_sync_precision": 0.12399193548387097,
+        "models": {
+          "topology_edge_means": {
+            "precision": 0.8962655601659751,
+            "recall": 0.8780487804878049,
+            "gap_mae": 0.007427551264154308
+          },
+          "speed_only": {
+            "precision": 0.8412698412698413,
+            "recall": 0.8617886178861789,
+            "gap_mae": 0.01007219528179725
+          },
+          "data_driven_energy_basis": {
+            "precision": 0.9606299212598425,
+            "recall": 0.991869918699187,
+            "gap_mae": 0.00125323741099582
+          },
+          "conservative_hidden_geometry": {
+            "precision": 0.98,
+            "recall": 0.9959349593495935,
+            "gap_mae": 0.0008649228245342796
+          }
+        }
+      },
+      "one_energy_calibration": [
+        {
+          "energy": 0.99,
+          "relative_gap": 0.017553843679843084
+        },
+        {
+          "energy": 1.8,
+          "relative_gap": 0.002254617002312724
+        },
+        {
+          "energy": 3.2,
+          "relative_gap": 0.0
+        },
+        {
+          "energy": 8.0,
+          "relative_gap": 0.001132923114821291
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "true_potential_shape_power": 2,
+      "timing_noise": 0.01,
+      "edge_count": 56,
+      "train_routes": 160,
+      "test_routes": 96,
+      "hidden_length_relative_mae": 0.002728066641506704,
+      "hidden_barrier_mae": 0.021542469295223615,
+      "interpolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 26.48510836405151,
+          "relative_mae": 0.216164673523958
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.5708694957743523,
+          "relative_mae": 0.02243360334939965
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.10277653963693531,
+          "relative_mae": 0.0007794766137216904
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.0808348876165869,
+          "relative_mae": 0.000628138436637246
+        }
+      },
+      "extrapolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 85.3130452025827,
+          "relative_mae": 0.6001924547880593
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 13.336737656573199,
+          "relative_mae": 0.06836145085765412
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 1.9509195466026348,
+          "relative_mae": 0.008204840782617483
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.545723227938994,
+          "relative_mae": 0.002404676620840767
+        }
+      },
+      "synchronization": {
+        "pair_count": 1983,
+        "true_sync_fraction": 0.13363590519415028,
+        "same_energy_always_sync_precision": 0.13363590519415028,
+        "models": {
+          "topology_edge_means": {
+            "precision": 0.9029850746268657,
+            "recall": 0.9132075471698113,
+            "gap_mae": 0.0059715729519562175
+          },
+          "speed_only": {
+            "precision": 0.8692307692307693,
+            "recall": 0.8528301886792453,
+            "gap_mae": 0.00819740070299933
+          },
+          "data_driven_energy_basis": {
+            "precision": 0.9666666666666667,
+            "recall": 0.9849056603773585,
+            "gap_mae": 0.001127252106739683
+          },
+          "conservative_hidden_geometry": {
+            "precision": 0.9776119402985075,
+            "recall": 0.9886792452830189,
+            "gap_mae": 0.0007499389890811196
+          }
+        }
+      },
+      "one_energy_calibration": [
+        {
+          "energy": 0.99,
+          "relative_gap": 0.08748840675790373
+        },
+        {
+          "energy": 1.8,
+          "relative_gap": 0.015384724524436144
+        },
+        {
+          "energy": 3.2,
+          "relative_gap": 3.3455074379500417e-16
+        },
+        {
+          "energy": 8.0,
+          "relative_gap": 0.008543544026948234
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "true_potential_shape_power": 2,
+      "timing_noise": 0.01,
+      "edge_count": 56,
+      "train_routes": 160,
+      "test_routes": 96,
+      "hidden_length_relative_mae": 0.0021637079445170943,
+      "hidden_barrier_mae": 0.019319480176754496,
+      "interpolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 29.605374313726752,
+          "relative_mae": 0.21702554482173875
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.9994815123528893,
+          "relative_mae": 0.023289228280211554
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.08441041039592877,
+          "relative_mae": 0.0005942528669955575
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.08359614040697443,
+          "relative_mae": 0.0005796063984044347
+        }
+      },
+      "extrapolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 94.67148826477204,
+          "relative_mae": 0.6008951263478096
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 14.556196744989643,
+          "relative_mae": 0.06811713947534186
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 1.708681729583433,
+          "relative_mae": 0.006431340219617642
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.4453789568036828,
+          "relative_mae": 0.001855519718470643
+        }
+      },
+      "synchronization": {
+        "pair_count": 1982,
+        "true_sync_fraction": 0.08324924318869828,
+        "same_energy_always_sync_precision": 0.08324924318869828,
+        "models": {
+          "topology_edge_means": {
+            "precision": 0.9101796407185628,
+            "recall": 0.9212121212121213,
+            "gap_mae": 0.004411093417501225
+          },
+          "speed_only": {
+            "precision": 0.8823529411764706,
+            "recall": 0.9090909090909091,
+            "gap_mae": 0.006131349440260536
+          },
+          "data_driven_energy_basis": {
+            "precision": 0.9939393939393939,
+            "recall": 0.9939393939393939,
+            "gap_mae": 0.0007635886675115051
+          },
+          "conservative_hidden_geometry": {
+            "precision": 0.9939759036144579,
+            "recall": 1.0,
+            "gap_mae": 0.0006371125913073227
+          }
+        }
+      },
+      "one_energy_calibration": [
+        {
+          "energy": 0.99,
+          "relative_gap": 0.013106899926776877
+        },
+        {
+          "energy": 1.8,
+          "relative_gap": 0.0038042625992511865
+        },
+        {
+          "energy": 3.2,
+          "relative_gap": 1.6119151437356897e-16
+        },
+        {
+          "energy": 8.0,
+          "relative_gap": 0.002833754110066453
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "true_potential_shape_power": 2,
+      "timing_noise": 0.01,
+      "edge_count": 56,
+      "train_routes": 160,
+      "test_routes": 96,
+      "hidden_length_relative_mae": 0.0027103831714353787,
+      "hidden_barrier_mae": 0.02026987041073133,
+      "interpolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 30.079965889861114,
+          "relative_mae": 0.21625147158004907
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.9250498466489083,
+          "relative_mae": 0.022581146811320077
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.11642370332979003,
+          "relative_mae": 0.0007911869988044856
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.10639792307962942,
+          "relative_mae": 0.0007282365789836405
+        }
+      },
+      "extrapolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 96.06022628605358,
+          "relative_mae": 0.5993175142112156
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 14.33948424835414,
+          "relative_mae": 0.06662564369576525
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 1.9520213680493061,
+          "relative_mae": 0.007311160390173592
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.44226527717747616,
+          "relative_mae": 0.0018767863112297688
+        }
+      },
+      "synchronization": {
+        "pair_count": 1980,
+        "true_sync_fraction": 0.16161616161616163,
+        "same_energy_always_sync_precision": 0.16161616161616163,
+        "models": {
+          "topology_edge_means": {
+            "precision": 0.9176829268292683,
+            "recall": 0.940625,
+            "gap_mae": 0.006043528993978614
+          },
+          "speed_only": {
+            "precision": 0.8971061093247589,
+            "recall": 0.871875,
+            "gap_mae": 0.008267521139540686
+          },
+          "data_driven_energy_basis": {
+            "precision": 0.9842767295597484,
+            "recall": 0.978125,
+            "gap_mae": 0.0011493178924878414
+          },
+          "conservative_hidden_geometry": {
+            "precision": 0.984472049689441,
+            "recall": 0.990625,
+            "gap_mae": 0.0008179595125793731
+          }
+        }
+      },
+      "one_energy_calibration": [
+        {
+          "energy": 0.99,
+          "relative_gap": 0.08102496670702432
+        },
+        {
+          "energy": 1.8,
+          "relative_gap": 0.020146258866209705
+        },
+        {
+          "energy": 3.2,
+          "relative_gap": 2.1610971293064568e-16
+        },
+        {
+          "energy": 8.0,
+          "relative_gap": 0.012693562526218763
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "true_potential_shape_power": 2,
+      "timing_noise": 0.01,
+      "edge_count": 56,
+      "train_routes": 160,
+      "test_routes": 96,
+      "hidden_length_relative_mae": 0.0025692463658164738,
+      "hidden_barrier_mae": 0.019456407536968517,
+      "interpolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 23.415257637028407,
+          "relative_mae": 0.21381090585181972
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 2.0182465573888857,
+          "relative_mae": 0.020084885094693364
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.11314214047872956,
+          "relative_mae": 0.0009798796558421019
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.10486762823673147,
+          "relative_mae": 0.0008997383443909951
+        }
+      },
+      "extrapolation": {
+        "topology_edge_means": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 74.95182629502737,
+          "relative_mae": 0.5947642966371024
+        },
+        "speed_only": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 10.64470393425872,
+          "relative_mae": 0.06274123272767863
+        },
+        "data_driven_energy_basis": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 1.7057436772266847,
+          "relative_mae": 0.008546811367040224
+        },
+        "conservative_hidden_geometry": {
+          "finite_prediction_fraction": 1.0,
+          "mae": 0.5479823188805546,
+          "relative_mae": 0.002784964915696537
+        }
+      },
+      "synchronization": {
+        "pair_count": 1979,
+        "true_sync_fraction": 0.08489135927235977,
+        "same_energy_always_sync_precision": 0.08489135927235977,
+        "models": {
+          "topology_edge_means": {
+            "precision": 0.9390243902439024,
+            "recall": 0.9166666666666666,
+            "gap_mae": 0.006365883810402969
+          },
+          "speed_only": {
+            "precision": 0.8909090909090909,
+            "recall": 0.875,
+            "gap_mae": 0.008803138647225088
+          },
+          "data_driven_energy_basis": {
+            "precision": 0.9764705882352941,
+            "recall": 0.9880952380952381,
+            "gap_mae": 0.001304185918377628
+          },
+          "conservative_hidden_geometry": {
+            "precision": 0.9821428571428571,
+            "recall": 0.9821428571428571,
+            "gap_mae": 0.0010109775840800505
+          }
+        }
+      },
+      "one_energy_calibration": [
+        {
+          "energy": 0.99,
+          "relative_gap": 0.07074652242773931
+        },
+        {
+          "energy": 1.8,
+          "relative_gap": 0.01081671645573058
+        },
+        {
+          "energy": 3.2,
+          "relative_gap": 1.9407663534087084e-16
+        },
+        {
+          "energy": 8.0,
+          "relative_gap": 0.005142033079962055
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "wrong_potential_shape": [
+      {
+        "seed": 0,
+        "true_potential_shape_power": 4,
+        "timing_noise": 0.01,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.0034773362756521475,
+        "hidden_barrier_mae": 0.09872748462741368,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 24.795992716977494,
+            "relative_mae": 0.2144640304129701
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.1964042179647203,
+            "relative_mae": 0.02076938263511373
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.09403539772631622,
+            "relative_mae": 0.0007887759064712727
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.08797480835153587,
+            "relative_mae": 0.0007689980958262643
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 80.10944656733078,
+            "relative_mae": 0.597887165399756
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 12.162970694215858,
+            "relative_mae": 0.06736341664425237
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.0184346309887835,
+            "relative_mae": 0.009499528515281304
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.609507218338165,
+            "relative_mae": 0.007615601109806254
+          }
+        },
+        "synchronization": {
+          "pair_count": 1980,
+          "true_sync_fraction": 0.09191919191919191,
+          "same_energy_always_sync_precision": 0.09191919191919191,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9148936170212766,
+              "recall": 0.945054945054945,
+              "gap_mae": 0.005022935056314056
+            },
+            "speed_only": {
+              "precision": 0.8723404255319149,
+              "recall": 0.9010989010989011,
+              "gap_mae": 0.006989176533599018
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.988950276243094,
+              "recall": 0.9835164835164835,
+              "gap_mae": 0.0011410409780126557
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.988950276243094,
+              "recall": 0.9835164835164835,
+              "gap_mae": 0.000765217692883298
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.058835512689228674
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.01435865851432108
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 1.539915588986528e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.008806978087774685
+          }
+        ]
+      },
+      {
+        "seed": 1,
+        "true_potential_shape_power": 4,
+        "timing_noise": 0.01,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.003265781652308054,
+        "hidden_barrier_mae": 0.08664239697536912,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 26.543993530795355,
+            "relative_mae": 0.21513903108627205
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.4406823441819716,
+            "relative_mae": 0.021377156935141892
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.1202350063074019,
+            "relative_mae": 0.0009378127386615302
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.10127943998208844,
+            "relative_mae": 0.0008082718528230488
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 85.74687385902878,
+            "relative_mae": 0.5987852809064024
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 13.24652352286527,
+            "relative_mae": 0.06778478368998468
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.1155979528291176,
+            "relative_mae": 0.009236197723764264
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.4853377172877202,
+            "relative_mae": 0.006463599339602675
+          }
+        },
+        "synchronization": {
+          "pair_count": 1972,
+          "true_sync_fraction": 0.10294117647058823,
+          "same_energy_always_sync_precision": 0.10294117647058823,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.900497512437811,
+              "recall": 0.8916256157635468,
+              "gap_mae": 0.00520403232641999
+            },
+            "speed_only": {
+              "precision": 0.883248730964467,
+              "recall": 0.8571428571428571,
+              "gap_mae": 0.0071643849461228365
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9800995024875622,
+              "recall": 0.9704433497536946,
+              "gap_mae": 0.0013721512202181324
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9571428571428572,
+              "recall": 0.9901477832512315,
+              "gap_mae": 0.0009335969807517531
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.011680227575907455
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.003919558742324918
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 1.863107242222361e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.0027596530125966723
+          }
+        ]
+      },
+      {
+        "seed": 2,
+        "true_potential_shape_power": 4,
+        "timing_noise": 0.01,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.0036506888103287915,
+        "hidden_barrier_mae": 0.07815936858857168,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 27.670683171256965,
+            "relative_mae": 0.210900083988662
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.1192888672040198,
+            "relative_mae": 0.017212061143707012
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.12698900446430786,
+            "relative_mae": 0.0009170131843795576
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.09589896118625463,
+            "relative_mae": 0.0007197222037016495
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 87.55521986105873,
+            "relative_mae": 0.5866554907529845
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 10.854997623876466,
+            "relative_mae": 0.05331329138741617
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.778485858920315,
+            "relative_mae": 0.007446355095911281
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.158169960052641,
+            "relative_mae": 0.00483995811439608
+          }
+        },
+        "synchronization": {
+          "pair_count": 1980,
+          "true_sync_fraction": 0.11616161616161616,
+          "same_energy_always_sync_precision": 0.11616161616161616,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9724770642201835,
+              "recall": 0.9217391304347826,
+              "gap_mae": 0.004334448847519941
+            },
+            "speed_only": {
+              "precision": 0.958139534883721,
+              "recall": 0.8956521739130435,
+              "gap_mae": 0.006049411447868303
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9868995633187773,
+              "recall": 0.9826086956521739,
+              "gap_mae": 0.0011018213454850876
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.987012987012987,
+              "recall": 0.991304347826087,
+              "gap_mae": 0.000762774661675451
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.016941235920739876
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.009590779684959647
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 1.1960247776061655e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.006765735405309007
+          }
+        ]
+      },
+      {
+        "seed": 3,
+        "true_potential_shape_power": 4,
+        "timing_noise": 0.01,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.0025437647872289366,
+        "hidden_barrier_mae": 0.08990547173158293,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 26.29421699591884,
+            "relative_mae": 0.21349069964727363
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.278884812644142,
+            "relative_mae": 0.019694345142741453
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.10053749113485984,
+            "relative_mae": 0.0007796694466353786
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.10091783016074664,
+            "relative_mae": 0.0007540256521099413
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 84.0163376765986,
+            "relative_mae": 0.5930917342075147
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 11.83000597749133,
+            "relative_mae": 0.06032903759421856
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.4782965023295465,
+            "relative_mae": 0.006203206116389475
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.126411143974597,
+            "relative_mae": 0.004628155381049249
+          }
+        },
+        "synchronization": {
+          "pair_count": 1986,
+          "true_sync_fraction": 0.07150050352467271,
+          "same_energy_always_sync_precision": 0.07150050352467271,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9090909090909091,
+              "recall": 0.9154929577464789,
+              "gap_mae": 0.0052308130616350815
+            },
+            "speed_only": {
+              "precision": 0.875,
+              "recall": 0.8380281690140845,
+              "gap_mae": 0.0071302708217346475
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9928571428571429,
+              "recall": 0.9788732394366197,
+              "gap_mae": 0.001048542803506971
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9859154929577465,
+              "recall": 0.9859154929577465,
+              "gap_mae": 0.0007730009500624297
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.05292830287848846
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.011933734066627781
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 0.0
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.00729410199313319
+          }
+        ]
+      },
+      {
+        "seed": 4,
+        "true_potential_shape_power": 4,
+        "timing_noise": 0.01,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.0032981258831039895,
+        "hidden_barrier_mae": 0.0816570875956164,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 29.509350281614704,
+            "relative_mae": 0.2104938326678763
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.22346548708917,
+            "relative_mae": 0.01680293079609765
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.139369478983242,
+            "relative_mae": 0.0009228420122469667
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.12071259062023224,
+            "relative_mae": 0.0008415057253685069
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 93.34059653336546,
+            "relative_mae": 0.5854306401551853
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 11.430723879753591,
+            "relative_mae": 0.05174094533614495
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.009528881470324,
+            "relative_mae": 0.007522323408355717
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.148876141663196,
+            "relative_mae": 0.004486403588250951
+          }
+        },
+        "synchronization": {
+          "pair_count": 1983,
+          "true_sync_fraction": 0.09278870398386284,
+          "same_energy_always_sync_precision": 0.09278870398386284,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.918918918918919,
+              "recall": 0.9239130434782609,
+              "gap_mae": 0.004723736588449426
+            },
+            "speed_only": {
+              "precision": 0.8877005347593583,
+              "recall": 0.9021739130434783,
+              "gap_mae": 0.006511468808668253
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9836065573770492,
+              "recall": 0.9782608695652174,
+              "gap_mae": 0.0012737456675210388
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9945054945054945,
+              "recall": 0.9836956521739131,
+              "gap_mae": 0.0008211765930311086
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.0011499133482783881
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.00026412795501672826
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 0.0
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.00016161799146463814
+          }
+        ]
+      },
+      {
+        "seed": 5,
+        "true_potential_shape_power": 4,
+        "timing_noise": 0.01,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.002888163341983268,
+        "hidden_barrier_mae": 0.09461945066853836,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 27.232083161031365,
+            "relative_mae": 0.2124738914922496
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.195857003719886,
+            "relative_mae": 0.018648863789706926
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.1084953214728448,
+            "relative_mae": 0.0007970056735930806
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.09488866320444858,
+            "relative_mae": 0.0006868232747136017
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 86.21943380985715,
+            "relative_mae": 0.5899997172384472
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 11.031133859813048,
+            "relative_mae": 0.05654243225492597
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.6548766325916933,
+            "relative_mae": 0.0071916246882579
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.0313514816786844,
+            "relative_mae": 0.004424779543220187
+          }
+        },
+        "synchronization": {
+          "pair_count": 1983,
+          "true_sync_fraction": 0.0978315683308119,
+          "same_energy_always_sync_precision": 0.0978315683308119,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9029126213592233,
+              "recall": 0.9587628865979382,
+              "gap_mae": 0.0049043492903514015
+            },
+            "speed_only": {
+              "precision": 0.8640776699029126,
+              "recall": 0.9175257731958762,
+              "gap_mae": 0.00679525788721079
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9846938775510204,
+              "recall": 0.9948453608247423,
+              "gap_mae": 0.0009325804365204274
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9897435897435898,
+              "recall": 0.9948453608247423,
+              "gap_mae": 0.0005957334003230579
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.0074495683410014816
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.00031392168567763733
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 2.2109684970809586e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 2.7940921617427018e-05
+          }
+        ]
+      },
+      {
+        "seed": 6,
+        "true_potential_shape_power": 4,
+        "timing_noise": 0.01,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.0026103953791348816,
+        "hidden_barrier_mae": 0.09805655562166124,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 27.119828691709454,
+            "relative_mae": 0.21606161799758028
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.6077719777088935,
+            "relative_mae": 0.02228345231448018
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.1089178621513477,
+            "relative_mae": 0.0008332515013554565
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.100545678567862,
+            "relative_mae": 0.00074315404849815
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 88.35256182895557,
+            "relative_mae": 0.6018861832764036
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 14.590503250443865,
+            "relative_mae": 0.0717350926134193
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.881901977954875,
+            "relative_mae": 0.011749861043746743
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.108510256775934,
+            "relative_mae": 0.008420980383222683
+          }
+        },
+        "synchronization": {
+          "pair_count": 1983,
+          "true_sync_fraction": 0.08522440746343923,
+          "same_energy_always_sync_precision": 0.08522440746343923,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9345238095238095,
+              "recall": 0.9289940828402367,
+              "gap_mae": 0.0051910188414429174
+            },
+            "speed_only": {
+              "precision": 0.896969696969697,
+              "recall": 0.8757396449704142,
+              "gap_mae": 0.007058820339937509
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9941176470588236,
+              "recall": 1.0,
+              "gap_mae": 0.0009495433481535247
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9939759036144579,
+              "recall": 0.9763313609467456,
+              "gap_mae": 0.0007738691838928953
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.10437701028639826
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.018193954577636316
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 2.026927280087636e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.010137536035281202
+          }
+        ]
+      },
+      {
+        "seed": 7,
+        "true_potential_shape_power": 4,
+        "timing_noise": 0.01,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.003224198146264286,
+        "hidden_barrier_mae": 0.09025304697647385,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 25.48360904664977,
+            "relative_mae": 0.2172649834092526
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.5359725775099617,
+            "relative_mae": 0.02353509540538755
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.10276116118672506,
+            "relative_mae": 0.0008347488422105168
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.09192234499021391,
+            "relative_mae": 0.0007628972869211616
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 83.33460218568015,
+            "relative_mae": 0.6053331194615295
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 14.245264374553514,
+            "relative_mae": 0.07588517883493122
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.7977779544083,
+            "relative_mae": 0.012346690635995868
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.0151352824149957,
+            "relative_mae": 0.008871158950970104
+          }
+        },
+        "synchronization": {
+          "pair_count": 1984,
+          "true_sync_fraction": 0.12651209677419356,
+          "same_energy_always_sync_precision": 0.12651209677419356,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9045643153526971,
+              "recall": 0.8685258964143426,
+              "gap_mae": 0.005651001278742097
+            },
+            "speed_only": {
+              "precision": 0.8852459016393442,
+              "recall": 0.8605577689243028,
+              "gap_mae": 0.007671959434955557
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9761904761904762,
+              "recall": 0.9800796812749004,
+              "gap_mae": 0.0012436356010285617
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9841897233201581,
+              "recall": 0.9920318725099602,
+              "gap_mae": 0.0008667732077673978
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.013358856182739541
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.0017059302130043468
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 1.1865680279680356e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.0008536384407614731
+          }
+        ]
+      },
+      {
+        "seed": 8,
+        "true_potential_shape_power": 4,
+        "timing_noise": 0.01,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.0032802480625349234,
+        "hidden_barrier_mae": 0.08455437104918635,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 25.56100530970606,
+            "relative_mae": 0.2105565831618953
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.9115154035641793,
+            "relative_mae": 0.016819270635333176
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.1002817561103859,
+            "relative_mae": 0.0007692082694098178
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.08371787456475276,
+            "relative_mae": 0.0006595721861565561
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 80.80462668821788,
+            "relative_mae": 0.5856447190024151
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 9.826797138246006,
+            "relative_mae": 0.05205341956743937
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.4720442387195511,
+            "relative_mae": 0.0066103816311187695
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.961652889074637,
+            "relative_mae": 0.004271479839256951
+          }
+        },
+        "synchronization": {
+          "pair_count": 1983,
+          "true_sync_fraction": 0.1346444780635401,
+          "same_energy_always_sync_precision": 0.1346444780635401,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.8917910447761194,
+              "recall": 0.8951310861423221,
+              "gap_mae": 0.00454382654266751
+            },
+            "speed_only": {
+              "precision": 0.8656716417910447,
+              "recall": 0.8689138576779026,
+              "gap_mae": 0.006238264165683429
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9813432835820896,
+              "recall": 0.9850187265917603,
+              "gap_mae": 0.0011175073100790204
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9850746268656716,
+              "recall": 0.9887640449438202,
+              "gap_mae": 0.0007311110742627335
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.06694371667392701
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.011662690661964074
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 1.1284689028939125e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.006441311208952466
+          }
+        ]
+      },
+      {
+        "seed": 9,
+        "true_potential_shape_power": 4,
+        "timing_noise": 0.01,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.0027020144707802685,
+        "hidden_barrier_mae": 0.08746373686023512,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 28.527190784302807,
+            "relative_mae": 0.21121632514575364
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.2313762030235185,
+            "relative_mae": 0.017472075048066065
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.08305043555430291,
+            "relative_mae": 0.0005910906723150949
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.08132446887446673,
+            "relative_mae": 0.0005742474810032064
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 89.698760640235,
+            "relative_mae": 0.5861605816288259
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 10.750574381975854,
+            "relative_mae": 0.05183682646000846
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.360748940648077,
+            "relative_mae": 0.005418155296448995
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.916526696804563,
+            "relative_mae": 0.00359650234422839
+          }
+        },
+        "synchronization": {
+          "pair_count": 1982,
+          "true_sync_fraction": 0.08123107971745712,
+          "same_energy_always_sync_precision": 0.08123107971745712,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9401197604790419,
+              "recall": 0.9751552795031055,
+              "gap_mae": 0.0032965565101489443
+            },
+            "speed_only": {
+              "precision": 0.8947368421052632,
+              "recall": 0.9503105590062112,
+              "gap_mae": 0.00460290632512412
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.99375,
+              "recall": 0.9875776397515528,
+              "gap_mae": 0.0007562158452883818
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9938271604938271,
+              "recall": 1.0,
+              "gap_mae": 0.0006293432032361687
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.01020412407052
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.002920259577006636
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 3.2517581758760345e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.0021480859864080213
+          }
+        ]
+      },
+      {
+        "seed": 10,
+        "true_potential_shape_power": 4,
+        "timing_noise": 0.01,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.0029570792859627904,
+        "hidden_barrier_mae": 0.08488161271860968,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 29.024347413419264,
+            "relative_mae": 0.21058144051547326
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.173681834457969,
+            "relative_mae": 0.016903487637126197
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.11564337606284411,
+            "relative_mae": 0.000793601261323755
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.0955242404464479,
+            "relative_mae": 0.0006778999312921888
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 91.17683009547393,
+            "relative_mae": 0.584940121394917
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 10.600344670431221,
+            "relative_mae": 0.050751170240019704
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.5799334087081354,
+            "relative_mae": 0.006248780790012884
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.0969437451025206,
+            "relative_mae": 0.004401408083162324
+          }
+        },
+        "synchronization": {
+          "pair_count": 1980,
+          "true_sync_fraction": 0.15757575757575756,
+          "same_energy_always_sync_precision": 0.15757575757575756,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9339622641509434,
+              "recall": 0.9519230769230769,
+              "gap_mae": 0.00457335441500638
+            },
+            "speed_only": {
+              "precision": 0.909375,
+              "recall": 0.9326923076923077,
+              "gap_mae": 0.0062852578467373745
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.987012987012987,
+              "recall": 0.9743589743589743,
+              "gap_mae": 0.0011599738433839184
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9967532467532467,
+              "recall": 0.9839743589743589,
+              "gap_mae": 0.0008257885771824716
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.06168296091038817
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.01524475099967319
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 0.0
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.009562498845979567
+          }
+        ]
+      },
+      {
+        "seed": 11,
+        "true_potential_shape_power": 4,
+        "timing_noise": 0.01,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.003321269851049223,
+        "hidden_barrier_mae": 0.07820442337888199,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 22.689040308448952,
+            "relative_mae": 0.20876842806457369
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.5002860019655475,
+            "relative_mae": 0.015037706797404349
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.11128074225740657,
+            "relative_mae": 0.0009730408331060474
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.10793300525401743,
+            "relative_mae": 0.0009428603260025481
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 71.36291484604398,
+            "relative_mae": 0.5814835883713353
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 7.841100454711899,
+            "relative_mae": 0.04771344208384723
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.303647706714336,
+            "relative_mae": 0.0068871269257524135
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.8986191274813686,
+            "relative_mae": 0.004759761702541595
+          }
+        },
+        "synchronization": {
+          "pair_count": 1979,
+          "true_sync_fraction": 0.08438605356240525,
+          "same_energy_always_sync_precision": 0.08438605356240525,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9341317365269461,
+              "recall": 0.9341317365269461,
+              "gap_mae": 0.004817208688747494
+            },
+            "speed_only": {
+              "precision": 0.9036144578313253,
+              "recall": 0.8982035928143712,
+              "gap_mae": 0.006688821971475898
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9821428571428571,
+              "recall": 0.9880239520958084,
+              "gap_mae": 0.0012869185932320754
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9819277108433735,
+              "recall": 0.9760479041916168,
+              "gap_mae": 0.0009789638743764521
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.05358082370152908
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.008120213545059228
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 1.9561039997420118e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.0038531037669285355
+          }
+        ]
+      }
+    ],
+    "five_percent_noise": [
+      {
+        "seed": 0,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0.05,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.01065854018453558,
+        "hidden_barrier_mae": 0.08285987488455268,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 25.80283800875415,
+            "relative_mae": 0.22067074237515605
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.9318717400651355,
+            "relative_mae": 0.02720673038648201
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.496837219060939,
+            "relative_mae": 0.004041053248314298
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.45416724884326687,
+            "relative_mae": 0.0037785932003849524
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 85.63113615836524,
+            "relative_mae": 0.6152900840323573
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 16.64819851897853,
+            "relative_mae": 0.08788863910808857
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 5.1809212393319655,
+            "relative_mae": 0.024459289972469243
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 3.065479507552396,
+            "relative_mae": 0.01469634503323265
+          }
+        },
+        "synchronization": {
+          "pair_count": 1980,
+          "true_sync_fraction": 0.09393939393939393,
+          "same_energy_always_sync_precision": 0.09393939393939393,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.8858695652173914,
+              "recall": 0.8763440860215054,
+              "gap_mae": 0.006654996326862124
+            },
+            "speed_only": {
+              "precision": 0.8306878306878307,
+              "recall": 0.8440860215053764,
+              "gap_mae": 0.009190912371456536
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9226519337016574,
+              "recall": 0.8978494623655914,
+              "gap_mae": 0.005683852937572008
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9447513812154696,
+              "recall": 0.9193548387096774,
+              "gap_mae": 0.003927774112506614
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.07667213039103947
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.01890496792031443
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 1.522252374754038e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.01167199707670078
+          }
+        ]
+      },
+      {
+        "seed": 1,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0.05,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.0123910446505618,
+        "hidden_barrier_mae": 0.07652397812209157,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 27.72998231282268,
+            "relative_mae": 0.2223912278026223
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 3.289365043716595,
+            "relative_mae": 0.02858240207477288
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.5879384078265081,
+            "relative_mae": 0.004554389813321957
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.4373638549001006,
+            "relative_mae": 0.003554343320545149
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 91.78375352170855,
+            "relative_mae": 0.6173968964744755
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 18.00662145199131,
+            "relative_mae": 0.08858482801633327
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 4.939634836814701,
+            "relative_mae": 0.022406148556513985
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.849226051121683,
+            "relative_mae": 0.01279255675926124
+          }
+        },
+        "synchronization": {
+          "pair_count": 1972,
+          "true_sync_fraction": 0.10091277890466531,
+          "same_energy_always_sync_precision": 0.10091277890466531,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.895,
+              "recall": 0.8994974874371859,
+              "gap_mae": 0.007884565339260999
+            },
+            "speed_only": {
+              "precision": 0.8481675392670157,
+              "recall": 0.8140703517587939,
+              "gap_mae": 0.010448285581514729
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9282051282051282,
+              "recall": 0.9095477386934674,
+              "gap_mae": 0.006803146570018994
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9393939393939394,
+              "recall": 0.9346733668341709,
+              "gap_mae": 0.004679528224370116
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.014970435866701574
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.0051301895092755925
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 1.8484160083455298e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.0036492940329420774
+          }
+        ]
+      },
+      {
+        "seed": 2,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0.05,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.012683525710671236,
+        "hidden_barrier_mae": 0.09151328445082059,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 28.624602433534807,
+            "relative_mae": 0.21585819023940944
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.816983628811035,
+            "relative_mae": 0.02240775795527825
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.6464809720586803,
+            "relative_mae": 0.004593993660847576
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.4992043267103694,
+            "relative_mae": 0.003616309155355092
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 92.52774086220758,
+            "relative_mae": 0.600677284461421
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 14.853108676269523,
+            "relative_mae": 0.06988500424866251
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 5.0860487260523675,
+            "relative_mae": 0.022211625090999613
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.99273028559991,
+            "relative_mae": 0.00890114115637742
+          }
+        },
+        "synchronization": {
+          "pair_count": 1980,
+          "true_sync_fraction": 0.11161616161616161,
+          "same_energy_always_sync_precision": 0.11161616161616161,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9205607476635514,
+              "recall": 0.8914027149321267,
+              "gap_mae": 0.006120738742049548
+            },
+            "speed_only": {
+              "precision": 0.8957345971563981,
+              "recall": 0.8552036199095022,
+              "gap_mae": 0.008335915582428148
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9276018099547512,
+              "recall": 0.9276018099547512,
+              "gap_mae": 0.005497471344855998
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9675925925925926,
+              "recall": 0.9457013574660633,
+              "gap_mae": 0.0036493440983875807
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.02041969938488839
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.012467355160570891
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 0.0
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.008924619829774792
+          }
+        ]
+      },
+      {
+        "seed": 3,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0.05,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.010526961390324928,
+        "hidden_barrier_mae": 0.07614998889114245,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 27.442077640829122,
+            "relative_mae": 0.2206952067320142
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 3.0883482437466268,
+            "relative_mae": 0.02669944544818182
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.49044180367946427,
+            "relative_mae": 0.0037921353364360746
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.41672784075203045,
+            "relative_mae": 0.0031952940633713824
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 89.44449428435591,
+            "relative_mae": 0.6105860576735976
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 15.984328395554257,
+            "relative_mae": 0.07910931816589191
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 3.656954714522538,
+            "relative_mae": 0.016467358298192732
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.9932883368078624,
+            "relative_mae": 0.0087267499595241
+          }
+        },
+        "synchronization": {
+          "pair_count": 1986,
+          "true_sync_fraction": 0.07200402819738168,
+          "same_energy_always_sync_precision": 0.07200402819738168,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9140625,
+              "recall": 0.8181818181818182,
+              "gap_mae": 0.008753014318795568
+            },
+            "speed_only": {
+              "precision": 0.873015873015873,
+              "recall": 0.7692307692307693,
+              "gap_mae": 0.011348479723107506
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9225352112676056,
+              "recall": 0.916083916083916,
+              "gap_mae": 0.005219168194895425
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9568345323741008,
+              "recall": 0.9300699300699301,
+              "gap_mae": 0.003825184583204411
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.06839608741824035
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.015676903153371155
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 0.0
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.009658198845670178
+          }
+        ]
+      },
+      {
+        "seed": 4,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0.05,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.010718015743901339,
+        "hidden_barrier_mae": 0.08116948436593978,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 30.559974236965495,
+            "relative_mae": 0.2157974411276556
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.9887843713951043,
+            "relative_mae": 0.022342579831362633
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.687007432720143,
+            "relative_mae": 0.004513185822048678
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.5599544124896371,
+            "relative_mae": 0.003918101123554948
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 98.58740384421655,
+            "relative_mae": 0.5995710751102776
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 15.524972665281048,
+            "relative_mae": 0.06788372101936015
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 5.548829233934028,
+            "relative_mae": 0.022135363779747008
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 3.7778775304690697,
+            "relative_mae": 0.01426294111141069
+          }
+        },
+        "synchronization": {
+          "pair_count": 1983,
+          "true_sync_fraction": 0.0902672718103883,
+          "same_energy_always_sync_precision": 0.0902672718103883,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.8540540540540541,
+              "recall": 0.88268156424581,
+              "gap_mae": 0.007130735700058152
+            },
+            "speed_only": {
+              "precision": 0.8011049723756906,
+              "recall": 0.8100558659217877,
+              "gap_mae": 0.00945461543663141
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9161676646706587,
+              "recall": 0.8547486033519553,
+              "gap_mae": 0.006417922014259566
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9602272727272727,
+              "recall": 0.9441340782122905,
+              "gap_mae": 0.004082943180710301
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.0015323455747029938
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.00035135237540443994
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 2.2959243782776713e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.0002150262851517737
+          }
+        ]
+      },
+      {
+        "seed": 5,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0.05,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.011665908042928958,
+        "hidden_barrier_mae": 0.0885896113005588,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 28.358844452617102,
+            "relative_mae": 0.2194246871197788
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.984971614964774,
+            "relative_mae": 0.025308597487218407
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.5337656579465856,
+            "relative_mae": 0.003909554183385482
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.39852074984128516,
+            "relative_mae": 0.002942819409842155
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 91.3038692856599,
+            "relative_mae": 0.606649586014969
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 14.867389941942923,
+            "relative_mae": 0.07421057954498902
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 4.741936968381887,
+            "relative_mae": 0.02078879381666991
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.8249958413575331,
+            "relative_mae": 0.008049154467449809
+          }
+        },
+        "synchronization": {
+          "pair_count": 1983,
+          "true_sync_fraction": 0.10035300050428643,
+          "same_energy_always_sync_precision": 0.10035300050428643,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.8640776699029126,
+              "recall": 0.8944723618090452,
+              "gap_mae": 0.006922596803233968
+            },
+            "speed_only": {
+              "precision": 0.8292682926829268,
+              "recall": 0.8542713567839196,
+              "gap_mae": 0.009328262310778974
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9390862944162437,
+              "recall": 0.9296482412060302,
+              "gap_mae": 0.004613655250131266
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9507389162561576,
+              "recall": 0.9698492462311558,
+              "gap_mae": 0.0029942916329839756
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.010174685493827924
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.00043905175309895313
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 2.1982206429691156e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 3.210870233072393e-05
+          }
+        ]
+      },
+      {
+        "seed": 6,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0.05,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.010390297564769928,
+        "hidden_barrier_mae": 0.08279043566465752,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 28.382135869556148,
+            "relative_mae": 0.223488498931527
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 3.5074937816623244,
+            "relative_mae": 0.029601298708987582
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.542179393392619,
+            "relative_mae": 0.004129030938327251
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.459259078277343,
+            "relative_mae": 0.0034528139969847433
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 94.97661344998329,
+            "relative_mae": 0.621248895716638
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 19.883752977705253,
+            "relative_mae": 0.09356303202335665
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 5.832317426735659,
+            "relative_mae": 0.024757833538136726
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.6666755888323457,
+            "relative_mae": 0.011393329428851837
+          }
+        },
+        "synchronization": {
+          "pair_count": 1983,
+          "true_sync_fraction": 0.08572869389813415,
+          "same_energy_always_sync_precision": 0.08572869389813415,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.86875,
+              "recall": 0.8176470588235294,
+              "gap_mae": 0.0082504000162206
+            },
+            "speed_only": {
+              "precision": 0.825,
+              "recall": 0.7764705882352941,
+              "gap_mae": 0.010611905221208019
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9341317365269461,
+              "recall": 0.9176470588235294,
+              "gap_mae": 0.0047781398502635694
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9451219512195121,
+              "recall": 0.9117647058823529,
+              "gap_mae": 0.0037876809704994268
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.13427877232057858
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.02382520261545237
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 2.0062239706854735e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.01340043054813465
+          }
+        ]
+      },
+      {
+        "seed": 7,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0.05,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.013378754281450897,
+        "hidden_barrier_mae": 0.08987301601001303,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 26.679223993186213,
+            "relative_mae": 0.22470659689730996
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 3.3997654439357152,
+            "relative_mae": 0.03106237028423656
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.4998365123482762,
+            "relative_mae": 0.004021943928264976
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.4229279380179545,
+            "relative_mae": 0.003450823716371294
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 89.79474381457624,
+            "relative_mae": 0.6252219445163777
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 19.457843651489274,
+            "relative_mae": 0.09870810584755992
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 6.179864452116203,
+            "relative_mae": 0.027211598051514296
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 3.0087705177890283,
+            "relative_mae": 0.013501264640994722
+          }
+        },
+        "synchronization": {
+          "pair_count": 1984,
+          "true_sync_fraction": 0.12399193548387097,
+          "same_energy_always_sync_precision": 0.12399193548387097,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.871900826446281,
+              "recall": 0.8577235772357723,
+              "gap_mae": 0.00855748650868746
+            },
+            "speed_only": {
+              "precision": 0.8134920634920635,
+              "recall": 0.8333333333333334,
+              "gap_mae": 0.011131307718550067
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.8924302788844621,
+              "recall": 0.9105691056910569,
+              "gap_mae": 0.00616484334061125
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.92,
+              "recall": 0.9349593495934959,
+              "gap_mae": 0.0042933816619740274
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.017553843679843084
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.002254617002312724
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 0.0
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.001132923114821291
+          }
+        ]
+      },
+      {
+        "seed": 8,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0.05,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.013091028509547659,
+        "hidden_barrier_mae": 0.10334603891485147,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 26.472481728173086,
+            "relative_mae": 0.21605447172038267
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.5656926691486754,
+            "relative_mae": 0.0223624902561737
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.5042987127864357,
+            "relative_mae": 0.0038097629490697316
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.4049752738359602,
+            "relative_mae": 0.0031317045489842135
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 85.3130452025827,
+            "relative_mae": 0.6000738360474794
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 13.358288884644503,
+            "relative_mae": 0.06835121498944995
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 4.227855390707393,
+            "relative_mae": 0.019517978628030824
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 0.953125,
+            "mae": 2.286049558023358,
+            "relative_mae": 0.01106570759526701
+          }
+        },
+        "synchronization": {
+          "pair_count": 1983,
+          "true_sync_fraction": 0.13363590519415028,
+          "same_energy_always_sync_precision": 0.13363590519415028,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.8782287822878229,
+              "recall": 0.8981132075471698,
+              "gap_mae": 0.007036700733874383
+            },
+            "speed_only": {
+              "precision": 0.8522727272727273,
+              "recall": 0.8490566037735849,
+              "gap_mae": 0.009210815522920711
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9169811320754717,
+              "recall": 0.9169811320754717,
+              "gap_mae": 0.0055323612289696796
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9467680608365019,
+              "recall": 0.939622641509434,
+              "gap_mae": 0.0036321669878239017
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.08748840675790373
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.015384724524436144
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 3.3455074379500417e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.008543544026948234
+          }
+        ]
+      },
+      {
+        "seed": 9,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0.05,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.010521568404597744,
+        "hidden_barrier_mae": 0.09353404523926175,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 29.601884979564222,
+            "relative_mae": 0.21695195690495478
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.9980818497998976,
+            "relative_mae": 0.023219158883005526
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.42671219046728387,
+            "relative_mae": 0.002990331929969482
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.41412465419365335,
+            "relative_mae": 0.002866189982388207
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 94.67148826477201,
+            "relative_mae": 0.6008040935931888
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 14.570714554271532,
+            "relative_mae": 0.06807808040270182
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 4.2001108886658125,
+            "relative_mae": 0.01729730595905118
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.2310256148590297,
+            "relative_mae": 0.009292860383854695
+          }
+        },
+        "synchronization": {
+          "pair_count": 1982,
+          "true_sync_fraction": 0.08324924318869828,
+          "same_energy_always_sync_precision": 0.08324924318869828,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9454545454545454,
+              "recall": 0.9454545454545454,
+              "gap_mae": 0.0044292459272938164
+            },
+            "speed_only": {
+              "precision": 0.8928571428571429,
+              "recall": 0.9090909090909091,
+              "gap_mae": 0.005711069449918971
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9457831325301205,
+              "recall": 0.9515151515151515,
+              "gap_mae": 0.0037394140713430325
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9294117647058824,
+              "recall": 0.9575757575757575,
+              "gap_mae": 0.0032119558501571286
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.013106899926776877
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.0038042625992511865
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 1.6119151437356897e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.002833754110066453
+          }
+        ]
+      },
+      {
+        "seed": 10,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0.05,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.012991997115609274,
+        "hidden_barrier_mae": 0.09387682511900744,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 29.9867091975172,
+            "relative_mae": 0.21521309691991736
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.876751197492047,
+            "relative_mae": 0.0217991741347433
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.5914784847438427,
+            "relative_mae": 0.003995773330051762
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.5195161354862445,
+            "relative_mae": 0.003546392932751054
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 96.06022628605358,
+            "relative_mae": 0.5981845380247722
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 14.520409209857034,
+            "relative_mae": 0.06647717394738777
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 4.974520824570126,
+            "relative_mae": 0.0197724838991745
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.044501293354624,
+            "relative_mae": 0.008683753342082793
+          }
+        },
+        "synchronization": {
+          "pair_count": 1980,
+          "true_sync_fraction": 0.16161616161616163,
+          "same_energy_always_sync_precision": 0.16161616161616163,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9059561128526645,
+              "recall": 0.903125,
+              "gap_mae": 0.006830337753277428
+            },
+            "speed_only": {
+              "precision": 0.8664596273291926,
+              "recall": 0.871875,
+              "gap_mae": 0.00883584638061063
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9326923076923077,
+              "recall": 0.909375,
+              "gap_mae": 0.005821968701990616
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.945859872611465,
+              "recall": 0.928125,
+              "gap_mae": 0.004043815481551683
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.08102496670702432
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.020146258866209705
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 2.1610971293064568e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.012693562526218763
+          }
+        ]
+      },
+      {
+        "seed": 11,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0.05,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 0.011762889827542169,
+        "hidden_barrier_mae": 0.08494896041375939,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 23.39505793507447,
+            "relative_mae": 0.21352696829262463
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.007506373612455,
+            "relative_mae": 0.0198808416981582
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.5648526554485619,
+            "relative_mae": 0.004866229422060222
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.5139173896762331,
+            "relative_mae": 0.0044396982418571426
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 74.95182629502737,
+            "relative_mae": 0.594454927863803
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 10.68736683413576,
+            "relative_mae": 0.0627113491673262
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 4.241302724882295,
+            "relative_mae": 0.02160989735698061
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 3.386352151228261,
+            "relative_mae": 0.016888676575388357
+          }
+        },
+        "synchronization": {
+          "pair_count": 1979,
+          "true_sync_fraction": 0.08489135927235977,
+          "same_energy_always_sync_precision": 0.08489135927235977,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.9090909090909091,
+              "recall": 0.8928571428571429,
+              "gap_mae": 0.008130552596655837
+            },
+            "speed_only": {
+              "precision": 0.88125,
+              "recall": 0.8392857142857143,
+              "gap_mae": 0.010688474382527471
+            },
+            "data_driven_energy_basis": {
+              "precision": 0.9245283018867925,
+              "recall": 0.875,
+              "gap_mae": 0.006299572063033507
+            },
+            "conservative_hidden_geometry": {
+              "precision": 0.9259259259259259,
+              "recall": 0.8928571428571429,
+              "gap_mae": 0.005131450133036937
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.07074652242773931
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.01081671645573058
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 1.9407663534087084e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.005142033079962055
+          }
+        ]
+      }
+    ],
+    "noiseless": [
+      {
+        "seed": 0,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 7.067832232175521e-11,
+        "hidden_barrier_mae": 5.584616441784468e-10,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 25.872919203015663,
+            "relative_mae": 0.22160287280150925
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.9658595618686303,
+            "relative_mae": 0.02786019354459444
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.033525636594039704,
+            "relative_mae": 0.0002416983953945771
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.264484229759963e-09,
+            "relative_mae": 2.1040658027610744e-11
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 85.63113615836524,
+            "relative_mae": 0.6163372248980009
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 16.520881389851517,
+            "relative_mae": 0.08807019103818325
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.876868428448452,
+            "relative_mae": 0.012338809421884778
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.1129571523641838e-08,
+            "relative_mae": 6.183291610210399e-11
+          }
+        },
+        "synchronization": {
+          "pair_count": 1980,
+          "true_sync_fraction": 0.09393939393939393,
+          "same_energy_always_sync_precision": 0.09393939393939393,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.8888888888888888,
+              "recall": 0.9032258064516129,
+              "gap_mae": 0.006867396019760076
+            },
+            "speed_only": {
+              "precision": 0.8432432432432433,
+              "recall": 0.8387096774193549,
+              "gap_mae": 0.009455223049629277
+            },
+            "data_driven_energy_basis": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "gap_mae": 0.00010494883912055302
+            },
+            "conservative_hidden_geometry": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "gap_mae": 3.055073087265951e-11
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.07667213039103947
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.01890496792031443
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 1.522252374754038e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.01167199707670078
+          }
+        ]
+      },
+      {
+        "seed": 1,
+        "true_potential_shape_power": 2,
+        "timing_noise": 0,
+        "edge_count": 56,
+        "train_routes": 160,
+        "test_routes": 96,
+        "hidden_length_relative_mae": 3.026583705878494e-10,
+        "hidden_barrier_mae": 2.5359708088594552e-09,
+        "interpolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 27.719576435961507,
+            "relative_mae": 0.22220051725637952
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 3.284434122560456,
+            "relative_mae": 0.02846072350582468
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 0.036119780953285434,
+            "relative_mae": 0.00023474688777872996
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 4.790816040175135e-09,
+            "relative_mae": 3.890197346355527e-11
+          }
+        },
+        "extrapolation": {
+          "topology_edge_means": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 91.78375352170853,
+            "relative_mae": 0.6171797762173115
+          },
+          "speed_only": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 18.02509250109769,
+            "relative_mae": 0.08853849299506138
+          },
+          "data_driven_energy_basis": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 2.943555942035467,
+            "relative_mae": 0.011376222927131627
+          },
+          "conservative_hidden_geometry": {
+            "finite_prediction_fraction": 1.0,
+            "mae": 1.9986055995365366e-08,
+            "relative_mae": 1.0331849380669962e-10
+          }
+        },
+        "synchronization": {
+          "pair_count": 1972,
+          "true_sync_fraction": 0.10091277890466531,
+          "same_energy_always_sync_precision": 0.10091277890466531,
+          "models": {
+            "topology_edge_means": {
+              "precision": 0.89,
+              "recall": 0.8944723618090452,
+              "gap_mae": 0.00670385106795442
+            },
+            "speed_only": {
+              "precision": 0.8472906403940886,
+              "recall": 0.864321608040201,
+              "gap_mae": 0.009209909728546014
+            },
+            "data_driven_energy_basis": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "gap_mae": 0.00010419441884490753
+            },
+            "conservative_hidden_geometry": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "gap_mae": 5.610881024117645e-11
+            }
+          }
+        },
+        "one_energy_calibration": [
+          {
+            "energy": 0.99,
+            "relative_gap": 0.014970435866701574
+          },
+          {
+            "energy": 1.8,
+            "relative_gap": 0.0051301895092755925
+          },
+          {
+            "energy": 3.2,
+            "relative_gap": 1.8484160083455298e-16
+          },
+          {
+            "energy": 8.0,
+            "relative_gap": 0.0036492940329420774
+          }
+        ]
+      }
+    ]
+  },
+  "single_energy_nonidentifiability": [
+    {
+      "length": 62.57515909942482,
+      "barrier": 0.0,
+      "training_time": 24.73500346269915,
+      "low_energy_time": 44.47022915354555
+    },
+    {
+      "length": 60.00000000000001,
+      "barrier": 0.5,
+      "training_time": 24.735003462699147,
+      "low_energy_time": 50.446690506443865
+    },
+    {
+      "length": 57.714636444254985,
+      "barrier": 0.9,
+      "training_time": 24.735003462699144,
+      "low_energy_time": 68.49138911896088
+    }
+  ],
+  "matched_normalized_dynamics": {
+    "lane_lengths": [
+      110,
+      100
+    ],
+    "normalized_energy": 1.0,
+    "common_time": 0.8001648462194498,
+    "independent_10_percent_energy_perturbation_time": 0.7524503941707644,
+    "perturbed_relative_time_difference": 0.05963077767552843,
+    "reason": "Same normalized equation and initial energy imply same progress; physical energies per mass scale as lane length squared."
+  }
+}
