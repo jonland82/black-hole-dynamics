@@ -107,4 +107,59 @@ Any further physical interpretation needs an additional result or prediction.
 {\small\textbf{Related work.} J. R. Landers, Papers 06 and 07 and
 \emph{Two Collapses, One Future Boundary} in this repository.
 Figure source is \texttt{worked-examples/plot\_100\_meter\_dash.py}.}
+\newpage
+\boxnote{\textbf{Question.} Can we make the runners finish together on the
+original clock by changing the track?}
+
+A connected surface organizes separate endings geometrically. Our deeper
+motivation is that distinctions between ending times might cease to apply
+where ordinary time itself is undefined. This common temporal limit is a
+hypothesis; undefined time alone establishes neither simultaneity nor
+identical endpoints.
+
+To explore a concrete analogue, we modify lane lengths so the runners finish
+together on the original clock. Relabeling time with $\tau=T_*t/T(u)$ leaves
+stopwatch durations unchanged. Here the runners start together, stay in their
+lanes, and maintain their prescribed physical speeds.
+
+For a prescribed speed $v(u)>0$, choose the physical lane length
+\[
+ \ell(u)=v(u)T_*,\qquad
+ t_{\rm finish}(u)=\frac{\ell(u)}{v(u)}=T_*.
+\]
+With $T_*=11$ s, A runs 110 m at 10 m/s, while B runs 100 m at $100/11$ m/s.
+Both take 11 s. The extra ten meters compensate for A's greater speed.
+
+\textbf{Write the change as a metric.}
+Keep the finish at coordinate $x=L=100$ m in every lane, and let $u\in[0,1]$.
+A spatial metric sets the physical distance represented by a coordinate step,
+\[
+ d\ell^2=a(u)^2dx^2+b^2du^2,\qquad
+ a(u)=\frac{v(u)T_*}{L},\qquad b=1\,\mathrm{m}.
+\]
+Here $a$ is dimensionless and $b$ sets the distance across lanes.
+For a runner at fixed $u$, physical speed is $v=a\,dx/dt$. Consequently
+\[
+ \frac{du}{dt}=0,\qquad
+ \frac{dx}{dt}=\frac{v(u)}{a(u)}=\frac{L}{T_*},\qquad
+ x(u,0)=0,\qquad x(u,t)=\frac{L}{T_*}t.
+\]
+A smooth choice reproducing both runners is
+\[
+ v(u)=\frac{110-10u}{11}\,\mathrm{m/s},\qquad
+ a(u)=1.1-0.1u,\qquad
+ \ell(u)=\int_0^L a(u)\,dx=(110-10u)\,\mathrm{m}.
+\]
+
+\begin{center}
+\includegraphics[width=\linewidth]{synchronized-dash-figure.pdf}
+\end{center}
+{\small\textbf{Figure 2.} Physical distance differs from the shared coordinate
+$x$. The graph on the right uses physical distance and the original race clock.}
+
+\boxnote{\textbf{Takeaway.} Changing physical lane lengths can synchronize
+these prescribed motions. The metric is tuned to their speeds; a change of
+speed would generally spoil the equality. Applying this idea to collapse
+would require physical equations that determine the geometry and motion
+together and produce an invariant equality of durations.}
 \end{document}
