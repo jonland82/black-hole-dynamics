@@ -853,5 +853,42 @@ const papers = [
     ],
     "group": 4,
     "source": "worked-examples/learning-a-common-clock.tex"
+  },
+  {
+    "id": "19",
+    "title": "Two Runners, One Turning Time",
+    "label": "Turning points",
+    "short": "Turns",
+    "group": 4,
+    "pos": [0.55, 0.43, -0.18],
+    "file": "worked-examples/turning-points",
+    "source": "worked-examples/turning-points.tex",
+    "code": "worked-examples/turning_points.py",
+    "kind": "Classical mechanics",
+    "intro": "Can the motion itself determine both finish distances? Mark each runner’s first turning point and compare the times on a single stopwatch.",
+    "scope": "The conserved quantity fixes the distance ratio from a common start. A restoring force supplies the turn. These distances are excursions in a fixed geometry.",
+    "math": [
+      [
+        "Conserved quantity",
+        "Q=x_A\\dot x_B-x_B\\dot x_A",
+        "For equal masses, multiplying Q by the mass gives angular momentum in the plane of the two displacements."
+      ],
+      [
+        "Distance ratio",
+        "\\frac{d}{dt}\\left(\\frac{x_B}{x_A}\\right)=\\frac{Q}{x_A^2}",
+        "The common start sets Q to zero. Its conservation keeps the ratio fixed while A is away from the origin."
+      ],
+      [
+        "Harmonic turning point",
+        "L_i=\\frac{v_i}{\\omega},\\qquad T_i=\\frac{\\pi}{2\\omega}",
+        "Doubling a launch speed doubles the distance traveled before the first turn. Its timing stays fixed."
+      ]
+    ],
+    "tags": ["Synchronization", "Noether’s theorem", "Angular momentum", "Harmonic motion"],
+    "citations": ["16", "17", "18"],
+    "findings": [
+      ["Independent motion", "Among independent position-dependent restoring forces, conserving Q for every state requires a shared harmonic frequency."],
+      ["A nonlinear check", "With a symmetric quartic interaction both runners still turn together. Doubling both launch speeds changes their common time from 10.317 to 9.125 seconds."]
+    ]
   }
 ];

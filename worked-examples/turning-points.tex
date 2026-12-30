@@ -1,0 +1,169 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,fancyhdr,graphicx,xcolor}
+\usepackage[hidelinks,pdftitle={Two Runners, One Turning Time},pdfauthor={Jonathan R. Landers}]{hyperref}
+\graphicspath{{worked-examples/}}
+\definecolor{ink}{HTML}{172E48}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Black Hole Dynamics}
+\fancyhead[R]{\small Synchronization by symmetry}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two Runners, One Turning Time\par}
+\smallskip
+{\large How a symmetry fixes the ratio of distances traveled\par}
+\medskip
+Jonathan R. Landers
+\end{center}
+
+\textbf{Abstract.} Two runners leave the same starting line at different
+speeds. Can the equations of motion determine how far each travels and
+make them finish together? We take the first turning point as the finish.
+A rotation symmetry of the pair of displacements gives a conserved
+quantity that vanishes at launch. The distances then remain proportional
+until the turn. For independent, position-dependent restoring forces,
+requiring this conservation law for every state singles out a common
+harmonic frequency. A nonlinear example shows what changes when the
+runners interact.
+
+{\setlength{\fboxsep}{8pt}%
+\fcolorbox{ink}{ink!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\color{ink}\textbf{Synchronization principle.}
+If two outward motions start at the origin and conserve
+$Q=x_A\dot x_B-x_B\dot x_A$, their distances remain in the ratio of
+their launch speeds. If either reaches a first turning point, both do
+so at the same time.}}}
+
+\section*{1. Who sets the finish line?}
+In \emph{The 100 Meter Dash Problem} [1], two runners cover 100 meters
+in 10 and 11 seconds. Lengthening the faster runner's lane to 110 meters
+makes the finish simultaneous at the prescribed speeds.
+\emph{Different Distances, One Finish Time} [2] then gives force laws
+that preserve matching fractional progress on given lanes.
+
+Here we place two ideal particles on separate straight tracks. Each
+coordinate $x_i$ measures displacement from its own starting mark.
+Both leave at $t=0$ with arbitrary speeds $v_A,v_B>0$. We mark the
+furthest point each reaches on its first outward trip. These marks
+define the distances $L_A,L_B$ after the motion has been solved.
+
+Why try the quantity $Q$? Wherever $x_A>0$,
+\[
+ \frac{d}{dt}\left(\frac{x_B}{x_A}\right)=\frac{Q}{x_A^2}.
+\]
+A common start gives $Q(0)=0$ for every pair of launch speeds. If $Q$
+is conserved, the ratio is constant. Taking the limit as $t$ decreases
+to zero fixes it at $v_B/v_A$. Differentiating $x_B=(v_B/v_A)x_A$
+shows that the velocities vanish together. The argument leaves two
+questions. What force conserves $Q$? What guarantees a finite turn?
+
+\newpage
+\section*{2. A symmetry of the pair}
+Represent the two positions by one point $\mathbf x=(x_A,x_B)$
+in a plane. The axes record different runners on different tracks.
+Rotating this plane mixes the two coordinates mathematically. Neither
+runner has to travel in a circle.
+
+For equal masses $m$, put $u=x_A^2+x_B^2$ and take the Lagrangian
+\[
+ \mathcal L=\frac m2(\dot x_A^2+\dot x_B^2)-mU(u).
+\]
+Assume $U$ is smooth. Time translation and rotation in this plane
+give two invariants [3],
+\[
+ E=\frac m2|\dot{\mathbf x}|^2+mU(u),\qquad J=mQ.
+\]
+The first fixes the energy budget. The second is angular momentum
+in configuration space. The Euler--Lagrange equations show directly
+why the latter stays fixed,
+\[
+ \ddot x_i=-2U'(u)x_i,\qquad
+ \dot Q=x_A\ddot x_B-x_B\ddot x_A=0.
+\]
+For a nonlinear $U$, the force on each traveler generally depends on
+both positions. This is a real interaction in the model.
+
+\textbf{When can the runners be independent?}
+Suppose instead that $\ddot x_A=f_A(x_A)$ and $\ddot x_B=f_B(x_B)$,
+with continuous accelerations. Requiring $\dot Q=0$ at every pair of
+positive positions gives
+\[
+ \frac{f_A(x_A)}{x_A}=\frac{f_B(x_B)}{x_B}.
+\]
+The two arguments can vary independently, so both sides equal one
+constant. A restoring force makes it negative, say $-\omega^2$.
+This uniqueness statement concerns this particular invariant and
+autonomous forces depending only on each runner's position.
+
+\section*{3. The distances as predictions}
+The resulting harmonic equations have the solution [4]
+\[
+ x_i(t)=\frac{v_i}{\omega}\sin(\omega t),\qquad
+ \dot x_i(t)=v_i\cos(\omega t).
+\]
+At the first turn, kinetic energy has become potential energy,
+$\tfrac12mv_i^2=\tfrac12m\omega^2L_i^2$. Hence
+\[
+ \boxed{L_i=\frac{v_i}{\omega},\qquad T_i=\frac{\pi}{2\omega},
+ \qquad \frac{x_i(t)}{L_i}=\sin(\omega t).}
+\]
+The frequency can be measured with one particle before the race.
+Doubling either launch speed doubles that travel distance while leaving
+both turning times fixed. Reversing the trip gives another experiment.
+Release both particles from rest at unequal distances and they cross
+the origin together a quarter period later.
+
+\newpage
+\section*{4. What survives a change of force?}
+To match the earlier race, set
+$\omega=\pi/(22\,\mathrm{s})$ and $(v_A,v_B)=\omega(110,100)\,\mathrm m$.
+These launch speeds exceed the constant speeds in [1] because the
+particles now slow down. Keep this launch fixed and vary the potential
+energy per unit mass,
+\[
+ V=\frac{\omega^2}{2}(x_A^2+d x_B^2)
+ +\frac{\omega^2}{4}\left[\alpha u^2+\beta(x_A^4+x_B^4)\right].
+\]
+Start with $(d,\alpha,\beta)=(1,0,0)$. Each subsequent row changes
+one parameter. The quartic coefficients have units of $\mathrm m^{-2}$.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model & Change & $L_A$ (m) & $L_B$ (m) & $T_A$ (s) & $T_B$ (s)\\
+\midrule
+Harmonic & None & 110.00 & 100.00 & 11.000 & 11.000\\
+Central quartic & $\alpha=0.2/22100$ & 105.28 & 95.71 & 10.317 & 10.317\\
+Separate quartics & $\beta=0.2/10000$ & 104.45 & 95.71 & 10.201 & 10.317\\
+Detuned & $d=1.01^2$ & 110.00 & 99.01 & 11.000 & 10.891\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\centering\includegraphics[width=.92\linewidth]{turning-points-figure.pdf}\par}
+{\small\raggedright\textbf{Figure 1.} Left, the harmonic trajectories. Right, the difference
+$100(x_A/L_A-x_B/L_B)$ through the earlier turn. The two rotationally
+symmetric cases coincide at zero. The script \texttt{turning\_points.py}
+locates velocity zeros by numerical integration. Maximum relative energy
+drift across the four runs was below $5\times10^{-14}$.\par}
+
+All four potentials conserve energy. Only the first two conserve $Q$
+for every state. Doubling both launch speeds in the central quartic
+case moves the common turn from 10.317 to 9.125 seconds. The runners
+stay synchronized within each run. The harmonic model adds the stronger
+property of equal turning times across launch speeds.
+
+\textbf{Scope.} Free motion also conserves $Q$ and never turns.
+The restoring force supplies the finish event. As in \emph{Learning a
+Common Clock} [5], the choice of event matters. A pair of fixed finish
+lines would still have to lie in the required ratio. The model predicts
+excursion lengths in a fixed geometry and leaves open how geometry
+itself might evolve during gravitational collapse.
+
+{\footnotesize\raggedright
+[1, 2, 5] J.~R. Landers, companion papers 16--18 in this collection.\newline
+[3] D. Tong, \href{https://www.damtp.cam.ac.uk/user/tong/dynamics/dynhtml/S2.html}{\emph{Classical Dynamics}, \S2.4, Noether's theorem and symmetries}.\newline
+[4] OpenStax, \href{https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion}{\emph{University Physics}, vol.~1, \S15.1, Simple harmonic motion}.\par}
+\end{document}
