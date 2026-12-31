@@ -879,8 +879,18 @@ const papers = [
       ],
       [
         "Conserved aggregate",
-        "Q=v_A^2-v_B^2-\\dot y_A^2",
-        "B moves along the forward axis. For positive forward velocities, zero Q means equal forward speeds."
+        "Q=\\dot x_A^2-\\dot x_B^2",
+        "Half of Q is the difference in forward kinetic energy per unit mass. Zero Q means equal forward speeds when both runners move toward the plane."
+      ],
+      [
+        "Spatial line element",
+        "d\\ell^2=dx^2+h_{ab}(x,y)\\,dy^a dy^b",
+        "The coordinate x measures forward distance along normals to the finish surfaces. The transverse metric h measures distances along each surface."
+      ],
+      [
+        "Forward acceleration",
+        "\\ddot x=\\frac12\\partial_x h_{ab}\\dot y^a\\dot y^b",
+        "In this metric class, free motion conserves Q for all pairs exactly when the transverse metric is independent of x."
       ],
       [
         "Launch angle",

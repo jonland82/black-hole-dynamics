@@ -24,7 +24,8 @@ a plane 100 meters ahead. Both follow straight paths. Allowing them to
 finish at different points on the plane gives the faster runner room
 to travel farther in the same time. We identify one conserved scalar
 that characterizes simultaneous arrival, calculate the separation of
-the endpoints, and ask which other finish planes preserve the match.
+the endpoints, and derive the metric condition for conservation under
+all free launches in a class of spatial geometries.
 
 {\setlength{\fboxsep}{8pt}%
 \fcolorbox{ink}{ink!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
@@ -56,58 +57,113 @@ $24.62^\circ$ to the forward direction works. Both arrive at 11 seconds.
 A covers 110 meters and B covers 100. Their endpoints are separated by
 $\sqrt{110^2-100^2}=10\sqrt{21}\simeq45.83$ meters.
 
-\section*{2. One conserved aggregate}
-Write the physical line element as $d\ell^2=dx^2+dy^2$.
-Since B moves only along $x$, consider the scalar
+\section*{2. Kinematics of a finish plane}
+Let $\mathbf n$ be the fixed unit normal pointing toward the finish.
+Measure time $t$ on one laboratory clock. Resolve position into the
+signed forward distance $x=\mathbf n\cdot\mathbf r$ and a transverse
+vector $\mathbf y=\mathbf r-x\mathbf n$. As $\mathbf n\cdot d\mathbf y=0$,
+the Euclidean metric in these coordinates gives
 \[
- \boxed{Q=v_A^2-v_B^2-\dot y_A^2
-          =\dot x_A^2-\dot x_B^2.}
+ d\ell^2=d\mathbf r\cdot d\mathbf r
+ =dx^2+\sum_{a=1}^{d-1}(dy^a)^2,\qquad
+ v_i^2=\dot x_i^2+\|\dot{\mathbf y}_i\|^2 .
 \]
-Free motion gives $\ddot x_A=\ddot x_B=0$, hence $\dot Q=0$.
-On the forward branch, $Q=0$ requires $\dot x_A=\dot x_B$.
-Starting together then gives $x_A(t)=x_B(t)$ throughout the race.
-The transverse speed has magnitude
-$\sqrt{v_A^2-v_B^2}=10\sqrt{21}/11$ m/s.
+A dot denotes differentiation with respect to $t$. The planes $x=0$
+and $x=D$ mark the start and finish. The distance along a path up to
+time $T$ is $L_i(T)=\int_0^T v_i(t)\,dt$.
 
-\textbf{What fixes the value?} If A runs directly forward, $Q$ is
-still conserved, now at $2100/121$ m$^2$/s$^2$. A wins by one second.
-Both runners leave the same origin in both experiments. Choosing the
-diagonal selects $Q=0$. Conservation preserves the choice. A separate
-physical law would be needed to select that direction at launch.
-
-\section*{3. Which boundaries give a common arrival?}
-We can reverse the problem. Suppose the velocities are already known.
-Let $\mathbf n$ be a unit normal to a candidate finish plane
-$\mathbf n\cdot\mathbf r=D$, with $D>0$. For constant velocities
-$\mathbf v_i$ satisfying $\mathbf n\cdot\mathbf v_i>0$, each runner
-starts at the origin and arrives at
+\textbf{Equations of motion.} Treat each runner as a free particle after
+launch. With no interaction or external potential, take the action
 \[
- T_i=\frac{D}{\mathbf n\cdot\mathbf v_i}.
- \qquad\text{Thus}\qquad
- \boxed{T_A=T_B\iff\mathbf n\cdot(\mathbf v_A-\mathbf v_B)=0.}
+ S=\int_{t_0}^{t_1}\mathcal L\,dt,\qquad
+ \mathcal L=\sum_{i=A,B}\frac{m_i}{2}
+ \left(\dot x_i^2+\|\dot{\mathbf y}_i\|^2\right).
 \]
-The relative velocity fixes the orientation of the finish line in
-two dimensions when the velocities differ and a forward solution
-exists. In three dimensions several planes may work. Two unequal
-velocities pointing in the same direction admit no forward solution.
+Vary each coordinate with the endpoints of the variation fixed.
+Since $\mathcal L$ contains only velocities, the Euler--Lagrange
+equations give $d(m_i\dot x_i)/dt=0$ and
+$d(m_i\dot{\mathbf y}_i)/dt=\mathbf 0$. The masses are constant.
+Writing $u_i$ and $\mathbf w_i$ for the initial forward and transverse
+velocities and placing the common start at the origin yields
+\[
+ \boxed{x_i(t)=u_i t,\qquad \mathbf y_i(t)=\mathbf w_i t,\qquad
+ T_i=\frac D{u_i},\qquad L_i(T_i)=\frac{Dv_i}{u_i}.}
+\]
+Here $u_i>0$ and $v_i=\sqrt{u_i^2+\|\mathbf w_i\|^2}$.
+The first crossing is unique because $x_i$ increases strictly.
 
-\textbf{A test at intermediate distances.} Every parallel plane ahead
-also gives a simultaneous crossing. Halfway down the course both reach
-$x=50$ m at 5.5 seconds, separated by 22.91 meters. Tilt the finish
-plane so its normal has a component along their relative velocity,
-and the arrival times split whenever both still reach it.
+\section*{3. What does the aggregate measure?}
+Translation symmetry along $x$ conserves each forward momentum
+$p_{xi}=m_i u_i$. Form one signed scalar for the pair,
+\[
+ \boxed{Q=\left(\frac{p_{xA}}{m_A}\right)^2-
+            \left(\frac{p_{xB}}{m_B}\right)^2
+       =u_A^2-u_B^2
+       =(\mathbf n\cdot\mathbf v_A)^2-(\mathbf n\cdot\mathbf v_B)^2.}
+\]
+Thus $Q/2$ is the difference in forward kinetic energy per unit mass.
+Its units are $\mathrm{m^2/s^2}$. Each term is separately conserved,
+so $\dot Q=0$. The choice of plane matters. Rotating the coordinate
+axes and the components of $\mathbf n$ together leaves $Q$ unchanged,
+whereas tilting the physical finish plane generally changes it.
 
-\textbf{Scope.} The earlier dash papers [1, 2] varied physical lengths
-or matched normalized dynamics. The route experiment [3] distinguished
-equal finish times from equal progress. Here constant velocities make a
-single simultaneous finish imply agreement at every parallel split.
-The geometry is Euclidean. The calculation requires neither curvature
-nor a change of clock rate. It illustrates how distinct endpoints can
-share an arrival time, leaving open what could select such a boundary
-in gravitational collapse.
+On the forward branch $u_A+u_B>0$. Factoring the difference of squares
+gives an exact timing prediction even when $Q$ is nonzero,
+\[
+ T_A-T_B=-\frac{DQ}{u_Au_B(u_A+u_B)},\qquad
+ T_A=T_B\iff Q=0\iff\mathbf n\cdot(\mathbf v_A-\mathbf v_B)=0.
+\]
+For the dash, $\mathbf w_B=0$ and there is one transverse coordinate.
+Thus $Q=v_A^2-v_B^2-\dot y_A^2$. The zero value requires
+$|\dot y_A|=10\sqrt{21}/11$ m/s. If A runs directly forward instead,
+$Q=2100/121$ m$^2$/s$^2$ and A wins by one second. Both launches
+conserve $Q$. Choosing the diagonal sets its value.
+
+\section*{4. Which geometries preserve the match?}
+Consider a smooth, time-independent spatial metric in a region where
+$x$ measures distance along normals to a family of finish surfaces.
+Use orthogonal coordinates with transverse labels $y^a$ and write
+\[
+ d\ell^2=dx^2+h_{ab}(x,y)\,dy^a dy^b .
+\]
+Here $h$ is positive definite and repeated transverse indices are summed.
+For each runner replace the Euclidean speed squared in the action by
+$\dot x^2+h_{ab}\dot y^a\dot y^b$. The same variation [4] gives
+\[
+ \ddot x=\tfrac12\partial_x h_{ab}\dot y^a\dot y^b,\qquad
+ \frac{d}{dt}(h_{ab}\dot y^b)=
+ \tfrac12\partial_a h_{bc}\dot y^b\dot y^c .
+\]
+Consequently $d(\dot x^2)/dt=\dot x\,\partial_x h_{ab}\dot y^a\dot y^b$.
+If $\partial_x h=0$, forward speed is conserved and the preceding
+timing result holds even for curved transverse geometry.
+
+\textbf{Converse.} Suppose $Q=\dot x_A^2-\dot x_B^2$ is conserved for
+every pair of free launches from every point. Launch B along the normal
+and A with arbitrary transverse velocity. At launch $\ddot x_B=0$,
+so $\dot Q=0$ requires $\partial_x h_{ab}\dot y_A^a\dot y_A^b=0$
+for every transverse vector. The symmetric matrix $\partial_x h$ must
+vanish. Thus within this metric class, independence of $h$ from $x$
+is necessary and sufficient for universal conservation of this $Q$.
+
+For example, with $d\ell^2=dx^2+e^{2kx}dy^2$ and $k>0$, a diagonal
+launch has $\ddot x=k e^{2kx}\dot y^2>0$. A purely forward launch
+has $\ddot x=0$. Equal initial forward speeds immediately separate.
+
+\textbf{A test at intermediate distances.} In the original flat model,
+every parallel plane ahead gives a simultaneous crossing when $Q=0$.
+At $x=50$ m both arrive after 5.5 seconds, separated by 22.91 meters.
+Given two different velocities, one can instead choose a plane normal
+perpendicular to their difference, provided both projections are
+positive. Unequal velocities pointing in the same direction admit no
+such plane.
+
+\textbf{Scope.} As in the earlier dash and route studies [1--3], a
+finish condition and a physical law play different roles. The metric
+determines whether the match persists. Selecting $Q=0$ at launch and
+explaining how a physical system selects the metric remain open.
 
 {\footnotesize\raggedright
-\textbf{Companion papers.} J.~R. Landers, [1] \emph{The 100 Meter Dash Problem},
-[2] \emph{Different Distances, One Finish Time} and [3] \emph{Learning a Common Clock}.
-The scale drawing and numerical checks are in \texttt{finish\_plane.py}.\par}
+[1--3] J.~R. Landers, companion papers 16--18. Figure code in \texttt{finish\_plane.py}.\newline
+[4] D. Tong, \href{https://www.damtp.cam.ac.uk/user/dt281/dynamics/mf1.pdf}{\emph{Classical Dynamics}, Example Sheet 1, geodesic equations}.\par}
 \end{document}
