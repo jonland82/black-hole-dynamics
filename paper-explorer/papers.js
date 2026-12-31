@@ -856,39 +856,58 @@ const papers = [
   },
   {
     "id": "19",
-    "title": "Two Runners, One Turning Time",
-    "label": "Turning points",
-    "short": "Turns",
+    "title": "Two Straight Paths, One Finish Plane",
+    "label": "Finish plane",
+    "short": "Plane",
     "group": 4,
-    "pos": [0.55, 0.43, -0.18],
-    "file": "worked-examples/turning-points",
-    "source": "worked-examples/turning-points.tex",
-    "code": "worked-examples/turning_points.py",
-    "kind": "Classical mechanics",
-    "intro": "Can the motion itself determine both finish distances? Mark each runner’s first turning point and compare the times on a single stopwatch.",
-    "scope": "The conserved quantity fixes the distance ratio from a common start. A restoring force supplies the turn. These distances are excursions in a fixed geometry.",
+    "pos": [
+      0.55,
+      0.43,
+      -0.18
+    ],
+    "file": "worked-examples/finish-plane",
+    "source": "worked-examples/finish-plane.tex",
+    "code": "worked-examples/finish_plane.py",
+    "kind": "Geometry and kinematics",
+    "intro": "Can two runners keep their original speeds and still reach a plane 100 meters ahead together? One runs straight ahead and the faster runner takes a straight diagonal.",
+    "scope": "Free motion conserves Q for any launch direction. Choosing zero selects equal forward speeds. The model leaves the launch direction as an initial condition.",
     "math": [
       [
-        "Conserved quantity",
-        "Q=x_A\\dot x_B-x_B\\dot x_A",
-        "For equal masses, multiplying Q by the mass gives angular momentum in the plane of the two displacements."
+        "Common arrival",
+        "\\mathbf n\\cdot(\\mathbf v_A-\\mathbf v_B)=0",
+        "The relative velocity lies parallel to the plane. Both runners must move toward it from the same starting point."
       ],
       [
-        "Distance ratio",
-        "\\frac{d}{dt}\\left(\\frac{x_B}{x_A}\\right)=\\frac{Q}{x_A^2}",
-        "The common start sets Q to zero. Its conservation keeps the ratio fixed while A is away from the origin."
+        "Conserved aggregate",
+        "Q=v_A^2-v_B^2-\\dot y_A^2",
+        "B moves along the forward axis. For positive forward velocities, zero Q means equal forward speeds."
       ],
       [
-        "Harmonic turning point",
-        "L_i=\\frac{v_i}{\\omega},\\qquad T_i=\\frac{\\pi}{2\\omega}",
-        "Doubling a launch speed doubles the distance traveled before the first turn. Its timing stays fixed."
+        "Launch angle",
+        "\\cos\\theta=\\frac{v_B}{v_A}=\\frac{10}{11}",
+        "A runs at about 24.62 degrees to the forward direction."
       ]
     ],
-    "tags": ["Synchronization", "Noether’s theorem", "Angular momentum", "Harmonic motion"],
-    "citations": ["16", "17", "18"],
+    "tags": [
+      "Synchronization",
+      "Kinematics",
+      "Velocity",
+      "Geometry"
+    ],
+    "citations": [
+      "16",
+      "17",
+      "18"
+    ],
     "findings": [
-      ["Independent motion", "Among independent position-dependent restoring forces, conserving Q for every state requires a shared harmonic frequency."],
-      ["A nonlinear check", "With a symmetric quartic interaction both runners still turn together. Doubling both launch speeds changes their common time from 10.317 to 9.125 seconds."]
+      [
+        "Shared splits",
+        "Both runners reach 50 meters of forward progress at 5.5 seconds and 100 meters at 11 seconds."
+      ],
+      [
+        "Distinct endpoints",
+        "A travels 110 meters and B travels 100. The two finish points are 45.83 meters apart."
+      ]
     ]
   }
 ];

@@ -99,8 +99,8 @@ Which travelers will finish together on different paths?
   [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#17) · [LaTeX](worked-examples/synchronized-motion.tex)
 - **18 · [Learning a Common Clock](worked-examples/learning-a-common-clock.pdf)**<br>
   [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#18) · [LaTeX](worked-examples/learning-a-common-clock.tex) · [Code](experiments/hidden-road-synchronization/bridge.py)
-- **19 · [Two Runners, One Turning Time](worked-examples/turning-points.pdf)**<br>
-  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#19) · [LaTeX](worked-examples/turning-points.tex) · [Numerical checks](worked-examples/turning_points.py) · [Figure](worked-examples/turning-points-figure.pdf)
+- **19 · [Two Straight Paths, One Finish Plane](worked-examples/finish-plane.pdf)**<br>
+  [Explore](https://jonland82.github.io/black-hole-dynamics/paper-explorer/#19) · [LaTeX](worked-examples/finish-plane.tex) · [Numerical checks](worked-examples/finish_plane.py) · [Figure](worked-examples/finish-plane-figure.pdf)
 
 </details>
 
